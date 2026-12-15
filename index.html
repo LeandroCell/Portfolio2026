@@ -1,124 +1,232 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       name="description"
-      content="Leandro Paolicelli — Informatik-Student, angehender Fachinformatiker Daten- und Prozessanalyse."
+      content="Leandro Paolicelli, computer science student in Bremen. Projects, background, and a chess position to solve."
     />
+    <meta name="color-scheme" content="light dark" />
     <title>Leandro Paolicelli</title>
+    <link
+      rel="preload"
+      href="fonts/archivo-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-    />
+    <script>
+      // Gespeichertes Theme vor dem ersten Zeichnen setzen, sonst blitzt es kurz
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    </script>
   </head>
   <body>
+    <!-- Englisch steht im HTML, Deutsch jeweils in data-de. script.js tauscht beides aus. -->
+    <a class="skip" href="#projects" data-de="Zu den Projekten springen">Skip to projects</a>
+
+    <header class="bar">
+      <nav aria-label="Main">
+        <a href="#projects" data-de="Projekte">Projects</a>
+        <a href="#background" data-de="Werdegang">Background</a>
+        <a href="#contact" data-de="Kontakt">Contact</a>
+      </nav>
+      <div class="switches">
+        <button id="lang-toggle" type="button" lang="de">Deutsch</button>
+        <button id="theme-toggle" type="button">Dark</button>
+      </div>
+    </header>
+
     <main>
-      <nav id="main-nav">
-        <span class="icon-hamburger">☰</span>
-        <span class="icon-close">✕</span>
-        <span class="nav-name">Leandro Paolicelli.</span>
-        <span class="nav-dot">•</span>
-        <div class="nav-links">
-          <a href="#skills">Skills.</a>
-          <a href="#work">Work.</a>
-          <a
-            href="https://www.linkedin.com/in/leandropaolicelli"
-            target="_blank"
-            >LinkedIn.</a
+      <section class="hero">
+        <div class="intro">
+          <h1>Leandro <span>Paolicelli</span></h1>
+          <p
+            class="lead"
+            data-de="Ich studiere Informatik an der Universität Bremen und bin im Driverless-Team von Bremergy, dem Formula-Student-Team der Uni."
           >
-          <a href="https://github.com/LeandroCell" target="_blank">Github.</a>
-        </div>
-      </nav>
-      <button id="theme-toggle">🌙</button>
-
-      <div class="hero">
-        <h1>Leandro Paolicelli</h1>
-        <h4>
-          Informatik-Student, angehender Fachinformatiker Daten- und
-          Prozessanalyse
-        </h4>
-        <p>Ich lerne aktuell ...</p>
-      </div>
-
-      <div id="skills" class="skills">
-        <h2>Tech Stack</h2>
-        <div class="skill-list">
-          <span class="skill-chip"
-            ><i class="devicon-java-plain colored"></i> Java</span
-          >
-          <span class="skill-chip"
-            ><i class="devicon-python-plain colored"></i> Python</span
-          >
-          <span class="skill-chip"
-            ><i class="devicon-html5-plain colored"></i> HTML</span
-          >
-          <span class="skill-chip"
-            ><i class="devicon-css3-plain colored"></i> CSS</span
-          >
-          <span class="skill-chip"
-            ><i class="devicon-javascript-plain colored"></i> JavaScript</span
-          >
-          <span class="skill-chip"
-            ><i class="devicon-sqlite-plain colored"></i> SQLite3</span
-          >
-          <span class="skill-chip"
-            ><i class="devicon-git-plain colored"></i> Git</span
-          >
-        </div>
-      </div>
-
-      <div id="work" class="work">
-        <h2>Projekte</h2>
-        <div class="project-grid">
-          <div class="project-card">
-            <h3>Projektname</h3>
-            <p>Kurze Beschreibung, was das Projekt macht.</p>
-            <a href="#" target="_blank">Repo ansehen →</a>
-          </div>
-          <div class="project-card">
-            <h3>Projektname</h3>
-            <p>Kurze Beschreibung, was das Projekt macht.</p>
-            <a href="#" target="_blank">Repo ansehen →</a>
-          </div>
-          <div class="project-card">
-            <h3>Projektname</h3>
-            <p>Kurze Beschreibung, was das Projekt macht.</p>
-            <a href="#" target="_blank">Repo ansehen →</a>
-          </div>
-        </div>
-      </div>
-
-      <div id="work-experience" class="work-experience">
-        <h2>Erfahrung</h2>
-        <div class="work-item">
-          <span class="work-tag">Ausbildung</span>
-          <h3 class="work-duration">09/2027 – 09/2030</h3>
-          <p class="work-company">
-            Fachinformatiker Daten- und Prozessanlyse · Airbus Defence & Space
+            I study computer science at the University of Bremen and I’m on the
+            driverless team at Bremergy, the university’s Formula Student team.
           </p>
-          <ul></ul>
+          <p
+            data-de="Nebenbei baue ich Software, die ich selbst benutzen will. Gerade ist das ein Schachtrainer."
+          >
+            On the side I build software I want to use myself. Right now that’s
+            a chess coach.
+          </p>
         </div>
-      </div>
+
+        <div class="puzzle">
+          <h2 data-de="Schwarz am Zug, Matt in zwei">
+            Black to move, mate in two
+          </h2>
+          <div id="board" class="board" role="group"></div>
+          <p id="status" class="status" role="status"></p>
+          <div class="puzzle-actions">
+            <button id="hint" type="button" data-de="Tipp">Hint</button>
+            <button id="reset" type="button" data-de="Zurücksetzen">Reset</button>
+          </div>
+          <noscript>
+            <p>The board needs JavaScript. The solution is 1… Rd7 2. Kf1 Rd1#.</p>
+          </noscript>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2 data-de="Projekte">Projects</h2>
+
+        <article class="project project-main">
+          <h3>chess-coach</h3>
+          <div>
+            <p
+              class="big"
+              data-de="Importiert die eigenen Chess.com-Partien, findet die Fehler und trainiert genau die."
+            >
+              Imports your own Chess.com games, finds the mistakes and trains
+              exactly those.
+            </p>
+            <p
+              data-de="Stockfish bewertet die Züge, ein Sprachmodell formuliert nur, was Stockfish gefunden hat. Ich entwickle das mit Justin: Er macht die Web-App, ich das Python-Backend mit der Analyse und eine eigene Schach-Engine in Rust, die als Gegner dient."
+            >
+              Stockfish judges the moves, and a language model only puts into
+              words what Stockfish found. I’m building it with Justin. He does
+              the web app, I do the Python backend with the analysis, plus a
+              chess engine of our own in Rust that you can play against.
+            </p>
+            <p
+              data-de="Der Coach läuft lokal auf dem eigenen Rechner, deshalb gibt es keine öffentliche Demo."
+            >
+              It runs locally on your own machine, so there is no public demo.
+            </p>
+            <p class="meta">Python, FastAPI, SQLite, Rust, React</p>
+            <p class="links">
+              <a href="https://github.com/LeandroCell/chess-coach" data-de="Code von chess-coach">chess-coach code</a>
+              <a href="https://github.com/Vae03" data-de="Justin auf GitHub">Justin on GitHub</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>Pomodoro Brew</h3>
+          <div class="with-image">
+            <div>
+              <p
+                data-de="Ein Fokus-Timer als Kaffeetasse, die sich leert, während die Zeit läuft. Eine Codebasis für iOS, Android und Web, im Browser installierbar und offline nutzbar."
+              >
+                A focus timer drawn as a cup of coffee that empties as time
+                runs. One codebase for iOS, Android and the web, installable
+                from the browser and usable offline.
+              </p>
+              <p
+                data-de="Die Restzeit wird immer aus einem festen Endzeitpunkt berechnet statt heruntergezählt. So stimmt sie auch noch, wenn das Handy zwischendurch geschlafen hat."
+              >
+                The time left is always worked out from a fixed end time instead
+                of being counted down, so it’s still right after the phone has
+                been asleep.
+              </p>
+              <p class="meta">TypeScript, React Native, Expo</p>
+              <p class="links">
+                <a href="https://dist-nine-chi-71.vercel.app" data-de="Pomodoro Brew öffnen">Open Pomodoro Brew</a>
+                <a href="https://github.com/LeandroCell/PomodoroApp" data-de="Code von Pomodoro Brew">Pomodoro Brew code</a>
+              </p>
+            </div>
+            <img
+              src="img/pomodoro-brew.webp"
+              width="390"
+              height="390"
+              loading="lazy"
+              alt="Pomodoro Brew: a full cup of coffee above a timer at 25:00"
+              data-de-alt="Pomodoro Brew: eine volle Kaffeetasse über einem Timer auf 25:00"
+            />
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>Win-Challenge</h3>
+          <div>
+            <p
+              data-de="Spielstand für Gaming-Challenges, etwa fünf Siege in Fortnite und danach drei in Folge in Rocket League. Alle in der Gruppe sehen denselben Stand und denselben Timer, und für Streams gibt es ein Overlay für OBS."
+            >
+              A scoreboard for gaming challenges, say five wins in Fortnite and
+              then three in a row in Rocket League. Everyone in the group sees
+              the same score and the same timer, and there’s an OBS overlay for
+              streams.
+            </p>
+            <p class="meta">TypeScript, Next.js, Postgres</p>
+            <p class="links">
+              <a href="https://github.com/LeandroCell/Win-Challenge" data-de="Code von Win-Challenge">Win-Challenge code</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3 data-de="Stammbaum">Family tree</h3>
+          <div>
+            <p
+              data-de="Ein Familien-Stammbaum zum Bearbeiten, in klassischer und runder Ansicht. Er liest GEDCOM, das Austauschformat von Ahnenforschungs-Programmen."
+            >
+              A family tree you can edit, with a classic and a round view. It
+              reads GEDCOM, the exchange format used by genealogy software.
+            </p>
+            <p class="meta">TypeScript, React, D3, Postgres</p>
+            <p class="links">
+              <a href="https://github.com/LeandroCell/Stammbaum" data-de="Code vom Stammbaum">Family tree code</a>
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section id="background" class="split">
+        <h2 data-de="Werdegang">Background</h2>
+        <div>
+          <dl class="timeline">
+            <div>
+              <dt data-de="seit November 2026">since November 2026</dt>
+              <dd>
+                <strong>Bremergy e.V.</strong>
+                <span data-de="Teammitglied Driverless">Driverless team member</span>
+              </dd>
+            </div>
+            <div>
+              <dt data-de="seit Oktober 2025">since October 2025</dt>
+              <dd>
+                <strong data-de="Universität Bremen">University of Bremen</strong>
+                <span data-de="Bachelor Informatik">BSc Computer Science</span>
+              </dd>
+            </div>
+            <div>
+              <dt data-de="2022 bis 2025">2022 to 2025</dt>
+              <dd>
+                <strong>HLA Flensburg</strong>
+                <span data-de="Allgemeine Hochschulreife">Abitur (university entrance qualification)</span>
+              </dd>
+            </div>
+          </dl>
+          <p
+            data-de="Ich spreche Deutsch als Muttersprache, fließend Englisch und etwas Italienisch."
+          >
+            I speak German natively, English fluently and some Italian.
+          </p>
+        </div>
+      </section>
     </main>
-    <script src="script.js"></script>
-    <footer>
-      <nav class="links">
-        <a href="https://www.linkedin.com/in/leandropaolicelli" target="_blank"
-          >LinkedIn</a
-        >
-        <a href="https://github.com/LeandroCell" target="_blank">GitHub</a>
-        <a href="mailto:leandropaolicelli@gmail.com" target="_blank">E-Mail</a>
-      </nav>
+
+    <footer id="contact">
+      <h2 data-de="Schreib mir">Write to me</h2>
+      <p
+        data-de="Über Schach, Driverless oder etwas, das du gerade baust."
+      >
+        About chess, driverless, or something you’re building.
+      </p>
+      <p class="contact-links">
+        <a href="mailto:leandropaolicelli@gmail.com">leandropaolicelli@gmail.com</a>
+        <a href="https://www.linkedin.com/in/leandropaolicelli">LinkedIn</a>
+        <a href="https://github.com/LeandroCell">GitHub</a>
+      </p>
     </footer>
+    <script src="script.js"></script>
   </body>
 </html>
