@@ -5,8 +5,8 @@ const root = document.documentElement;
 // Texte, die erst durch JavaScript entstehen. Alles andere steht in index.html.
 const strings = {
   en: {
-    themeDark: "Dark",
-    themeLight: "Light",
+    themeDark: "Night",
+    themeLight: "Day",
     board: "Chess board, seen from Black’s side",
     empty: "empty",
     names: { K: "king", R: "rook", B: "bishop", P: "pawn" },
@@ -21,8 +21,8 @@ const strings = {
     solved: "Rd1 is mate. That’s how the game ended, too.",
   },
   de: {
-    themeDark: "Dunkel",
-    themeLight: "Hell",
+    themeDark: "Nacht",
+    themeLight: "Tag",
     board: "Schachbrett aus Sicht von Schwarz",
     empty: "leer",
     names: { K: "König", R: "Turm", B: "Läufer", P: "Bauer" },
@@ -51,6 +51,10 @@ function applyLang() {
     el.dataset.enAlt ??= el.alt;
     el.alt = el.dataset[`${lang}Alt`];
   });
+  document.querySelectorAll("[data-de-label]").forEach((el) => {
+    el.dataset.enLabel ??= el.getAttribute("aria-label");
+    el.setAttribute("aria-label", el.dataset[`${lang}Label`]);
+  });
   langToggle.textContent = lang === "en" ? "Deutsch" : "English";
   langToggle.lang = lang === "en" ? "de" : "en";
   showTheme();
@@ -74,6 +78,7 @@ function isDark() {
 
 function showTheme() {
   themeToggle.textContent = strings[lang][isDark() ? "themeLight" : "themeDark"];
+  document.dispatchEvent(new CustomEvent("theme"));
 }
 
 themeToggle.addEventListener("click", () => {
@@ -83,6 +88,20 @@ themeToggle.addEventListener("click", () => {
 });
 
 systemDark.addEventListener("change", showTheme);
+
+/* ---- Detailansichten ---- */
+
+document.querySelectorAll("[data-more]").forEach((button) => {
+  button.addEventListener("click", () => document.getElementById(`more-${button.dataset.more}`).showModal());
+});
+
+document.querySelectorAll("dialog").forEach((dialog) => {
+  dialog.addEventListener("click", (event) => {
+    // Klick neben das Fenster trifft den dialog selbst
+    if (event.target === dialog || event.target.closest("[data-close]")) dialog.close();
+  });
+  dialog.addEventListener("close", () => (dialog.scrollTop = 0));
+});
 
 /* ---- Schachaufgabe ----
    Stellung: 8/p5r1/Pk5p/2b1p2P/8/5p2/5P2/4K3, Schwarz am Zug.
@@ -183,6 +202,8 @@ function drawBoard() {
     el.classList.toggle("taken", Boolean(code));
     el.classList.toggle("last", lastMove.includes(name));
   }
+  // scene.js zeichnet dasselbe Brett in 3D
+  document.dispatchEvent(new CustomEvent("board"));
 }
 
 function movePiece(from, to) {
@@ -289,3 +310,23 @@ document.getElementById("reset").addEventListener("click", () => {
 
 setUp();
 applyLang();
+
+// Schnittstelle für scene.js
+window.chess = {
+  pick,
+  targets,
+  files,
+  get pieces() {
+    return pieces;
+  },
+  get selected() {
+    return selected;
+  },
+  get lastMove() {
+    return lastMove;
+  },
+  get solved() {
+    return step === steps.length;
+  },
+};
+window.isNight = isDark;
