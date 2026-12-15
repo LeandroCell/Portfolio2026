@@ -1,206 +1,268 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       name="description"
-      content="Leandro Paolicelli — Informatik-Student, angehender Fachinformatiker Daten- und Prozessanalyse."
+      content="Leandro Paolicelli, computer science student in Bremen. Drive past his projects and solve a chess position on the way."
     />
+    <meta name="color-scheme" content="light dark" />
     <title>Leandro Paolicelli</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="modulepreload" href="vendor/three.module.min.js" />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;700&display=swap"
-      rel="stylesheet"
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2333629c' d='M13 3h6l7 22h4v4H2v-4h4z'/%3E%3Cpath fill='%23f3ead9' d='M10.600 12h10.800l2 6H8.600z'/%3E%3C/svg%3E"
     />
-    <style>
-      :root {
-        --bg: #0b0e14;
-        --panel: #11151d;
-        --border: #232a36;
-        --text: #d9dde5;
-        --text-dim: #8891a1;
-        --amber: #b23eff;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background: var(--bg);
-        color: var(--text);
-        font-family: "Manrope", sans-serif;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-      }
-
-      main {
-        width: 100%;
-        max-width: 620px;
-      }
-
-      .terminal {
-        background: var(--panel);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        overflow: hidden;
-      }
-
-      .titlebar {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 14px;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .dot {
-        width: 11px;
-        height: 11px;
-        border-radius: 50%;
-      }
-      .dot.red {
-        background: #ff5f56;
-      }
-      .dot.yellow {
-        background: #ffbd2e;
-      }
-      .dot.green {
-        background: #27c93f;
-      }
-
-      .titlebar span {
-        margin-left: auto;
-        margin-right: auto;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        color: var(--text-dim);
-      }
-
-      .body {
-        padding: 22px 20px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 14px;
-        line-height: 1.7;
-      }
-
-      .prompt {
-        color: var(--amber);
-      }
-      .cmd {
-        color: var(--text);
-      }
-      .out {
-        color: var(--text-dim);
-        margin: 4px 0 16px;
-      }
-
-      .cursor {
-        display: inline-block;
-        width: 8px;
-        height: 15px;
-        background: var(--amber);
-        margin-left: 2px;
-        animation: blink 1s step-end infinite;
-        vertical-align: text-bottom;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .cursor {
-          animation: none;
-        }
-      }
-
-      @keyframes blink {
-        50% {
-          opacity: 0;
-        }
-      }
-
-      .intro {
-        margin-top: 28px;
-        font-size: 16px;
-        line-height: 1.65;
-        color: var(--text);
-        max-width: 60ch;
-      }
-
-      .intro p {
-        margin: 0 0 14px;
-      }
-
-      .links {
-        margin-top: 22px;
-        display: flex;
-        gap: 18px;
-        flex-wrap: wrap;
-      }
-
-      .links a {
-        color: var(--text);
-        text-decoration: none;
-        border-bottom: 1px solid var(--text-dim);
-        padding-bottom: 2px;
-        font-size: 15px;
-        transition:
-          border-color 0.15s,
-          color 0.15s;
-      }
-
-      .links a:hover,
-      .links a:focus-visible {
-        color: var(--amber);
-        border-color: var(--amber);
-      }
-
-      .links a:focus-visible {
-        outline: 2px solid var(--amber);
-        outline-offset: 3px;
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Gespeichertes Theme vor dem ersten Zeichnen setzen, sonst blitzt es kurz
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    </script>
   </head>
   <body>
-    <main>
-      <div class="terminal">
-        <div class="titlebar">
-          <div class="dot red"></div>
-          <div class="dot yellow"></div>
-          <div class="dot green"></div>
-          <span>visitor@leandropaolicelli</span>
-        </div>
-        <div class="body">
-          <div>
-            <span class="prompt">$</span> <span class="cmd">whoami</span>
-          </div>
-          <div class="out">
-            Leandro Paolicelli — Informatik-Student, angehender Fachinformatiker
-            Daten- und Prozessanlyse
-          </div>
-          <div>
-            <span class="prompt">$</span> <span class="cmd">status</span>
-          </div>
-          <div class="out" style="margin-bottom: 0">
-            Seite im Aufbau..<span class="cursor"></span>
-          </div>
-        </div>
-      </div>
+    <!-- Englisch steht im HTML, Deutsch jeweils in data-de. script.js tauscht beides aus.
+         Jede <section class="stop"> ist ein Halt in der 3D-Welt, siehe "stops" in scene.js. -->
+    <a class="skip" href="#projects" data-de="Zu den Projekten springen">Skip to projects</a>
+    <canvas id="world" aria-hidden="true"></canvas>
 
-      <nav class="links">
-        <a
-          href="https://www.linkedin.com/in/leandro-p-62a85b262"
-          target="_blank"
-          >LinkedIn</a
-        >
-        <a href="https://github.com/LeandroCell" target="_blank">GitHub</a>
-        <a href="mailto:leandropaolicelli@gmail.com" target="_blank">E-Mail</a>
+    <header class="bar">
+      <nav aria-label="Main">
+        <a href="#projects" data-de="Projekte">Projects</a>
+        <a href="#background" data-de="Werdegang">Background</a>
+        <a href="#contact" data-de="Kontakt">Contact</a>
       </nav>
+      <div class="switches">
+        <button id="lang-toggle" type="button" lang="de">Deutsch</button>
+        <button id="theme-toggle" type="button">Night</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="stop hero">
+        <div class="pin">
+          <div class="intro">
+            <h1>Leandro <span>Paolicelli</span></h1>
+            <p
+              class="lead"
+              data-de="Ich studiere Informatik in Bremen, bin im Driverless-Team von Bremergy und baue nebenbei Software, die ich selbst benutzen will."
+            >
+              I study computer science in Bremen, I’m on the driverless team at
+              Bremergy, and on the side I build software I want to use myself.
+            </p>
+          </div>
+          <div class="puzzle">
+            <h2 data-de="Schwarz am Zug, Matt in zwei">Black to move, mate in two</h2>
+            <div id="board" class="board" role="group"></div>
+            <p id="status" class="status" role="status"></p>
+            <div class="actions">
+              <button id="hint" type="button" data-de="Tipp">Hint</button>
+              <button id="reset" type="button" data-de="Zurücksetzen">Reset</button>
+            </div>
+            <noscript><p>The board needs JavaScript. The solution is 1… Rd7 2. Kf1 Rd1#.</p></noscript>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop right" id="projects">
+        <div class="pin">
+          <article class="panel">
+            <h2>chess-coach</h2>
+            <p class="big" data-de="Importiert die eigenen Chess.com-Partien, findet die Fehler und trainiert genau die. Ich baue das mit Justin.">Imports your own Chess.com games, finds the mistakes and trains exactly those. I’m building it with Justin.</p>
+            <figure>
+              <svg class="curve" viewBox="0 0 400 122" role="img" aria-label="Winning chances over 47 moves: about even at first, 5 percent after move 32, won in the end" data-de-label="Gewinnchance über 47 Züge: anfangs ausgeglichen, nach Zug 32 nur 5 Prozent, am Ende gewonnen">
+                <line x1="6" x2="394" y1="61.0" y2="61.0" class="half" />
+                <polygon points="6,112 6.0,64.0 10.2,64.9 14.3,63.9 18.5,80.2 22.7,77.9 26.9,77.4 31.0,60.3 35.2,60.7 39.4,59.3 43.5,59.7 47.7,60.2 51.9,60.7 56.1,60.4 60.2,62.4 64.4,62.4 68.6,65.5 72.8,65.6 76.9,76.7 81.1,67.5 85.3,82.9 89.4,69.7 93.6,73.4 97.8,73.6 102.0,80.8 106.1,77.2 110.3,85.3 114.5,74.9 118.6,85.9 122.8,76.8 127.0,75.5 131.2,69.0 135.3,104.2 139.5,67.3 143.7,103.7 147.8,103.5 152.0,104.0 156.2,103.7 160.4,104.0 164.5,103.2 168.7,103.7 172.9,103.3 177.1,104.2 181.2,102.6 185.4,103.9 189.6,102.5 193.7,102.7 197.9,97.1 202.1,103.9 206.3,104.2 210.4,106.9 214.6,104.7 218.8,106.2 222.9,105.9 227.1,106.5 231.3,106.7 235.5,106.7 239.6,106.5 243.8,106.4 248.0,106.3 252.2,106.5 256.3,106.4 260.5,106.3 264.7,106.6 268.8,106.9 273.0,84.7 277.2,89.2 281.4,22.3 285.5,23.1 289.7,22.1 293.9,34.1 298.0,32.6 302.2,31.0 306.4,22.4 310.6,32.1 314.7,22.2 318.9,21.2 323.1,10.1 327.2,13.3 331.4,10.8 335.6,12.5 339.8,12.5 343.9,12.5 348.1,12.5 352.3,10.2 356.5,10.2 360.6,11.7 364.8,10.2 369.0,10.1 373.1,10.1 377.3,10.1 381.5,10.1 385.7,10.1 389.8,10.1 394.0,10.0 394,112" class="area" />
+                <polyline points="6.0,64.0 10.2,64.9 14.3,63.9 18.5,80.2 22.7,77.9 26.9,77.4 31.0,60.3 35.2,60.7 39.4,59.3 43.5,59.7 47.7,60.2 51.9,60.7 56.1,60.4 60.2,62.4 64.4,62.4 68.6,65.5 72.8,65.6 76.9,76.7 81.1,67.5 85.3,82.9 89.4,69.7 93.6,73.4 97.8,73.6 102.0,80.8 106.1,77.2 110.3,85.3 114.5,74.9 118.6,85.9 122.8,76.8 127.0,75.5 131.2,69.0 135.3,104.2 139.5,67.3 143.7,103.7 147.8,103.5 152.0,104.0 156.2,103.7 160.4,104.0 164.5,103.2 168.7,103.7 172.9,103.3 177.1,104.2 181.2,102.6 185.4,103.9 189.6,102.5 193.7,102.7 197.9,97.1 202.1,103.9 206.3,104.2 210.4,106.9 214.6,104.7 218.8,106.2 222.9,105.9 227.1,106.5 231.3,106.7 235.5,106.7 239.6,106.5 243.8,106.4 248.0,106.3 252.2,106.5 256.3,106.4 260.5,106.3 264.7,106.6 268.8,106.9 273.0,84.7 277.2,89.2 281.4,22.3 285.5,23.1 289.7,22.1 293.9,34.1 298.0,32.6 302.2,31.0 306.4,22.4 310.6,32.1 314.7,22.2 318.9,21.2 323.1,10.1 327.2,13.3 331.4,10.8 335.6,12.5 339.8,12.5 343.9,12.5 348.1,12.5 352.3,10.2 356.5,10.2 360.6,11.7 364.8,10.2 369.0,10.1 373.1,10.1 377.3,10.1 381.5,10.1 385.7,10.1 389.8,10.1 394.0,10.0" class="line" />
+                <circle cx="268.8" cy="106.9" r="5" class="dot" />
+                <text x="260.8" y="94.9" text-anchor="end">5 %</text>
+              </svg>
+              <figcaption data-de="Meine Gewinnchance in der Partie vom Start, bewertet von Stockfish. Nach Zug 32 lag sie bei 5 Prozent.">My winning chances in the game from the start, rated by Stockfish. After move 32 they were at 5 percent.</figcaption>
+            </figure>
+            <p class="meta">Python, FastAPI, SQLite, Rust, React</p>
+            <div class="actions">
+              <button type="button" data-more="coach" data-de="Mehr dazu">More about it</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stop right">
+        <div class="pin">
+          <article class="panel">
+            <h2>Pomodoro Brew</h2>
+            <p class="big" data-de="Ein Fokus-Timer als Tasse, die sich leert, während die Zeit läuft. Kaffee beim Arbeiten, grüner Tee in der Pause.">A focus timer drawn as a cup that empties as time runs. Coffee while you work, green tea in the break.</p>
+            <div class="screens">
+              <img src="img/pomodoro-focus.webp" width="480" height="950" alt="Focus phase: coffee, 25:00" data-de-alt="Fokusphase: Kaffee, 25:00" />
+              <img src="img/pomodoro-break.webp" width="480" height="950" alt="Short break: green tea, 05:00" data-de-alt="Kurze Pause: grüner Tee, 05:00" />
+            </div>
+            <p class="meta">TypeScript, React Native, Expo</p>
+            <div class="actions">
+              <button type="button" data-more="brew" data-de="Mehr dazu">More about it</button>
+              <button type="button" class="quiet only-3d" data-play="cup" data-de="Kaffee nachfüllen">Refill the coffee</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stop left">
+        <div class="pin">
+          <article class="panel">
+            <h2>Win-Challenge</h2>
+            <p class="big" data-de="Fünf Siege in Fortnite, danach drei in Folge in Rocket League. Diese App zählt für die ganze Gruppe mit.">Five wins in Fortnite, then three in a row in Rocket League. This app keeps count for the whole group.</p>
+            <figure>
+              <div class="overlay" role="img" aria-label="Stream overlay with example data: Fortnite 5 of 5 wins, Rocket League 1 of 3 in a row" data-de-label="Stream-Overlay mit Beispieldaten: Fortnite 5 von 5 Siegen, Rocket League 1 von 3 in Folge">
+                <div class="ov-head"><b>Challenge</b><span>1:42:07</span></div>
+                <div class="ov-game done"><i>1</i><b>Fortnite</b><span>5/5</span></div>
+                <div class="ov-game"><i>2</i><b>Rocket League</b><em><u class="on"></u><u></u><u></u></em></div>
+              </div>
+              <figcaption data-de="Das Stream-Overlay, hier nachgebaut mit Beispieldaten.">The stream overlay, rebuilt here with example data.</figcaption>
+            </figure>
+            <p class="meta">TypeScript, Next.js, Postgres</p>
+            <div class="actions">
+              <button type="button" data-more="win" data-de="Mehr dazu">More about it</button>
+              <button type="button" class="quiet only-3d" data-play="score" data-de="Sieg eintragen">Add a win</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stop right">
+        <div class="pin">
+          <article class="panel">
+            <h2 data-de="Stammbaum">Family tree</h2>
+            <p class="big" data-de="Ein Stammbaum zum Bearbeiten, mit Fotos, Quellen und Dokumenten zu jeder Person.">A family tree you can edit, with photos, sources and documents for every person.</p>
+            <figure>
+              <svg class="family" viewBox="0 0 400 124" role="img" aria-label="Sketch of the round view: Max in the middle, his mother's side on the left, his father's on the right" data-de-label="Skizze der runden Ansicht: Max in der Mitte, links die Seite der Mutter, rechts die des Vaters">
+                <path d="M200 62H120M120 62H82V28H40M82 62V96H40M200 62H280M280 62H318V28H360M318 62V96H360" />
+                <g class=me><rect x="167" y="50" width="66" height="24" rx="5" /><text x="200" y="66.5" text-anchor="middle">Max</text></g><g><rect x="87" y="50" width="66" height="24" rx="5" /><text x="120" y="66.5" text-anchor="middle">Anna</text></g><g><rect x="247" y="50" width="66" height="24" rx="5" /><text x="280" y="66.5" text-anchor="middle">Thomas</text></g><g><rect x="7" y="16" width="66" height="24" rx="5" /><text x="40" y="32.5" text-anchor="middle">Hans</text></g><g><rect x="7" y="84" width="66" height="24" rx="5" /><text x="40" y="100.5" text-anchor="middle">Grete</text></g><g><rect x="327" y="16" width="66" height="24" rx="5" /><text x="360" y="32.5" text-anchor="middle">Karl</text></g><g><rect x="327" y="84" width="66" height="24" rx="5" /><text x="360" y="100.5" text-anchor="middle">Erna</text></g>
+              </svg>
+              <figcaption data-de="So ist die runde Ansicht aufgebaut, mit der Beispielfamilie der App.">How the round view is laid out, with the app’s sample family.</figcaption>
+            </figure>
+            <p class="meta">TypeScript, React, D3, Postgres</p>
+            <div class="actions">
+              <button type="button" data-more="tree" data-de="Mehr dazu">More about it</button>
+              <button type="button" class="quiet only-3d" data-play="tree" data-de="Am Baum rütteln">Shake the tree</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stop left" id="background">
+        <div class="pin">
+          <article class="panel">
+            <h2 data-de="Ein Rennwagen ohne Fahrer">A race car without a driver</h2>
+            <p class="big" data-de="Seit November 2026 bin ich im Driverless-Team von Bremergy, dem Formula-Student-Team der Uni Bremen.">Since November 2026 I’ve been on the driverless team at Bremergy, the University of Bremen’s Formula Student team.</p>
+            <figure>
+              <svg class="plan" viewBox="0 0 400 124" role="img" aria-label="Track from above: blue cones on the left, yellow on the right, the planned line in between" data-de-label="Strecke von oben: links blaue, rechts gelbe Pylonen, dazwischen die geplante Linie">
+                <path d="M14.0 62.0 L20.2 65.6 L26.4 69.1 L32.6 72.6 L38.8 75.9 L45.0 78.9 L51.2 81.8 L57.4 84.3 L63.6 86.6 L69.8 88.5 L76.0 90.0 L82.2 91.1 L88.4 91.7 L94.6 92.0 L100.8 91.8 L107.0 91.2 L113.2 90.2 L119.4 88.8 L125.6 86.9 L131.8 84.8 L138.0 82.3 L144.2 79.5 L150.4 76.4 L156.6 73.2 L162.8 69.8 L169.0 66.2 L175.2 62.6 L181.4 59.1 L187.6 55.5 L193.8 52.0 L200.0 48.7 L206.2 45.6 L212.4 42.7 L218.6 40.1 L224.8 37.8 L231.0 35.9 L237.2 34.3 L243.4 33.1 L249.6 32.3 L255.8 32.0 L262.0 32.1 L268.2 32.6 L274.4 33.6 L280.6 35.0 L286.8 36.7 L293.0 38.8 L299.2 41.3 L305.4 44.0 L311.6 47.0 L317.8 50.2 L324.0 53.6 L330.2 57.1 L336.4 60.7 L342.6 64.3 L348.8 67.9 L355.0 71.3 L361.2 74.7 L367.4 77.9 L373.6 80.8 L379.8 83.5 L386.0 85.8" class="way" pathLength="100" />
+                <path d="M14.0 62.0 L20.2 65.6 L26.4 69.1 L32.6 72.6 L38.8 75.9 L45.0 78.9 L51.2 81.8 L57.4 84.3 L63.6 86.6 L69.8 88.5 L76.0 90.0 L82.2 91.1 L88.4 91.7 L94.6 92.0 L100.8 91.8 L107.0 91.2 L113.2 90.2 L119.4 88.8 L125.6 86.9 L131.8 84.8 L138.0 82.3 L144.2 79.5 L150.4 76.4 L156.6 73.2 L162.8 69.8 L169.0 66.2 L175.2 62.6 L181.4 59.1 L187.6 55.5 L193.8 52.0 L200.0 48.7 L206.2 45.6 L212.4 42.7 L218.6 40.1 L224.8 37.8 L231.0 35.9 L237.2 34.3 L243.4 33.1 L249.6 32.3 L255.8 32.0 L262.0 32.1 L268.2 32.6 L274.4 33.6 L280.6 35.0 L286.8 36.7 L293.0 38.8 L299.2 41.3 L305.4 44.0 L311.6 47.0 L317.8 50.2 L324.0 53.6 L330.2 57.1 L336.4 60.7 L342.6 64.3 L348.8 67.9 L355.0 71.3 L361.2 74.7 L367.4 77.9 L373.6 80.8 L379.8 83.5 L386.0 85.8" class="drive" pathLength="100" />
+                <g fill="#33629c"><circle cx="22.5" cy="47.3" r="3.6" /><circle cx="48.2" cy="61.6" r="3.6" /><circle cx="72.0" cy="71.4" r="3.6" /><circle cx="94.0" cy="75.0" r="3.6" /><circle cx="115.8" cy="72.1" r="3.6" /><circle cx="139.4" cy="62.9" r="3.6" /><circle cx="164.9" cy="49.0" r="3.6" /><circle cx="192.1" cy="33.6" r="3.6" /><circle cx="221.3" cy="21.0" r="3.6" /><circle cx="252.3" cy="15.1" r="3.6" /><circle cx="283.7" cy="18.2" r="3.6" /><circle cx="313.5" cy="29.0" r="3.6" /><circle cx="341.4" cy="43.9" r="3.6" /><circle cx="367.4" cy="58.8" r="3.6" /><circle cx="391.7" cy="69.8" r="3.6" /></g>
+                <g fill="#e3b23c"><circle cx="5.5" cy="76.7" r="3.6" /><circle cx="32.9" cy="91.9" r="3.6" /><circle cx="62.3" cy="104.0" r="3.6" /><circle cx="93.4" cy="109.0" r="3.6" /><circle cx="124.7" cy="104.9" r="3.6" /><circle cx="154.3" cy="93.5" r="3.6" /><circle cx="182.0" cy="78.4" r="3.6" /><circle cx="207.9" cy="63.8" r="3.6" /><circle cx="231.9" cy="53.4" r="3.6" /><circle cx="254.0" cy="49.1" r="3.6" /><circle cx="275.7" cy="51.3" r="3.6" /><circle cx="299.0" cy="59.8" r="3.6" /><circle cx="324.4" cy="73.4" r="3.6" /><circle cx="351.4" cy="88.7" r="3.6" /><circle cx="380.3" cy="101.8" r="3.6" /></g>
+              </svg>
+              <figcaption data-de="Links blaue Pylonen, rechts gelbe. Der Wagen muss sie erkennen, daraus die Strecke ableiten und die Linie dazwischen fahren.">Blue cones on the left, yellow on the right. The car has to spot them, work out the track and drive the line in between.</figcaption>
+            </figure>
+            <p class="extra" data-de="Es sitzt niemand drin, deshalb landet jeder Fehler in der Software auf der Strecke. Ich arbeite dort mit Python und Git.">Nobody sits in it, so every mistake in the software ends up on the track. I work with Python and Git there.</p>
+            <p class="meta only-3d" data-de="Die Pylonen kann man übrigens umwerfen.">The cones can be knocked over, by the way.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="stop right">
+        <div class="pin">
+          <article class="panel">
+            <h2 data-de="Informatik in Bremen">Computer science in Bremen</h2>
+            <p class="big" data-de="Seit Oktober 2025 mache ich meinen Bachelor an der Universität Bremen. Mein Ziel sind Daten: Data Engineering und Data Science.">I’ve been doing my bachelor’s at the University of Bremen since October 2025. Where I want to go is data: data engineering and data science.</p>
+            <dl class="timeline">
+              <div><dt data-de="seit Oktober 2025">since October 2025</dt><dd><strong data-de="Universität Bremen">University of Bremen</strong><span data-de="Bachelor Informatik, unter anderem mit Künstlicher Intelligenz und Betriebssystemen">BSc Computer Science, with artificial intelligence and operating systems among the topics</span></dd></div>
+              <div><dt data-de="2022 bis 2025">2022 to 2025</dt><dd><strong>HLA Flensburg</strong><span data-de="Allgemeine Hochschulreife">Abitur (university entrance qualification)</span></dd></div>
+            </dl>
+            <p class="extra" data-de="Deutsch ist meine Muttersprache, Englisch spreche ich fließend und Italienisch ein bisschen.">German is my native language, my English is fluent, and I know some Italian.</p>
+            <div class="actions only-3d">
+              <button type="button" data-play="town" data-de="Stadtmusikanten wecken">Wake the Town Musicians</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stop left last" id="contact">
+        <div class="pin">
+          <div class="panel finish">
+            <h2 data-de="Schreib mir">Write to me</h2>
+            <p class="big" data-de="Über Schach, Driverless oder etwas, das du gerade baust.">
+              About chess, driverless, or something you’re building.
+            </p>
+            <p class="contact-links">
+              <a href="mailto:leandropaolicelli@gmail.com">leandropaolicelli@gmail.com</a>
+              <a href="https://www.linkedin.com/in/leandropaolicelli">LinkedIn</a>
+              <a href="https://github.com/LeandroCell">GitHub</a>
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- Detailansichten, geöffnet über data-more -->
+    <dialog id="more-coach" aria-labelledby="more-coach-title">
+      <button type="button" class="close" data-close data-de="Schließen">Close</button>
+      <h2 id="more-coach-title">chess-coach</h2>
+      <div class="story">
+        <section><h3 data-de="Von der Partie zur Übung">From a game to an exercise</h3><p data-de="Fertige Partien kommen automatisch von Chess.com. Stockfish bewertet dann jede Stellung, und der Verlust an Gewinnchance entscheidet, ob ein Zug ungenau, ein Fehler oder ein Patzer war. Die eigenen Patzer kommen als Aufgaben wieder, mit jedem richtigen Lösen in größeren Abständen.">Finished games come in from Chess.com on their own. Stockfish then rates every position, and the drop in winning chances decides whether a move was an inaccuracy, a mistake or a blunder. Your own blunders come back as puzzles, at longer and longer intervals as you solve them.</p></section>
+        <section><h3 data-de="Das Sprachmodell erklärt nur">The language model only explains</h3><p data-de="Es bekommt die Fakten von der Engine und formuliert sie. Jeder Zug, den es nennt, wird gegen die Regeln und die Linien von Stockfish geprüft. Selbst bewerten darf es nie.">It gets the facts from the engine and puts them into words. Every move it mentions is checked against the rules and Stockfish’s lines. It never rates a move itself.</p></section>
+        <section><h3 data-de="Die eigene Engine">Our own engine</h3><p data-de="Sie ist in Rust geschrieben, ohne fertige Schachbibliothek, als Projekt zum Lernen. In Testpartien gegen ein gedrosseltes Stockfish kam sie auf etwa 1850 Elo auf dessen Skala, plus oder minus 100. In der App kann man gegen sie spielen.">It’s written in Rust without a ready-made chess library, as a project to learn from. In test matches against a throttled Stockfish it reached about 1850 Elo on Stockfish’s scale, give or take 100. You can play against it in the app.</p></section>
+        <section><h3 data-de="Zwei Leute, ein Repository">Two people, one repository</h3><p data-de="Justin baut die Web-App, ich das Backend und die Engine. Wir legen zuerst die Schnittstelle fest, dann arbeitet jeder auf seiner Seite, und gemergt wird erst mit grünen Tests. Alles läuft lokal, deshalb gibt es keine öffentliche Demo.">Justin builds the web app, I build the backend and the engine. We agree on the interface first, then each of us works on their own side, and nothing is merged until the tests pass. It all runs locally, so there is no public demo.</p></section>
+      </div>
+      <p class="links">
+          <a href="https://github.com/LeandroCell/chess-coach" data-de="Code von chess-coach">chess-coach code</a>
+          <a href="https://github.com/Vae03" data-de="Justin auf GitHub">Justin on GitHub</a>
+      </p>
+    </dialog>
+    <dialog id="more-brew" aria-labelledby="more-brew-title">
+      <button type="button" class="close" data-close data-de="Schließen">Close</button>
+      <h2 id="more-brew-title">Pomodoro Brew</h2>
+      <div class="gallery">
+        <img src="img/pomodoro-focus.webp" width="480" height="950" loading="lazy" alt="Focus phase: coffee, 25:00" data-de-alt="Fokusphase: Kaffee, 25:00" />
+        <img src="img/pomodoro-break.webp" width="480" height="950" loading="lazy" alt="Short break: green tea, 05:00" data-de-alt="Kurze Pause: grüner Tee, 05:00" />
+        <img src="img/pomodoro-settings.webp" width="480" height="950" loading="lazy" alt="Settings with the length of each phase" data-de-alt="Einstellungen mit der Länge jeder Phase" />
+      </div>
+      <div class="story">
+        <section><h3 data-de="Ein Timer, der nicht wegläuft">A timer that doesn’t drift</h3><p data-de="Viele Timer zählen Sekunde für Sekunde herunter und liegen falsch, sobald das Handy schläft. Dieser merkt sich, wann die Phase endet, und rechnet den Rest aus der Uhrzeit. Sind inzwischen mehrere Phasen vergangen, holt er sie nach.">Many timers count down second by second and go wrong as soon as the phone sleeps. This one remembers when the phase ends and works out the rest from the clock. If several phases have passed in the meantime, it catches up on them.</p></section>
+        <section><h3 data-de="Eine Codebasis, drei Plattformen">One codebase, three platforms</h3><p data-de="Er läuft auf iOS, Android und im Browser, dort installierbar und offline nutzbar. Am Ende einer Phase kommen eine Benachrichtigung und ein Ton.">It runs on iOS, Android and in the browser, where you can install it and use it offline. At the end of a phase you get a notification and a sound.</p></section>
+        <section><h3 data-de="Die Daten bleiben bei dir">Your data stays with you</h3><p data-de="Einheiten, Serien und Wochenstatistik liegen nur auf dem Gerät. Wer sie woanders braucht, exportiert sie als CSV.">Sessions, streaks and weekly statistics are stored on the device only. If you want them elsewhere, you can export them as CSV.</p></section>
+      </div>
+      <p class="links">
+          <a href="https://dist-nine-chi-71.vercel.app" data-de="Pomodoro Brew öffnen">Open Pomodoro Brew</a>
+          <a href="https://github.com/LeandroCell/PomodoroApp" data-de="Code von Pomodoro Brew">Pomodoro Brew code</a>
+      </p>
+    </dialog>
+    <dialog id="more-win" aria-labelledby="more-win-title">
+      <button type="button" class="close" data-close data-de="Schließen">Close</button>
+      <h2 id="more-win-title">Win-Challenge</h2>
+      <div class="story">
+        <section><h3 data-de="Zwei Arten von Zielen">Two kinds of goals</h3><p data-de="Jedes Spiel zählt entweder Siege insgesamt oder Siege in Folge. Bei einer Serie wirft eine Niederlage auf null zurück. Für die ganze Challenge läuft ein Timer, der von selbst stoppt, wenn alles geschafft ist.">Each game counts either wins in total or wins in a row. With a streak, one defeat sets you back to zero. One timer runs for the whole challenge and stops by itself when everything is done.</p></section>
+        <section><h3 data-de="Alle sehen denselben Stand">Everyone sees the same score</h3><p data-de="Die Gruppe teilt sich ein Passwort. Wer einen Sieg einträgt, tut das für alle, und die Seite aktualisiert sich alle fünf Sekunden.">The group shares one password. Whoever enters a win does it for everyone, and the page refreshes every five seconds.</p></section>
+        <section><h3 data-de="Fürs Streamen gemacht">Made for streaming</h3><p data-de="Jede Challenge hat ein durchsichtiges Overlay für OBS mit Timer, Fortschritt und Spieleliste. Der Link dazu darf nur lesen, damit kann also niemand den Stand ändern.">Each challenge has a transparent overlay for OBS with the timer, progress and list of games. Its link can only read, so nobody can use it to change the score.</p></section>
+      </div>
+      <p class="links">
+          <a href="https://github.com/LeandroCell/Win-Challenge" data-de="Code von Win-Challenge">Win-Challenge code</a>
+      </p>
+    </dialog>
+    <dialog id="more-tree" aria-labelledby="more-tree-title">
+      <button type="button" class="close" data-close data-de="Schließen">Close</button>
+      <h2 id="more-tree-title" data-de="Stammbaum">Family tree</h2>
+      <div class="story">
+        <section><h3 data-de="Zwei Ansichten">Two ways to look at it</h3><p data-de="Die klassische Ansicht zeigt die Vorfahren einer Person, auf Wunsch mit Geschwistern. Die runde Ansicht setzt die Person in die Mitte, links die Seite der Mutter, rechts die des Vaters, und jede Generation fächert weiter auf.">The classic view shows the ancestors of one person, with siblings if you like. The round view puts that person in the middle, the mother’s side on the left, the father’s on the right, and every generation fans out further.</p></section>
+        <section><h3 data-de="Mehr als Namen und Daten">More than names and dates</h3><p data-de="Zu jeder Person gehören Fotos, Quellen und Dokumente, zum Beispiel eine Geburtsurkunde. Bilder öffnen sich groß mit Bildunterschrift.">Each person can have photos, sources and documents, such as a birth certificate. Pictures open large with their caption.</p></section>
+        <section><h3 data-de="Versteht sich mit anderen Programmen">Works with other software</h3><p data-de="Er liest und schreibt GEDCOM, das Austauschformat von Ahnenforschungs-Programmen. Ein vorhandener Stammbaum muss also nicht neu eingetippt werden.">It reads and writes GEDCOM, the exchange format used by genealogy software, so an existing tree doesn’t have to be typed in again.</p></section>
+      </div>
+      <p class="links">
+          <a href="https://github.com/LeandroCell/Stammbaum" data-de="Code vom Stammbaum">Family tree code</a>
+      </p>
+    </dialog>
+    <script src="script.js"></script>
+    <script type="module" src="scene.js"></script>
   </body>
 </html>
