@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       name="description"
@@ -57,7 +57,8 @@
           <div class="puzzle">
             <h2 data-de="Schwarz am Zug, Matt in zwei">Black to move, mate in two</h2>
             <div id="board" class="board" role="group"></div>
-            <p id="status" class="status" role="status"></p>
+            <p id="feedback" class="feedback" role="status"></p>
+            <p id="status" class="status"></p>
             <div class="actions">
               <button id="hint" type="button" data-de="Tipp">Hint</button>
               <button id="reset" type="button" data-de="Zurücksetzen">Reset</button>
@@ -71,7 +72,7 @@
         <div class="pin">
           <article class="panel">
             <h2>chess-coach</h2>
-            <p class="big" data-de="Importiert die eigenen Chess.com-Partien, findet die Fehler und trainiert genau die. Ich baue das mit Justin.">Imports your own Chess.com games, finds the mistakes and trains exactly those. I’m building it with Justin.</p>
+            <p class="big" data-de="Importiert die eigenen Chess.com-Partien, findet die Fehler und trainiert genau die. Wir bauen das zu zweit.">Imports your own Chess.com games, finds the mistakes and trains exactly those. Two of us are building it.</p>
             <figure>
               <svg class="curve" viewBox="0 0 400 122" role="img" aria-label="Winning chances over 47 moves: about even at first, 5 percent after move 32, won in the end" data-de-label="Gewinnchance über 47 Züge: anfangs ausgeglichen, nach Zug 32 nur 5 Prozent, am Ende gewonnen">
                 <line x1="6" x2="394" y1="61.0" y2="61.0" class="half" />
@@ -213,11 +214,10 @@
         <section><h3 data-de="Von der Partie zur Übung">From a game to an exercise</h3><p data-de="Fertige Partien kommen automatisch von Chess.com. Stockfish bewertet dann jede Stellung, und der Verlust an Gewinnchance entscheidet, ob ein Zug ungenau, ein Fehler oder ein Patzer war. Die eigenen Patzer kommen als Aufgaben wieder, mit jedem richtigen Lösen in größeren Abständen.">Finished games come in from Chess.com on their own. Stockfish then rates every position, and the drop in winning chances decides whether a move was an inaccuracy, a mistake or a blunder. Your own blunders come back as puzzles, at longer and longer intervals as you solve them.</p></section>
         <section><h3 data-de="Das Sprachmodell erklärt nur">The language model only explains</h3><p data-de="Es bekommt die Fakten von der Engine und formuliert sie. Jeder Zug, den es nennt, wird gegen die Regeln und die Linien von Stockfish geprüft. Selbst bewerten darf es nie.">It gets the facts from the engine and puts them into words. Every move it mentions is checked against the rules and Stockfish’s lines. It never rates a move itself.</p></section>
         <section><h3 data-de="Die eigene Engine">Our own engine</h3><p data-de="Sie ist in Rust geschrieben, ohne fertige Schachbibliothek, als Projekt zum Lernen. In Testpartien gegen ein gedrosseltes Stockfish kam sie auf etwa 1850 Elo auf dessen Skala, plus oder minus 100. In der App kann man gegen sie spielen.">It’s written in Rust without a ready-made chess library, as a project to learn from. In test matches against a throttled Stockfish it reached about 1850 Elo on Stockfish’s scale, give or take 100. You can play against it in the app.</p></section>
-        <section><h3 data-de="Zwei Leute, ein Repository">Two people, one repository</h3><p data-de="Justin baut die Web-App, ich das Backend und die Engine. Wir legen zuerst die Schnittstelle fest, dann arbeitet jeder auf seiner Seite, und gemergt wird erst mit grünen Tests. Alles läuft lokal, deshalb gibt es keine öffentliche Demo.">Justin builds the web app, I build the backend and the engine. We agree on the interface first, then each of us works on their own side, and nothing is merged until the tests pass. It all runs locally, so there is no public demo.</p></section>
+        <section><h3 data-de="Zwei Leute, ein Repository">Two people, one repository</h3><p data-de="Ich baue das Backend und die Engine, die Web-App kommt von meinem Teampartner. Wir legen zuerst die Schnittstelle fest, dann arbeitet jeder auf seiner Seite, und gemergt wird erst mit grünen Tests. Alles läuft lokal, deshalb gibt es keine öffentliche Demo.">I build the backend and the engine, my teammate builds the web app. We agree on the interface first, then each of us works on their own side, and nothing is merged until the tests pass. It all runs locally, so there is no public demo.</p></section>
       </div>
       <p class="links">
           <a href="https://github.com/LeandroCell/chess-coach" data-de="Code von chess-coach">chess-coach code</a>
-          <a href="https://github.com/Vae03" data-de="Justin auf GitHub">Justin on GitHub</a>
       </p>
     </dialog>
     <dialog id="more-brew" aria-labelledby="more-brew-title">

@@ -133,6 +133,8 @@ const shapes = {
 
 const board = document.getElementById("board");
 const statusLine = document.getElementById("status");
+const feedback = document.getElementById("feedback");
+const tones = { hint1: "hint", hint2: "hint", wrong1: "wrong", wrong2: "wrong", reply: "right", solved: "right" };
 const squares = {};
 const files = "hgfedcba"; // Schwarz sitzt unten
 
@@ -142,6 +144,7 @@ let selected;
 let message;
 let busy = false;
 let lastMove = [];
+let tried = null; // falscher Zug: { from, to, out }, "out" solange die Figur dort steht
 
 for (let i = 0; i < 64; i++) {
   const name = files[i % 8] + (Math.floor(i / 8) + 1);
@@ -177,7 +180,17 @@ function setUp() {
   step = 0;
   selected = null;
   lastMove = [];
-  message = "start";
+  tried = null;
+  say("start");
+}
+
+// Rückmeldungen erscheinen groß am Brett, links steht weiter die Aufgabe
+function say(key) {
+  message = key;
+  feedback.classList.remove("show");
+  void feedback.offsetWidth; // Einblenden auch dann neu starten, wenn die Meldung gleich bleibt
+  feedback.dataset.tone = tones[key] ?? "";
+  feedback.classList.toggle("show", key in tones);
 }
 
 function targets() {
@@ -189,7 +202,8 @@ function drawBoard() {
   const t = strings[lang];
   const open = targets();
   board.setAttribute("aria-label", t.board);
-  statusLine.textContent = t[message];
+  statusLine.textContent = t.start;
+  feedback.textContent = message in tones ? t[message] : "";
   for (const [name, el] of Object.entries(squares)) {
     const code = pieces[name]?.code;
     const label = code
@@ -201,6 +215,7 @@ function drawBoard() {
     el.classList.toggle("target", open.includes(name));
     el.classList.toggle("taken", Boolean(code));
     el.classList.toggle("last", lastMove.includes(name));
+    el.classList.toggle("wrong", tried?.to === name);
   }
   // scene.js zeichnet dasselbe Brett in 3D
   document.dispatchEvent(new CustomEvent("board"));
@@ -219,18 +234,29 @@ function tryMove(to) {
   selected = null;
   const { from: rightFrom, to: rightTo } = steps[step];
   if (from !== rightFrom || to !== rightTo) {
-    message = step === 0 ? "wrong1" : "wrong2";
+    // Zug kurz zeigen, dann zurücknehmen
+    const { el } = pieces[from];
+    tried = { from, to, out: true };
+    place(el, to);
+    say(step === 0 ? "wrong1" : "wrong2");
+    busy = true;
     drawBoard();
+    setTimeout(() => {
+      place(el, from);
+      tried.out = false;
+      busy = false;
+      drawBoard();
+    }, 750);
     return;
   }
   movePiece(from, to);
   step++;
   if (step === steps.length) {
-    message = "solved";
+    say("solved");
     drawBoard();
     return;
   }
-  message = "reply";
+  say("reply");
   busy = true;
   drawBoard();
   setTimeout(() => {
@@ -242,6 +268,7 @@ function tryMove(to) {
 
 function pick(name) {
   if (busy || step === steps.length) return;
+  tried = null;
   if (targets().includes(name)) {
     tryMove(name);
     return;
@@ -298,7 +325,8 @@ board.addEventListener("keydown", (event) => {
 
 document.getElementById("hint").addEventListener("click", () => {
   if (busy || step === steps.length) return;
-  message = step === 0 ? "hint1" : "hint2";
+  tried = null;
+  say(step === 0 ? "hint1" : "hint2");
   drawBoard();
 });
 
@@ -324,6 +352,9 @@ window.chess = {
   },
   get lastMove() {
     return lastMove;
+  },
+  get tried() {
+    return tried;
   },
   get solved() {
     return step === steps.length;

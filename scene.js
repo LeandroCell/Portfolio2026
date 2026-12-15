@@ -481,6 +481,7 @@ function start() {
   const squareAt = (name) => [FILES.indexOf(name[0]) - 3.5, Number(name[1]) - 4.5];
   const markSelect = new THREE.MeshBasicMaterial({ color: YELLOW });
   const markLast = new THREE.MeshBasicMaterial({ color: YELLOW, transparent: true, opacity: 0.5 });
+  const markWrong = new THREE.MeshBasicMaterial({ color: RED });
   const markFocus = new THREE.MeshBasicMaterial({ color: RED, transparent: true, opacity: 0.75 });
   const dotGeo = tube(0.15, 0.15, 0.03, 24);
   const tileGeo = box(1, 0.12, 1);
@@ -539,7 +540,7 @@ function start() {
   let celebrated = false;
 
   function syncBoard() {
-    const { pieces, selected, lastMove, solved } = window.chess;
+    const { pieces, selected, lastMove, tried, solved } = window.chess;
     const open = window.chess.targets();
     const alive = new Set(Object.values(pieces));
     for (const [piece, g] of figures) {
@@ -549,7 +550,7 @@ function start() {
     }
     let drops = 0;
     for (const [square, piece] of Object.entries(pieces)) {
-      const [x, z] = squareAt(square);
+      const [x, z] = squareAt(tried?.out && tried.from === square ? tried.to : square);
       let g = figures.get(piece);
       if (!g) {
         g = makeFigure(piece.code);
@@ -565,8 +566,8 @@ function start() {
       ? document.activeElement.dataset.square
       : null;
     for (const [name, { mark, dot }] of Object.entries(marks)) {
-      mark.visible = name === selected || lastMove.includes(name) || name === focused;
-      mark.material = name === focused ? markFocus : name === selected ? markSelect : markLast;
+      mark.visible = name === selected || lastMove.includes(name) || name === tried?.to || name === focused;
+      mark.material = name === tried?.to ? markWrong : name === focused ? markFocus : name === selected ? markSelect : markLast;
       dot.visible = open.includes(name);
     }
     if (solved && !celebrated) gale.value = 1;
@@ -972,16 +973,36 @@ function start() {
   let portrait = false;
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 
+  let short = false; // Handy quer
+  const gaps = []; // hochkant je Halt: freier Streifen zwischen Text oben und Text unten, in Pixeln
+  const room = { middle: 0, size: 1 };
+
+  function measure() {
+    sections.forEach((section, i) => {
+      const intro = section.querySelector(".intro");
+      const below = section.querySelector(".panel, .puzzle");
+      const top = intro ? intro.offsetTop + intro.offsetHeight : 64;
+      gaps[i] = { middle: (top + below.offsetTop) / 2, size: Math.max(90, below.offsetTop - top) };
+    });
+  }
+
   function resize() {
+    if (canvas.clientWidth === width && canvas.clientHeight === height) return;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    portrait = width <= 820 || width <= height;
+    portrait = width <= height || (width <= 820 && height > 500);
+    short = !portrait && height <= 500;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
   }
   window.addEventListener("resize", resize);
   resize();
+  measure();
+  Object.assign(room, gaps[Math.round(progress)]);
+  // Textlänge ändert sich mit Sprache, Schrift und Rückmeldung
+  const sizes = new ResizeObserver(measure);
+  document.querySelectorAll(".pin, .intro, .panel, .puzzle").forEach((el) => sizes.observe(el));
 
   const eye = new THREE.Vector3();
   const look = new THREE.Vector3();
@@ -1003,16 +1024,26 @@ function start() {
       eye.y += arc * 2.5;
       look.x += arc * swing * 0.4;
     }
+    let back = 1;
     if (portrait) {
-      const far = clamp(0.98 / camera.aspect, 1, 2.1);
-      eye.sub(look).multiplyScalar(far).add(look);
+      // So weit zurück, dass das Objekt in den freien Streifen passt
+      const ease = calm ? 1 : 1 - Math.exp(-6 * dt);
+      room.middle = lerp(room.middle, lerp(gaps[i].middle, gaps[i + 1].middle, t), ease);
+      room.size = lerp(room.size, lerp(gaps[i].size, gaps[i + 1].size, t), ease);
+      const need = lerp(i ? 0.72 : 0.64, 0.72, t) * (height / room.size);
+      back = clamp(Math.max(0.98 / camera.aspect, need), 1, 3.4);
+      eye.sub(look).multiplyScalar(back).add(look);
     }
+    // Bis zum 2,1-Fachen war der Dunst gut, weiter weg muss er mitwandern
+    const haze = Math.max(1, back / 2.1);
+    scene.fog.near = 34 * haze;
+    scene.fog.far = 125 * haze;
     mouse.sx = damp(mouse.sx, mouse.x, 4, dt);
     mouse.sy = damp(mouse.sy, mouse.y, 4, dt);
     camera.position.set(eye.x + mouse.sx * 0.9, Math.max(1, eye.y - mouse.sy * 0.5), eye.z);
     camera.lookAt(look);
     const dx = portrait ? 0 : -lerp(a.side, b.side, t) * width * 0.2;
-    const dy = portrait ? height * lerp(i ? 0.24 : -0.1, 0.24, t) : 0;
+    const dy = portrait ? height / 2 - room.middle : short ? -height * 0.06 : 0;
     camera.setViewOffset(width, height, dx, dy, width, height);
 
     const dark = window.isNight() ? 1 : 0;
@@ -1343,6 +1374,18 @@ function start() {
   document.addEventListener("board", syncBoard);
   syncBoard();
 
+  // Die Rückmeldung zur Schachaufgabe sitzt an der vorderen Brettkante (hochkant unter dem Brett, siehe style.css)
+  const feedback = document.getElementById("feedback");
+  const edge = new THREE.Vector3();
+  function placeFeedback() {
+    feedback.classList.toggle("away", !portrait && !short && progress > 0.12);
+    if (portrait || short || !feedback.classList.contains("show")) return;
+    edge.set(0, 0.2, 4.45).project(camera);
+    const y = ((1 - edge.y) / 2) * height + 14;
+    feedback.style.setProperty("--x", `${((edge.x + 1) / 2) * width}px`);
+    feedback.style.setProperty("--y", `${Math.min(y, height - feedback.offsetHeight - 20)}px`);
+  }
+
   /* ---- Los ---- */
 
   let last = performance.now();
@@ -1360,6 +1403,7 @@ function start() {
     moveBirds(dt, time);
     if (!calm) wind.value += dt * (1 + gale.value * 1.5);
     gale.value = calm ? 0 : damp(gale.value, 0, 0.45, dt);
+    placeFeedback();
     renderer.render(scene, camera);
   });
 }
