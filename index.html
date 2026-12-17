@@ -141,7 +141,7 @@
           <strong class="words" data-de="Software, die ich selbst benutzen will.">software I want to use myself.</strong>
         </p>
         <dl class="facts">
-          <div class="reveal"><dt>4</dt><dd data-de="Projekte neben dem Studium">side projects next to my studies</dd></div>
+          <div class="reveal"><dt>5</dt><dd data-de="Projekte neben dem Studium">side projects next to my studies</dd></div>
           <div class="reveal"><dt>~1850</dt><dd data-de="Elo für unsere eigene Schach-Engine in Rust">Elo for our own chess engine in Rust</dd></div>
           <div class="reveal"><dt>3</dt><dd data-de="Sprachen: Deutsch, Englisch, ein bisschen Italienisch">languages: German, English, some Italian</dd></div>
         </dl>
@@ -278,7 +278,51 @@
 
           <article class="project">
             <div class="project-info">
-              <p class="tag-row"><span class="num">02</span><span class="eyebrow" data-de="App · iOS, Android, Web">App · iOS, Android, web</span></p>
+              <p class="tag-row"><span class="num">02</span><span class="eyebrow" data-de="IoT- und Datenplattform">IoT and data platform</span><span class="chip live" data-de="In Arbeit">In progress</span></p>
+              <h3>Home Data System</h3>
+              <p class="desc" data-de="Ein privates Lern-, IoT- und Datenplattformprojekt. Ein ESP32-S3 misst Temperatur und Helligkeit, ein Raspberry Pi misst die Netzwerkqualität im Heimnetz. Beide Datenquellen landen in einer lokalen Datenplattform, in der sie validiert, gespeichert und analysiert werden.">A private learning, IoT and data platform project. An ESP32-S3 measures temperature and brightness, a Raspberry Pi measures the quality of my home network. Both sources end up in a local data platform where they are validated, stored and analyzed.</p>
+              <ol class="highlights">
+                <li data-de="ESP32-S3: Temperatur und Helligkeit">ESP32-S3: temperature and brightness</li>
+                <li data-de="Raspberry Pi: Netzwerkqualität">Raspberry Pi: network quality</li>
+                <li data-de="Validiert, gespeichert, analysiert">Validated, stored, analyzed</li>
+                <li data-de="Komplett lokal, ohne Cloud">Fully local, no cloud</li>
+              </ol>
+              <ul class="tags"><li>ESP32-S3</li><li>Raspberry Pi</li><li>IoT</li><li>Data engineering</li></ul>
+            </div>
+            <figure class="project-visual">
+              <div class="flow" role="img" aria-label="Data flow: the ESP32-S3 and the Raspberry Pi send their readings to a local data platform that validates, stores and analyzes them, all inside the home network without a cloud" data-de-label="Datenfluss: ESP32-S3 und Raspberry Pi schicken ihre Messwerte an eine lokale Datenplattform, die sie validiert, speichert und analysiert, alles im Heimnetz ohne Cloud">
+                <span class="net-label" data-de="Heimnetz">Home network</span>
+                <span class="no-cloud" data-de="keine Cloud">no cloud</span>
+                <div class="node esp">
+                  <span class="node-kind">ESP32-S3</span>
+                  <strong data-de="Temperatur, Helligkeit">Temperature, brightness</strong>
+                  <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,20 10,18 20,19 30,14 40,12 50,13 60,9 70,10 80,7 90,9 100,6" /></svg>
+                </div>
+                <div class="node pi">
+                  <span class="node-kind">Raspberry Pi</span>
+                  <strong data-de="Netzwerkqualität">Network quality</strong>
+                  <svg class="spark bars" viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M3 28V16M13 28V12M23 28V18M33 28V10M43 28V14M53 28V6M63 28V13M73 28V9M83 28V15M93 28V8" /></svg>
+                </div>
+                <svg class="wires" viewBox="0 0 60 200" preserveAspectRatio="none">
+                  <path d="M0 50C32 50 28 100 60 100" />
+                  <path d="M0 150C32 150 28 100 60 100" />
+                </svg>
+                <div class="node platform">
+                  <span class="node-kind" data-de="Lokale Datenplattform">Local data platform</span>
+                  <ol class="pipeline">
+                    <li data-de="Validieren">Validate</li>
+                    <li data-de="Speichern">Store</li>
+                    <li data-de="Analysieren">Analyze</li>
+                  </ol>
+                </div>
+              </div>
+              <figcaption data-de="Zwei Messquellen, eine Plattform, alles bleibt zu Hause.">Two sources, one platform, and everything stays at home.</figcaption>
+            </figure>
+          </article>
+
+          <article class="project">
+            <div class="project-info">
+              <p class="tag-row"><span class="num">03</span><span class="eyebrow" data-de="App · iOS, Android, Web">App · iOS, Android, web</span></p>
               <h3>Pomodoro Brew</h3>
               <p class="desc" data-de="Ein Fokus-Timer als Tasse, die sich leert, während die Zeit läuft. Kaffee beim Arbeiten, grüner Tee in der Pause.">A focus timer drawn as a cup that empties as time runs. Coffee while you work, green tea in the break.</p>
               <ol class="highlights">
@@ -293,36 +337,14 @@
                 <a class="btn ghost" href="https://dist-nine-chi-71.vercel.app" data-de="App öffnen">Open the app</a>
               </div>
             </div>
-            <figure class="project-visual phones">
-              <img src="img/pomodoro-focus.webp" width="480" height="950" loading="lazy" alt="Focus phase: coffee, 25:00" data-de-alt="Fokusphase: Kaffee, 25:00" />
-              <img src="img/pomodoro-break.webp" width="480" height="950" loading="lazy" alt="Short break: green tea, 05:00" data-de-alt="Kurze Pause: grüner Tee, 05:00" />
-            </figure>
-          </article>
-
-          <article class="project">
-            <div class="project-info">
-              <p class="tag-row"><span class="num">03</span><span class="eyebrow" data-de="Web-App · für meine Gruppe">Web app · for my group</span></p>
-              <h3>Win-Challenge</h3>
-              <p class="desc" data-de="Fünf Siege in Fortnite, danach drei in Folge in Rocket League. Diese App zählt für die ganze Gruppe mit.">Five wins in Fortnite, then three in a row in Rocket League. This app keeps count for the whole group.</p>
-              <ol class="highlights">
-                <li data-de="Siege insgesamt oder Siege in Folge">Wins in total or wins in a row</li>
-                <li data-de="Alle sehen denselben Stand">Everyone sees the same score</li>
-                <li data-de="Durchsichtiges Overlay für OBS">Transparent overlay for OBS</li>
-                <li data-de="Overlay-Link kann nur lesen">The overlay link can only read</li>
-              </ol>
-              <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>Postgres</li></ul>
-              <div class="actions">
-                <button class="btn" type="button" data-more="win" data-de="Mehr dazu">More about it</button>
-                <a class="btn ghost" href="https://github.com/LeandroCell/Win-Challenge">Code</a>
+            <figure class="project-visual brew">
+              <div class="fan">
+                <div class="phone left"><img src="img/pomodoro-break.webp" width="480" height="950" loading="lazy" alt="Short break: green tea, 05:00" data-de-alt="Kurze Pause: grüner Tee, 05:00" /></div>
+                <div class="phone right"><img src="img/pomodoro-settings.webp" width="480" height="950" loading="lazy" alt="Settings with the length of each phase" data-de-alt="Einstellungen mit der Länge jeder Phase" /></div>
+                <div class="phone front"><img src="img/pomodoro-focus.webp" width="480" height="950" loading="lazy" alt="Focus phase: coffee, 25:00" data-de-alt="Fokusphase: Kaffee, 25:00" /></div>
+                <span class="sticker coffee" aria-hidden="true" data-de="Kaffee beim Arbeiten">Coffee to focus</span>
+                <span class="sticker tea" aria-hidden="true" data-de="Tee in der Pause">Tea for the break</span>
               </div>
-            </div>
-            <figure class="project-visual">
-              <div class="overlay" role="img" aria-label="Stream overlay with example data: Fortnite 5 of 5 wins, Rocket League 1 of 3 in a row" data-de-label="Stream-Overlay mit Beispieldaten: Fortnite 5 von 5 Siegen, Rocket League 1 von 3 in Folge">
-                <div class="ov-head"><b>Challenge</b><span>1:42:07</span></div>
-                <div class="ov-game done"><i>1</i><b>Fortnite</b><span>5/5</span></div>
-                <div class="ov-game"><i>2</i><b>Rocket League</b><em><u class="on"></u><u></u><u></u></em></div>
-              </div>
-              <figcaption data-de="Das Stream-Overlay, hier nachgebaut mit Beispieldaten.">The stream overlay, rebuilt here with example data.</figcaption>
             </figure>
           </article>
 
@@ -348,6 +370,43 @@
                 <g class="me"><rect x="167" y="50" width="66" height="24" rx="5" /><text x="200" y="66.5" text-anchor="middle">Max</text></g><g><rect x="87" y="50" width="66" height="24" rx="5" /><text x="120" y="66.5" text-anchor="middle">Anna</text></g><g><rect x="247" y="50" width="66" height="24" rx="5" /><text x="280" y="66.5" text-anchor="middle">Thomas</text></g><g><rect x="7" y="16" width="66" height="24" rx="5" /><text x="40" y="32.5" text-anchor="middle">Hans</text></g><g><rect x="7" y="84" width="66" height="24" rx="5" /><text x="40" y="100.5" text-anchor="middle">Grete</text></g><g><rect x="327" y="16" width="66" height="24" rx="5" /><text x="360" y="32.5" text-anchor="middle">Karl</text></g><g><rect x="327" y="84" width="66" height="24" rx="5" /><text x="360" y="100.5" text-anchor="middle">Erna</text></g>
               </svg>
               <figcaption data-de="So ist die runde Ansicht aufgebaut, mit der Beispielfamilie der App.">How the round view is laid out, with the app’s sample family.</figcaption>
+            </figure>
+          </article>
+
+          <article class="project">
+            <div class="project-info">
+              <p class="tag-row"><span class="num">05</span><span class="eyebrow" data-de="Website · diese Seite">Website · this page</span></p>
+              <h3>Portfolio</h3>
+              <p class="desc" data-de="Die Seite, auf der du gerade bist. Von Hand gebaut, ohne Framework, in mehreren Designs auf eigenen Branches: eine 3D-Fahrt durch eine Landschaft, ein Flug von der Erde zum Mond und dieses hier.">The site you’re on. Built by hand without a framework, in several designs on their own branches: a 3D drive through a landscape, a flight from Earth to the Moon, and this one.</p>
+              <ol class="highlights">
+                <li data-de="Reines HTML, CSS und JavaScript">Plain HTML, CSS and JavaScript</li>
+                <li data-de="Ein Branch pro Design">One branch per design</li>
+                <li data-de="Englisch und Deutsch, dunkel und hell">English and German, dark and light</li>
+                <li data-de="Namensschild mit eigener Seilphysik">Name badge with its own rope physics</li>
+              </ol>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>three.js</li><li>Vercel</li></ul>
+              <div class="actions">
+                <a class="btn ghost" href="https://github.com/LeandroCell/Portfolio2026">Code</a>
+              </div>
+            </div>
+            <figure class="project-visual">
+              <svg class="branches" viewBox="0 0 420 210" role="img" aria-label="The repository's branches: main and entwicklung with the 3D drive, variante-raumfahrt with the flight to the Moon, and variante-editorial, this page" data-de-label="Die Branches des Repositorys: main und entwicklung mit der 3D-Fahrt, variante-raumfahrt mit dem Flug zum Mond und variante-editorial, diese Seite">
+                <path class="lane" d="M20 34H400" />
+                <path class="lane" d="M50 34C72 34 68 84 90 84H400" />
+                <path class="lane" d="M262 84C282 84 278 34 298 34" />
+                <path class="lane" d="M200 84C222 84 218 134 240 134H400" />
+                <path class="lane here" d="M150 84C172 84 168 184 190 184H400" />
+                <g class="commit"><circle cx="20" cy="34" r="5" /><circle cx="120" cy="34" r="5" /><circle cx="298" cy="34" r="5" /><circle cx="400" cy="34" r="5" /><circle cx="90" cy="84" r="5" /><circle cx="130" cy="84" r="5" /><circle cx="230" cy="84" r="5" /><circle cx="400" cy="84" r="5" /><circle cx="400" cy="134" r="5" /></g>
+                <circle class="you" cx="400" cy="184" r="7" />
+                <text x="20" y="20">main</text>
+                <text x="94" y="72">entwicklung</text>
+                <text x="244" y="122">variante-raumfahrt</text>
+                <text x="194" y="172" class="here-text">variante-editorial</text>
+                <text x="388" y="20" text-anchor="end" class="desc" data-de="3D-Fahrt">3D drive</text>
+                <text x="388" y="152" text-anchor="end" class="desc" data-de="Erde zum Mond">Earth to Moon</text>
+                <text x="388" y="204" text-anchor="end" class="desc here-text" data-de="du bist hier">you are here</text>
+              </svg>
+              <figcaption data-de="Jedes Design lebt auf einem eigenen Branch.">Each design lives on its own branch.</figcaption>
             </figure>
           </article>
         </div>
@@ -456,19 +515,7 @@
         <a href="https://github.com/LeandroCell/PomodoroApp" data-de="Code von Pomodoro Brew">Pomodoro Brew code</a>
       </p>
     </dialog>
-    <dialog id="more-win" aria-labelledby="more-win-title">
-      <button type="button" class="close" data-close data-de="Schließen">Close</button>
-      <h2 id="more-win-title">Win-Challenge</h2>
-      <div class="story">
-        <section><h3 data-de="Zwei Arten von Zielen">Two kinds of goals</h3><p data-de="Jedes Spiel zählt entweder Siege insgesamt oder Siege in Folge. Bei einer Serie wirft eine Niederlage auf null zurück. Für die ganze Challenge läuft ein Timer, der von selbst stoppt, wenn alles geschafft ist.">Each game counts either wins in total or wins in a row. With a streak, one defeat sets you back to zero. One timer runs for the whole challenge and stops by itself when everything is done.</p></section>
-        <section><h3 data-de="Alle sehen denselben Stand">Everyone sees the same score</h3><p data-de="Die Gruppe teilt sich ein Passwort. Wer einen Sieg einträgt, tut das für alle, und die Seite aktualisiert sich alle fünf Sekunden.">The group shares one password. Whoever enters a win does it for everyone, and the page refreshes every five seconds.</p></section>
-        <section><h3 data-de="Fürs Streamen gemacht">Made for streaming</h3><p data-de="Jede Challenge hat ein durchsichtiges Overlay für OBS mit Timer, Fortschritt und Spieleliste. Der Link dazu darf nur lesen, damit kann also niemand den Stand ändern.">Each challenge has a transparent overlay for OBS with the timer, progress and list of games. Its link can only read, so nobody can use it to change the score.</p></section>
-      </div>
-      <p class="links">
-        <a href="https://github.com/LeandroCell/Win-Challenge" data-de="Code von Win-Challenge">Win-Challenge code</a>
-      </p>
-    </dialog>
-    <dialog id="more-tree" aria-labelledby="more-tree-title">
+        <dialog id="more-tree" aria-labelledby="more-tree-title">
       <button type="button" class="close" data-close data-de="Schließen">Close</button>
       <h2 id="more-tree-title" data-de="Stammbaum">Family tree</h2>
       <div class="story">

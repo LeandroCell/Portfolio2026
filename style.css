@@ -1141,78 +1141,6 @@ h1 em {
   fill: var(--card);
 }
 
-/* Nach dem echten Overlay der App */
-.overlay {
-  width: min(100%, 400px);
-  padding: 16px;
-  border-radius: 14px;
-  background: #1d1b1f;
-  color: #fafafa;
-  font-variant-numeric: tabular-nums;
-  box-shadow: var(--shadow);
-}
-
-.ov-head,
-.ov-game {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ov-head {
-  margin-bottom: 8px;
-  font-size: 1.1875rem;
-}
-
-.ov-head span,
-.ov-game span,
-.ov-game em {
-  margin-left: auto;
-  font-weight: 750;
-}
-
-.ov-game {
-  padding: 5px 0;
-}
-
-.ov-game i {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #3a373d;
-  font-size: 0.875rem;
-  font-style: normal;
-  font-weight: 750;
-}
-
-.ov-game.done {
-  opacity: 0.6;
-}
-
-.ov-game.done b {
-  text-decoration: line-through;
-}
-
-.ov-game.done i,
-.ov-game .on {
-  background: #22a352;
-  border-color: #22a352;
-}
-
-.ov-game em {
-  display: flex;
-  gap: 5px;
-}
-
-.ov-game u {
-  width: 13px;
-  height: 13px;
-  border: 2px solid #8a868d;
-  border-radius: 50%;
-}
-
 /* ---- Projekte: Karten stapeln sich beim Scrollen ---- */
 
 .projects {
@@ -1253,6 +1181,371 @@ h1 em {
   .project:nth-child(4) {
     top: 138px;
   }
+
+  .project:nth-child(5) {
+    top: 154px;
+  }
+}
+
+.chip.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-color: color-mix(in srgb, var(--ok) 50%, transparent);
+  color: var(--ok);
+}
+
+.chip.live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+/* ---- Pomodoro Brew: drei Handys im Fächer ---- */
+
+.brew {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(122, 74, 40, 0.55), transparent 52%),
+    radial-gradient(circle at 80% 78%, rgba(72, 140, 106, 0.5), transparent 52%),
+    var(--card-2);
+}
+
+.fan {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 40vw, 500px);
+}
+
+.phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(150px, 14.5vw, 205px);
+  aspect-ratio: 480 / 950;
+  padding: 6px;
+  border-radius: 32px;
+  background: #0b0b0b;
+  box-shadow:
+    0 40px 60px -24px rgba(0, 0, 0, 0.75),
+    inset 0 0 0 1.5px #3b3b3b;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Kamera-Aussparung */
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 1;
+  width: 30%;
+  height: 11px;
+  translate: -50% 0;
+  border-radius: 99px;
+  background: #0b0b0b;
+}
+
+/* leichter Glanz über dem Glas */
+.phone::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 26px;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.18), transparent 38%);
+  pointer-events: none;
+}
+
+.phone img {
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  object-fit: cover;
+}
+
+.phone.front {
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  animation: float 6s ease-in-out infinite;
+}
+
+.phone.left {
+  transform: translate(-118%, -45%) rotate(-10deg) scale(0.86);
+}
+
+.phone.right {
+  transform: translate(18%, -45%) rotate(10deg) scale(0.86);
+}
+
+.project:hover .phone.left {
+  transform: translate(-128%, -47%) rotate(-13deg) scale(0.88);
+}
+
+.project:hover .phone.right {
+  transform: translate(28%, -47%) rotate(13deg) scale(0.88);
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+.sticker {
+  position: absolute;
+  z-index: 3;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font: italic 400 1rem/1 var(--serif);
+  white-space: nowrap;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5);
+}
+
+.sticker.coffee {
+  top: 9%;
+  left: 6%;
+  background: #6b4226;
+  color: #fbefe2;
+  rotate: -6deg;
+}
+
+.sticker.tea {
+  right: 6%;
+  bottom: 9%;
+  background: #3f8763;
+  color: #eefaf2;
+  rotate: 5deg;
+}
+
+/* ---- Home Data System: Datenfluss ---- */
+
+.flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1.1fr);
+  grid-template-areas:
+    "esp wire plat"
+    "pi wire plat";
+  gap: 14px 0;
+  width: 100%;
+  max-width: 560px;
+  padding: 40px 18px 18px;
+  border: 1.5px dashed var(--faint);
+  border-radius: 20px;
+}
+
+.net-label,
+.no-cloud {
+  position: absolute;
+  top: 12px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.net-label {
+  left: 18px;
+}
+
+.no-cloud {
+  right: 18px;
+  text-decoration: line-through;
+  text-decoration-color: #d65a4a;
+  text-decoration-thickness: 2px;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.node.esp {
+  grid-area: esp;
+}
+
+.node.pi {
+  grid-area: pi;
+}
+
+.node.platform {
+  grid-area: plat;
+  justify-content: center;
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.node-kind {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.node strong {
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.spark {
+  width: 100%;
+  height: 28px;
+  margin-top: 6px;
+  overflow: visible;
+}
+
+.spark polyline,
+.spark path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.spark.bars path {
+  stroke-width: 5;
+  stroke-linecap: butt;
+  opacity: 0.85;
+}
+
+.wires {
+  grid-area: wire;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wires path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 4 7;
+  vector-effect: non-scaling-stroke;
+  animation: data 1s linear infinite;
+}
+
+@keyframes data {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+
+.pipeline {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  counter-reset: step;
+}
+
+.pipeline li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--card-2);
+  font-weight: 600;
+  counter-increment: step;
+  animation: step 3s ease-in-out infinite;
+}
+
+.pipeline li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.pipeline li:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.pipeline li:nth-child(3) {
+  animation-delay: 2s;
+}
+
+/* Die Daten laufen Schritt für Schritt durch */
+@keyframes step {
+  0%,
+  40%,
+  100% {
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+  15% {
+    box-shadow: inset 0 0 0 1px var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, var(--card-2));
+  }
+}
+
+/* ---- Portfolio: Branches ---- */
+
+.branches .lane {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.branches .lane.here {
+  stroke: var(--accent);
+  opacity: 1;
+}
+
+.branches .commit circle {
+  fill: var(--card-2);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.branches .you {
+  fill: var(--accent);
+  stroke: color-mix(in srgb, var(--accent) 35%, transparent);
+  stroke-width: 8;
+  animation: you 2s ease-in-out infinite;
+}
+
+@keyframes you {
+  50% {
+    stroke-width: 14;
+  }
+}
+
+.branches text {
+  fill: var(--ink);
+  font: 600 11px/1 var(--mono);
+}
+
+.branches text.desc {
+  fill: var(--muted);
+  font: italic 400 13px/1 var(--serif);
+}
+
+.branches text.here-text {
+  fill: var(--accent);
 }
 
 .project-info {
@@ -1324,22 +1617,6 @@ h1 em {
   font-size: 0.875rem;
   color: var(--muted);
   text-align: center;
-}
-
-.project-visual.phones {
-  flex-direction: row;
-  align-items: center;
-}
-
-.phones img {
-  width: min(44%, 220px);
-  height: auto;
-  border-radius: 22px;
-  box-shadow: var(--shadow);
-}
-
-.phones img:last-child {
-  translate: 0 28px;
 }
 
 /* ---- Schachaufgabe ---- */
@@ -1730,7 +2007,9 @@ dialog .gallery {
 dialog .gallery img {
   width: 100%;
   height: auto;
-  border-radius: 14px;
+  border: 5px solid #0b0b0b;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
 }
 
 dialog .links {
@@ -1834,6 +2113,60 @@ dialog .links {
     grid-template-columns: 1fr;
   }
 
+  .fan {
+    height: 360px;
+  }
+
+  .phone {
+    width: 138px;
+    border-radius: 26px;
+    padding: 5px;
+  }
+
+  .phone img,
+  .phone::after {
+    border-radius: 21px;
+  }
+
+  .phone.left {
+    transform: translate(-108%, -45%) rotate(-9deg) scale(0.84);
+  }
+
+  .phone.right {
+    transform: translate(8%, -45%) rotate(9deg) scale(0.84);
+  }
+
+  .sticker {
+    font-size: 0.875rem;
+  }
+
+  /* Datenfluss untereinander: Quellen nebeneinander, Plattform darunter */
+  .flow {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "esp pi"
+      "plat plat";
+    gap: 10px;
+    padding-inline: 12px;
+  }
+
+  .wires {
+    display: none;
+  }
+
+  .node {
+    padding: 12px;
+  }
+
+  .node.platform::before {
+    content: "↓";
+    align-self: center;
+    margin: -38px 0 8px;
+    color: var(--accent);
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
   dialog .gallery {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1843,9 +2176,6 @@ dialog .links {
     clear: both;
   }
 
-  .phones img:last-child {
-    translate: 0 16px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
