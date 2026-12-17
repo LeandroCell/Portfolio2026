@@ -1121,6 +1121,7 @@ h1 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: brightness(0.6) saturate(0.9);
   transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -1132,27 +1133,27 @@ h1 em {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 55%, rgba(0, 0, 0, 0.6));
+  background: linear-gradient(rgba(0, 0, 0, 0.45), transparent 35%, transparent 55%, rgba(0, 0, 0, 0.65));
   pointer-events: none;
 }
 
+/* Logos weiß auf dem abgedunkelten Foto, ohne Hintergrund */
 .edu-logo {
   position: absolute;
   z-index: 1;
-  top: 16px;
-  left: 16px;
-  display: grid;
-  place-items: center;
-  height: 52px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+  top: 18px;
+  left: 20px;
+  display: block;
+  line-height: 0;
 }
 
 .edu-logo img {
+  display: block;
   width: auto;
-  height: 100%;
+  max-width: 190px;
+  height: 40px;
+  object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
 }
 
 /* ---- Grafiken aus den Projekten ---- */
@@ -2466,4 +2467,8 @@ dialog .links {
     opacity: 1;
     translate: 0;
   }
+}
+
+.edu-logo img[src*="hla"] {
+  height: 56px;
 }

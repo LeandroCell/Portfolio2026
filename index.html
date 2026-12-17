@@ -236,12 +236,14 @@
               <p class="tag-row"><span class="eyebrow" data-de="Studium">Studies</span><span class="chip">BSc</span></p>
               <h3 data-de="Informatik">Computer science</h3>
               <p class="org" data-de="Universität Bremen">University of Bremen</p>
-              <p data-de="Mein Bachelor, unter anderem mit Künstlicher Intelligenz und Betriebssystemen. Mein Ziel sind Daten: Data Engineering und Data Science.">My bachelor’s, with artificial intelligence and operating systems among the topics. Where I want to go is data: data engineering and data science.</p>
+              <p data-de="Mein Bachelor: programmieren in Java und Python, Software-Architektur, Netzwerktechnik, Algorithmen und Machine Learning. Mein Ziel sind Daten, also Data Engineering und Data Science.">My bachelor’s: programming in Java and Python, software architecture, networking, algorithms and machine learning. Where I want to go is data: data engineering and data science.</p>
               <ol class="highlights">
-                <li data-de="Künstliche Intelligenz">Artificial intelligence</li>
-                <li data-de="Betriebssysteme">Operating systems</li>
-                <li>Data engineering</li>
-                <li>Data science</li>
+                <li data-de="Java und Python">Java and Python</li>
+                <li data-de="Software-Architektur">Software architecture</li>
+                <li data-de="Netzwerktechnik">Networking</li>
+                <li data-de="Algorithmen optimieren">Optimizing algorithms</li>
+                <li data-de="Logik und abstraktes Problemlösen">Logic and abstract problem solving</li>
+                <li data-de="Machine Learning und KI">Machine learning and AI</li>
               </ol>
             </div>
           </article>
@@ -255,9 +257,10 @@
               <p class="tag-row"><span class="eyebrow" data-de="Schule">School</span><span class="chip">Abitur</span></p>
               <h3 data-de="Allgemeine Hochschulreife">University entrance qualification</h3>
               <p class="org">HLA Flensburg</p>
-              <p data-de="Drei Jahre bis zum Abitur in Flensburg, danach ging es zum Studium nach Bremen.">Three years to the Abitur in Flensburg, then on to Bremen for university.</p>
+              <p data-de="Drei Jahre bis zum Abitur in Flensburg, mit Mathe als Leistungskurs und Schwerpunkt Wirtschaft. Danach ging es zum Studium nach Bremen.">Three years to the Abitur in Flensburg, with advanced maths and a focus on economics. Then on to Bremen for university.</p>
               <ol class="highlights">
-                <li data-de="Deutsch, Muttersprache">German, native</li>
+                <li data-de="Mathe-Leistungskurs">Advanced maths</li>
+                <li data-de="Schwerpunkt Wirtschaft">Focus on economics</li>
                 <li data-de="Englisch, fließend">English, fluent</li>
                 <li data-de="Italienisch, ein bisschen">Italian, some</li>
               </ol>
@@ -414,15 +417,17 @@
               </ol>
               <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>three.js</li><li>Vercel</li></ul>
               <div class="actions">
+                <button class="btn" type="button" data-more="portfolio" data-de="Mehr dazu">More about it</button>
                 <a class="btn ghost" href="https://github.com/LeandroCell/Portfolio2026">Code</a>
               </div>
             </div>
             <figure class="project-visual shots">
-              <div class="shot-stack">
+              <button class="shot-stack" type="button" data-more="portfolio" aria-label="Show screenshots of this page" data-de-label="Screenshots dieser Seite zeigen">
                 <span class="browser back"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/site-light.png" width="1440" height="900" loading="lazy" alt="This page in light mode" data-de-alt="Diese Seite im hellen Modus" /></span>
-                <span class="browser front"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/site-hero.png" width="1440" height="900" loading="lazy" alt="This page in dark mode with the name badge" data-de-alt="Diese Seite im dunklen Modus mit dem Namensschild" /></span>
-              </div>
-              <figcaption data-de="Dunkel und hell, Deutsch und Englisch.">Dark and light, German and English.</figcaption>
+                <span class="browser mid"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/site-education.png" width="1440" height="900" loading="lazy" alt="The education section with photos" data-de-alt="Der Abschnitt Ausbildung mit Fotos" /></span>
+                <span class="browser front"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/site-hero.png" width="1440" height="900" loading="lazy" alt="Start of the page with the name badge" data-de-alt="Anfang der Seite mit dem Namensschild" /></span>
+              </button>
+              <figcaption data-de="Dunkel und hell, Deutsch und Englisch. Ein Klick zeigt mehr.">Dark and light, German and English. Click for more.</figcaption>
             </figure>
           </article>
         </div>
@@ -527,6 +532,25 @@
       </div>
       <p class="links">
         <a href="https://github.com/LeandroCell/chess-coach" data-de="Code von chess-coach">chess-coach code</a>
+      </p>
+    </dialog>
+    <dialog id="more-portfolio" aria-labelledby="more-portfolio-title">
+      <button type="button" class="close" data-close data-de="Schließen">Close</button>
+      <h2 id="more-portfolio-title">Portfolio</h2>
+      <div class="gallery wide">
+        <figure><img src="img/site-hero.png" width="1440" height="900" loading="lazy" alt="Start of the page with the name badge" data-de-alt="Anfang der Seite mit dem Namensschild" /><figcaption data-de="Der Anfang, mit einem Namensschild zum Ziehen">The start, with a name badge you can pull</figcaption></figure>
+        <figure><img src="img/site-light.png" width="1440" height="900" loading="lazy" alt="This page in light mode" data-de-alt="Diese Seite im hellen Modus" /><figcaption data-de="Dieselbe Seite im hellen Modus">The same page in light mode</figcaption></figure>
+        <figure><img src="img/site-skills.png" width="1440" height="900" loading="lazy" alt="The skills section" data-de-alt="Der Abschnitt Skills" /><figcaption data-de="Skills, nach Themen sortiert">Skills, grouped by topic</figcaption></figure>
+        <figure><img src="img/site-experience.png" width="1440" height="900" loading="lazy" alt="The experience section with the Bremergy race car" data-de-alt="Der Abschnitt Erfahrung mit dem Bremergy-Rennwagen" /><figcaption data-de="Erfahrung, mit der Strecke über dem Rennwagen">Experience, with the track drawn over the race car</figcaption></figure>
+        <figure><img src="img/site-education.png" width="1440" height="900" loading="lazy" alt="The education section with photos" data-de-alt="Der Abschnitt Ausbildung mit Fotos" /><figcaption data-de="Ausbildung, mit Fotos und Logos">Education, with photos and logos</figcaption></figure>
+        <figure><img src="img/site-projects.png" width="1440" height="900" loading="lazy" alt="The projects section" data-de-alt="Der Abschnitt Projekte" /><figcaption data-de="Projekte als gestapelte Karten">Projects as stacked cards</figcaption></figure>
+      </div>
+      <div class="story">
+        <section><h3 data-de="Ohne Framework">No framework</h3><p data-de="Reines HTML, CSS und JavaScript. Das Namensschild hängt an einem Seil, das ein eigenes kleines Physikmodell rechnet.">Plain HTML, CSS and JavaScript. The name badge hangs on a rope driven by its own small physics model.</p></section>
+        <section><h3 data-de="Ein Branch pro Design">One branch per design</h3><p data-de="Frühere Entwürfe leben auf eigenen Branches weiter: eine 3D-Fahrt durch eine Landschaft und ein Flug von der Erde zum Mond.">Earlier designs live on in their own branches: a 3D drive through a landscape and a flight from Earth to the Moon.</p></section>
+      </div>
+      <p class="links">
+        <a href="https://github.com/LeandroCell/Portfolio2026" data-de="Code vom Portfolio">Portfolio code</a>
       </p>
     </dialog>
     <dialog id="more-brew" aria-labelledby="more-brew-title">
