@@ -1,12 +1,34 @@
 const root = document.documentElement;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* ---- Sprache ---- */
+// localStorage kann im privaten Modus fehlen oder werfen
+const store = {
+  get(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {}
+  },
+};
 
-// Texte, die erst durch JavaScript entstehen. Alles andere steht in index.html.
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+/* ---- Texte, die erst durch JavaScript entstehen. Alles andere steht in index.html. ---- */
+
 const strings = {
   en: {
-    themeDark: "Night",
-    themeLight: "Day",
+    langButton: "DE",
+    langLabel: "Auf Deutsch umschalten",
+    toLight: "Switch to light mode",
+    toDark: "Switch to dark mode",
+    roles: ["Computer science student", "Driverless team, Bremergy", "Chess player", "Building chess-coach"],
+    strap: "LEANDRO PAOLICELLI ✦ BREMEN ✦ ",
     board: "Chess board, seen from Black’s side",
     empty: "empty",
     names: { K: "king", R: "rook", B: "bishop", P: "pawn" },
@@ -21,8 +43,12 @@ const strings = {
     solved: "Rd1 is mate. That’s how the game ended, too.",
   },
   de: {
-    themeDark: "Nacht",
-    themeLight: "Tag",
+    langButton: "EN",
+    langLabel: "Switch to English",
+    toLight: "Zum hellen Modus wechseln",
+    toDark: "Zum dunklen Modus wechseln",
+    roles: ["Informatikstudent", "Driverless-Team, Bremergy", "Schachspieler", "Baut an chess-coach"],
+    strap: "LEANDRO PAOLICELLI ✦ BREMEN ✦ ",
     board: "Schachbrett aus Sicht von Schwarz",
     empty: "leer",
     names: { K: "König", R: "Turm", B: "Läufer", P: "Bauer" },
@@ -38,10 +64,13 @@ const strings = {
   },
 };
 
-let lang = localStorage.getItem("lang") === "de" ? "de" : "en";
+/* ---- Sprache: Standard Englisch ---- */
+
+let lang = store.get("lang") === "de" ? "de" : "en";
 const langToggle = document.getElementById("lang-toggle");
 
 function applyLang() {
+  const t = strings[lang];
   root.lang = lang;
   document.querySelectorAll("[data-de]").forEach((el) => {
     el.dataset.en ??= el.textContent.trim().replace(/\s+/g, " ");
@@ -55,39 +84,221 @@ function applyLang() {
     el.dataset.enLabel ??= el.getAttribute("aria-label");
     el.setAttribute("aria-label", el.dataset[`${lang}Label`]);
   });
-  langToggle.textContent = lang === "en" ? "Deutsch" : "English";
+  langToggle.textContent = t.langButton;
+  langToggle.setAttribute("aria-label", t.langLabel);
   langToggle.lang = lang === "en" ? "de" : "en";
   showTheme();
+  splitWords();
+  startRoles();
+  tickClock();
   drawBoard();
 }
 
 langToggle.addEventListener("click", () => {
   lang = lang === "en" ? "de" : "en";
-  localStorage.setItem("lang", lang);
+  store.set("lang", lang);
   applyLang();
 });
 
-/* ---- Hell und dunkel ---- */
+/* ---- Hell und dunkel: Standard dunkel ---- */
 
 const themeToggle = document.getElementById("theme-toggle");
-const systemDark = matchMedia("(prefers-color-scheme: dark)");
 
-function isDark() {
-  return root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches;
-}
+const isDark = () => root.dataset.theme !== "light";
 
 function showTheme() {
-  themeToggle.textContent = strings[lang][isDark() ? "themeLight" : "themeDark"];
-  document.dispatchEvent(new CustomEvent("theme"));
+  themeToggle.setAttribute("aria-label", strings[lang][isDark() ? "toLight" : "toDark"]);
 }
 
 themeToggle.addEventListener("click", () => {
   root.dataset.theme = isDark() ? "light" : "dark";
-  localStorage.setItem("theme", root.dataset.theme);
+  store.set("theme", root.dataset.theme);
   showTheme();
 });
 
-systemDark.addEventListener("change", showTheme);
+/* ---- Menü ---- */
+
+const menu = document.getElementById("menu");
+const menuToggle = document.getElementById("menu-toggle");
+
+function setMenu(open) {
+  menu.hidden = !open;
+  menu.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  root.classList.toggle("menu-open", open);
+  if (open) menu.querySelector("a").focus();
+}
+
+menuToggle.addEventListener("click", () => setMenu(menu.hidden));
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !menu.hidden) {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+
+/* ---- Rolle unter dem Namen, Buchstabe für Buchstabe ---- */
+
+const roleEl = document.getElementById("role");
+let roleTimer;
+
+function startRoles() {
+  clearTimeout(roleTimer);
+  const roles = strings[lang].roles;
+  let index = 0;
+  let shown = roles[0].length;
+  let deleting = false;
+  roleEl.textContent = roles[0];
+
+  if (reduceMotion.matches) {
+    const swap = () => {
+      index = (index + 1) % roles.length;
+      roleEl.textContent = roles[index];
+      roleTimer = setTimeout(swap, 2600);
+    };
+    roleTimer = setTimeout(swap, 2600);
+    return;
+  }
+
+  const tick = () => {
+    const word = roles[index];
+    if (deleting) {
+      shown--;
+      if (shown === 0) {
+        deleting = false;
+        index = (index + 1) % roles.length;
+      }
+    } else if (shown < word.length) {
+      shown++;
+    } else {
+      deleting = true;
+      roleTimer = setTimeout(tick, 2200);
+      return;
+    }
+    roleEl.textContent = roles[index].slice(0, shown) || "​";
+    roleTimer = setTimeout(tick, deleting ? 35 : 70);
+  };
+  roleTimer = setTimeout(tick, 2200);
+}
+
+/* ---- Über mich: Wörter leuchten beim Scrollen auf ---- */
+
+const statement = document.querySelector(".statement");
+let words = [];
+
+function splitWords() {
+  statement.querySelectorAll(".words").forEach((el) => {
+    const text = el.textContent.trim();
+    el.textContent = "";
+    text.split(/\s+/).forEach((word, i) => {
+      if (i) el.append(" ");
+      const span = document.createElement("span");
+      span.className = "w";
+      span.textContent = word;
+      el.append(span);
+    });
+  });
+  words = [...statement.querySelectorAll(".w")];
+  updateWords();
+}
+
+function updateWords() {
+  const rect = statement.getBoundingClientRect();
+  const progress = reduceMotion.matches
+    ? 1
+    : clamp((innerHeight * 0.85 - rect.top) / (rect.height + innerHeight * 0.35), 0, 1);
+  const lit = Math.round(progress * words.length);
+  words.forEach((word, i) => word.classList.toggle("lit", i < lit));
+}
+
+/* ---- Werdegang: seitlich scrollen, solange der Abschnitt steht ---- */
+
+const exp = document.querySelector(".exp");
+const expSticky = exp.querySelector(".exp-sticky");
+const expTrack = exp.querySelector(".exp-track");
+const wide = matchMedia("(min-width: 900px)");
+let expDistance = 0;
+
+function layoutExp() {
+  const on = wide.matches && !reduceMotion.matches;
+  exp.classList.toggle("horizontal", on);
+  if (!on) {
+    exp.style.height = "";
+    expTrack.style.transform = "";
+    expDistance = 0;
+    return;
+  }
+  const style = getComputedStyle(expSticky);
+  const inner = expSticky.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  expDistance = Math.max(0, expTrack.scrollWidth - inner);
+  exp.style.height = `${innerHeight + expDistance}px`;
+  updateExp();
+}
+
+function updateExp() {
+  if (!expDistance) return;
+  const progress = clamp(-exp.getBoundingClientRect().top / expDistance, 0, 1);
+  expTrack.style.transform = `translate3d(${-progress * expDistance}px, 0, 0)`;
+  exp.style.setProperty("--p", progress.toFixed(4));
+}
+
+wide.addEventListener("change", layoutExp);
+reduceMotion.addEventListener("change", layoutExp);
+
+/* ---- Scrollen ---- */
+
+let scrollQueued = false;
+addEventListener(
+  "scroll",
+  () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      updateWords();
+      updateExp();
+    });
+  },
+  { passive: true },
+);
+
+addEventListener("resize", () => {
+  layoutExp();
+  updateWords();
+});
+
+// Einblenden, sobald etwas ins Bild kommt
+document.querySelectorAll(".section-head, .project-visual").forEach((el) => el.classList.add("reveal"));
+const revealer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      revealer.unobserve(entry.target);
+    });
+  },
+  { rootMargin: "0px 0px -8% 0px" },
+);
+document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
+
+/* ---- Uhr im Kontaktbereich, Bremer Zeit ---- */
+
+const clock = document.getElementById("clock");
+
+function tickClock() {
+  clock.textContent = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
+    timeZone: "Europe/Berlin",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    timeZoneName: "short",
+  }).format(new Date());
+}
+setInterval(tickClock, 1000);
+document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---- Detailansichten ---- */
 
@@ -102,6 +313,203 @@ document.querySelectorAll("dialog").forEach((dialog) => {
   });
   dialog.addEventListener("close", () => (dialog.scrollTop = 0));
 });
+
+/* ---- Namensschild am Band ----
+   Das Band ist eine Kette aus Punkten (Verlet-Integration), das Schild hängt als starrer Stab
+   aus zwei Punkten daran: oben die Klemme, unten die Unterkante. Ziehen verschiebt den
+   gegriffenen Punkt des Schilds, beim Loslassen schwingt alles mit der letzten Geschwindigkeit weiter. */
+
+const lanyard = document.getElementById("lanyard");
+const badge = document.getElementById("badge");
+const strapPath = document.getElementById("strap-path");
+const strapText = document.getElementById("strap-text");
+let STRAP_TOP = 140; // so weit reicht das SVG über das Feld nach oben, siehe --strap-top in style.css
+const SEGMENTS = 14;
+const GRAVITY = 0.55;
+
+let rope = [];
+let tail; // Unterkante des Schilds
+let segment = 0;
+let badgeW = 0;
+let badgeH = 0;
+let grab = null; // { f, x, y }: Anteil entlang des Schilds und Zielpunkt
+let running = false;
+let quiet = 0;
+let maxReach = 0;
+
+function point(x, y) {
+  return { x, y, px: x, py: y };
+}
+
+function setUpLanyard(swing) {
+  const w = lanyard.clientWidth;
+  const h = lanyard.clientHeight;
+  lanyardWidth = w;
+  STRAP_TOP = parseFloat(getComputedStyle(lanyard).getPropertyValue("--strap-top")) || 140;
+  badgeW = badge.offsetWidth;
+  badgeH = badge.offsetHeight;
+  const anchorX = w * 0.5;
+  const anchorY = -STRAP_TOP;
+  const visible = clamp(h - badgeH - 60, 50, 240);
+  const length = visible + STRAP_TOP;
+  segment = length / SEGMENTS;
+  maxReach = length + badgeH;
+
+  rope = [];
+  for (let i = 0; i <= SEGMENTS; i++) {
+    const share = i / SEGMENTS;
+    // Zum Start seitlich ausgelenkt, dann pendelt es sich ein
+    const offset = swing ? share * share * Math.min(160, w * 0.22) : 0;
+    rope.push(point(anchorX + offset, anchorY + share * length));
+  }
+  const end = rope[SEGMENTS];
+  tail = point(end.x + (swing ? 40 : 0), end.y + badgeH);
+  wake();
+}
+
+function integrate(p) {
+  // Begrenzt, damit ein schneller Wurf das Schild nicht aus dem Bild schleudert
+  const vx = clamp((p.x - p.px) * 0.985, -28, 28);
+  const vy = clamp((p.y - p.py) * 0.985, -28, 28);
+  p.px = p.x;
+  p.py = p.y;
+  p.x += vx;
+  p.y += vy + GRAVITY;
+}
+
+function pull(a, b, length, weightA, rigid) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const dist = Math.hypot(dx, dy) || 0.0001;
+  if (!rigid && dist <= length) return; // ein Band lässt sich stauchen, aber nicht dehnen
+  const diff = (dist - length) / dist;
+  a.x += dx * diff * weightA;
+  a.y += dy * diff * weightA;
+  b.x -= dx * diff * (1 - weightA);
+  b.y -= dy * diff * (1 - weightA);
+}
+
+function stepLanyard() {
+  const end = rope[SEGMENTS];
+  for (let i = 1; i <= SEGMENTS; i++) integrate(rope[i]);
+  integrate(tail);
+
+  for (let k = 0; k < 18; k++) {
+    for (let i = 0; i < SEGMENTS; i++) {
+      // Der Aufhängepunkt bewegt sich nie, das Schild ist schwerer als das Band
+      const weight = i === 0 ? 0 : i + 1 === SEGMENTS ? 0.85 : 0.5;
+      pull(rope[i], rope[i + 1], segment, weight, false);
+    }
+    pull(end, tail, badgeH, 0.5, true);
+    if (grab) {
+      const gx = end.x + (tail.x - end.x) * grab.f;
+      const gy = end.y + (tail.y - end.y) * grab.f;
+      const dx = grab.x - gx;
+      const dy = grab.y - gy;
+      end.x += dx;
+      end.y += dy;
+      tail.x += dx;
+      tail.y += dy;
+    }
+  }
+}
+
+function drawLanyard() {
+  const end = rope[SEGMENTS];
+  const angle = -Math.atan2(tail.x - end.x, tail.y - end.y);
+  badge.style.transform = `translate(${end.x - badgeW / 2}px, ${end.y}px) rotate(${angle}rad)`;
+
+  // Weiche Kurve durch die Punkte, bis kurz unter die Klemme
+  let d = `M${rope[0].x.toFixed(1)} ${(rope[0].y + STRAP_TOP).toFixed(1)}`;
+  for (let i = 1; i < SEGMENTS; i++) {
+    const a = rope[i];
+    const b = rope[i + 1];
+    d += ` Q${a.x.toFixed(1)} ${(a.y + STRAP_TOP).toFixed(1)} ${((a.x + b.x) / 2).toFixed(1)} ${((a.y + b.y) / 2 + STRAP_TOP).toFixed(1)}`;
+  }
+  d += ` L${end.x.toFixed(1)} ${(end.y + STRAP_TOP - 4).toFixed(1)}`;
+  strapPath.setAttribute("d", d);
+}
+
+function frame() {
+  stepLanyard();
+  drawLanyard();
+  const motion = rope.reduce((sum, p) => sum + Math.abs(p.x - p.px) + Math.abs(p.y - p.py), 0) +
+    Math.abs(tail.x - tail.px) + Math.abs(tail.y - tail.py);
+  quiet = motion < 0.08 && !grab ? quiet + 1 : 0;
+  if (quiet > 45) {
+    running = false;
+    return;
+  }
+  requestAnimationFrame(frame);
+}
+
+function wake() {
+  quiet = 0;
+  if (running) return;
+  running = true;
+  requestAnimationFrame(frame);
+}
+
+function localPoint(event) {
+  const rect = lanyard.getBoundingClientRect();
+  return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+}
+
+function aim(event) {
+  const p = localPoint(event);
+  // Nicht weiter ziehen, als Band und Schild lang sind
+  const ax = rope[0].x;
+  const ay = rope[0].y;
+  const reach = maxReach * 0.98;
+  const dist = Math.hypot(p.x - ax, p.y - ay);
+  if (dist > reach) {
+    p.x = ax + ((p.x - ax) / dist) * reach;
+    p.y = ay + ((p.y - ay) / dist) * reach;
+  }
+  grab.x = p.x;
+  grab.y = p.y;
+}
+
+badge.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) return;
+  event.preventDefault();
+  badge.setPointerCapture(event.pointerId);
+  const p = localPoint(event);
+  const end = rope[SEGMENTS];
+  const ux = tail.x - end.x;
+  const uy = tail.y - end.y;
+  const f = clamp(((p.x - end.x) * ux + (p.y - end.y) * uy) / (badgeH * badgeH), 0.05, 0.95);
+  grab = { f, x: p.x, y: p.y };
+  badge.classList.add("dragging");
+  lanyard.classList.add("touched");
+  wake();
+});
+
+badge.addEventListener("pointermove", (event) => {
+  if (!grab) return;
+  aim(event);
+  wake();
+});
+
+function letGo() {
+  grab = null;
+  badge.classList.remove("dragging");
+}
+badge.addEventListener("pointerup", letGo);
+badge.addEventListener("pointercancel", letGo);
+badge.addEventListener("lostpointercapture", letGo);
+
+function fillStrap() {
+  strapText.textContent = strings[lang].strap.repeat(8);
+}
+
+let lanyardWidth = 0;
+new ResizeObserver(() => {
+  // Nur bei echter Größenänderung neu aufhängen, nicht bei jedem Scrollen auf dem Handy
+  if (Math.abs(lanyard.clientWidth - lanyardWidth) < 2 && rope.length) return;
+  lanyardWidth = lanyard.clientWidth;
+  setUpLanyard(false);
+}).observe(lanyard);
 
 /* ---- Schachaufgabe ----
    Stellung: 8/p5r1/Pk5p/2b1p2P/8/5p2/5P2/4K3, Schwarz am Zug.
@@ -125,10 +533,10 @@ const steps = [
 ];
 
 const shapes = {
-  P: "M22.5 9a5.5 5.5 0 0 0-3.6 9.7c-3 1.7-4.6 4.4-4.6 7.3h4.2c-.5 4-2.6 6.800-6.500 9V39h21v-4c-3.900-2.200-6-5-6.500-9h4.200c0-2.900-1.600-5.600-4.600-7.300A5.500 5.500 0 0 0 22.500 9z",
-  R: "M11 8v9l4 3.500V31l-4 4v4h23v-4l-4-4V20.500l4-3.500V8h-5v4h-4V8h-5v4h-4V8z",
-  B: "M22.500 5a3 3 0 0 0-2 5.200C15 14 12.500 18.500 12.500 23c0 3.500 1.800 6 4.500 7.500L15.500 35H11v4h23v-4h-4.500L28 30.500c2.700-1.500 4.500-4 4.500-7.500 0-2.500-.8-5-2.500-7.400l-6 7-2-1.700 6.200-7.300a24 24 0 0 0-3.700-3.400 3 3 0 0 0-2-5.200z",
-  K: "M20.500 4v3.500H17v4h3.500V15c-1 .4-1.800 1-2.400 1.800C11.500 14.500 6.500 18 6.500 23c0 4 3 7 6 9v7h20v-7c3-2 6-5 6-9 0-5-5-8.500-11.600-6.200-.6-.8-1.400-1.400-2.400-1.800v-3.500H28v-4h-3.500V4z",
+  P: "M22.5 9a5.5 5.5 0 0 0-3.6 9.7c-3 1.7-4.6 4.4-4.6 7.3h4.2c-.5 4-2.6 6.8-6.5 9V39h21v-4c-3.9-2.2-6-5-6.5-9h4.2c0-2.9-1.6-5.6-4.6-7.3A5.5 5.5 0 0 0 22.5 9z",
+  R: "M11 8v9l4 3.5V31l-4 4v4h23v-4l-4-4V20.5l4-3.5V8h-5v4h-4V8h-5v4h-4V8z",
+  B: "M22.5 5a3 3 0 0 0-2 5.2C15 14 12.5 18.5 12.5 23c0 3.5 1.8 6 4.5 7.5L15.5 35H11v4h23v-4h-4.5L28 30.5c2.7-1.5 4.5-4 4.5-7.5 0-2.5-.8-5-2.5-7.4l-6 7-2-1.7 6.2-7.3a24 24 0 0 0-3.7-3.4 3 3 0 0 0-2-5.2z",
+  K: "M20.5 4v3.5H17v4h3.5V15c-1 .4-1.8 1-2.4 1.8C11.5 14.5 6.5 18 6.5 23c0 4 3 7 6 9v7h20v-7c3-2 6-5 6-9 0-5-5-8.5-11.6-6.2-.6-.8-1.4-1.4-2.4-1.8v-3.5H28v-4h-3.5V4z",
 };
 
 const board = document.getElementById("board");
@@ -144,7 +552,7 @@ let selected;
 let message;
 let busy = false;
 let lastMove = [];
-let tried = null; // falscher Zug: { from, to, out }, "out" solange die Figur dort steht
+let tried = null; // falscher Zug: { from, to }
 
 for (let i = 0; i < 64; i++) {
   const name = files[i % 8] + (Math.floor(i / 8) + 1);
@@ -184,7 +592,6 @@ function setUp() {
   say("start");
 }
 
-// Rückmeldungen erscheinen groß am Brett, links steht weiter die Aufgabe
 function say(key) {
   message = key;
   feedback.classList.remove("show");
@@ -199,6 +606,7 @@ function targets() {
 }
 
 function drawBoard() {
+  if (!pieces) return;
   const t = strings[lang];
   const open = targets();
   board.setAttribute("aria-label", t.board);
@@ -206,9 +614,7 @@ function drawBoard() {
   feedback.textContent = message in tones ? t[message] : "";
   for (const [name, el] of Object.entries(squares)) {
     const code = pieces[name]?.code;
-    const label = code
-      ? `${code[0] === "w" ? t.white : t.black} ${t.names[code[1]]}`
-      : t.empty;
+    const label = code ? `${code[0] === "w" ? t.white : t.black} ${t.names[code[1]]}` : t.empty;
     el.setAttribute("aria-label", `${name}, ${label}`);
     el.setAttribute("aria-pressed", String(name === selected));
     el.classList.toggle("selected", name === selected);
@@ -217,8 +623,6 @@ function drawBoard() {
     el.classList.toggle("last", lastMove.includes(name));
     el.classList.toggle("wrong", tried?.to === name);
   }
-  // scene.js zeichnet dasselbe Brett in 3D
-  document.dispatchEvent(new CustomEvent("board"));
 }
 
 function movePiece(from, to) {
@@ -236,14 +640,13 @@ function tryMove(to) {
   if (from !== rightFrom || to !== rightTo) {
     // Zug kurz zeigen, dann zurücknehmen
     const { el } = pieces[from];
-    tried = { from, to, out: true };
+    tried = { from, to };
     place(el, to);
     say(step === 0 ? "wrong1" : "wrong2");
     busy = true;
     drawBoard();
     setTimeout(() => {
       place(el, from);
-      tried.out = false;
       busy = false;
       drawBoard();
     }, 750);
@@ -336,28 +739,10 @@ document.getElementById("reset").addEventListener("click", () => {
   drawBoard();
 });
 
+/* ---- Start ---- */
+
 setUp();
 applyLang();
-
-// Schnittstelle für scene.js
-window.chess = {
-  pick,
-  targets,
-  files,
-  get pieces() {
-    return pieces;
-  },
-  get selected() {
-    return selected;
-  },
-  get lastMove() {
-    return lastMove;
-  },
-  get tried() {
-    return tried;
-  },
-  get solved() {
-    return step === steps.length;
-  },
-};
-window.isNight = isDark;
+fillStrap();
+layoutExp();
+setUpLanyard(!reduceMotion.matches);
