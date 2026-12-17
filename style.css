@@ -851,9 +851,8 @@ h1 em {
   color: var(--ink);
 }
 
-/* ---- Skills ---- */
+/* ---- Erfahrung und Ausbildung ---- */
 
-.skills,
 .exp,
 .edu {
   position: relative;
@@ -863,56 +862,6 @@ h1 em {
 
 .edu {
   padding-bottom: clamp(24px, 4vw, 40px);
-}
-
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--line);
-}
-
-.skill-group {
-  padding: clamp(20px, 2.4vw, 30px);
-  background: var(--card);
-}
-
-.skill-group h3 {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 18px;
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
-.skill-group .num {
-  font-size: 0.75rem;
-  color: var(--accent);
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.skill-list li {
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg-2);
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: border-color 0.2s, color 0.2s;
-}
-
-.skill-list li:hover {
-  border-color: var(--accent);
-  color: var(--accent);
 }
 
 /* ---- Erfahrung ---- */
@@ -2334,10 +2283,6 @@ dialog .links {
     grid-template-columns: 1fr;
   }
 
-  .skill-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .exp-visual {
     order: -1;
     min-height: 260px;
@@ -2363,10 +2308,6 @@ dialog .links {
 
   .brand {
     padding-right: 4px;
-  }
-
-  .skill-grid {
-    grid-template-columns: 1fr;
   }
 
   .highlights {
