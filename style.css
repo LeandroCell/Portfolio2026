@@ -771,35 +771,6 @@ h1 em {
   opacity: 1;
 }
 
-.facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  max-width: 1150px;
-  margin: clamp(56px, 8vw, 100px) auto 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--line);
-}
-
-.facts > div {
-  padding: 26px 24px 24px;
-  background: var(--bg-2);
-}
-
-.facts dt {
-  font-family: var(--serif);
-  font-size: clamp(2.6rem, 5vw, 4rem);
-  font-style: italic;
-  line-height: 1;
-}
-
-.facts dd {
-  margin-top: 10px;
-  color: var(--muted);
-}
-
 /* ---- Laufband ---- */
 
 .marquee {
@@ -880,34 +851,84 @@ h1 em {
   color: var(--ink);
 }
 
-/* ---- Werdegang ---- */
+/* ---- Skills ---- */
 
-.exp {
+.skills,
+.exp,
+.edu {
   position: relative;
+  padding: clamp(72px, 9vw, 110px) var(--gutter) 0;
   background: var(--bg);
 }
 
-.exp-sticky {
-  padding: clamp(72px, 9vw, 110px) var(--gutter) 60px;
+.edu {
+  padding-bottom: clamp(24px, 4vw, 40px);
 }
 
-.exp-track {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--line);
 }
+
+.skill-group {
+  padding: clamp(20px, 2.4vw, 30px);
+  background: var(--card);
+}
+
+.skill-group h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.skill-group .num {
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-list li {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.skill-list li:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- Erfahrung ---- */
 
 .exp-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 440px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  min-height: 480px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--card);
 }
 
-.exp-info {
+.exp-info,
+.edu-info {
   display: flex;
   flex-direction: column;
   padding: clamp(22px, 3vw, 40px);
@@ -932,6 +953,7 @@ h1 em {
 }
 
 .exp-info h3,
+.edu-info h3,
 .project-info h3 {
   font-size: clamp(1.9rem, 3.4vw, 3rem);
   font-stretch: 80%;
@@ -939,6 +961,10 @@ h1 em {
   letter-spacing: -0.015em;
   line-height: 0.98;
   text-transform: uppercase;
+}
+
+.edu-info h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
 }
 
 .org {
@@ -950,9 +976,14 @@ h1 em {
   text-transform: uppercase;
 }
 
-.exp-info > p:not([class]) {
+.exp-info > p:not([class]),
+.edu-info > p:not([class]) {
   color: var(--muted);
   max-width: 46ch;
+}
+
+.edu-info > p:not([class]) {
+  margin-bottom: 22px;
 }
 
 .highlights {
@@ -987,91 +1018,142 @@ h1 em {
   padding-top: 0.15em;
 }
 
+/* Foto vom Rennwagen, abgedunkelt, die Strecke liegt darüber */
 .exp-visual {
   position: relative;
   display: grid;
   place-items: center;
-  padding: 60px 28px;
-  background:
-    radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
-    var(--card-2);
+  margin: 0;
+  padding: 70px 28px;
+  overflow: hidden;
+  background: #0d0d0c;
+  color: #fff;
 }
 
-.exp-num {
+.exp-visual .bg {
   position: absolute;
-  top: 18px;
-  right: 22px;
-  font-family: var(--mono);
-  font-size: 1.75rem;
-  font-weight: 600;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 60%;
+  filter: brightness(0.42) saturate(0.85);
+  transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.exp-visual figcaption {
+.exp-card:hover .exp-visual .bg {
+  scale: 1.04;
+}
+
+.exp-visual::after {
+  content: "";
   position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 40%, rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+.exp-visual .logo {
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  left: 22px;
+  width: 44px;
+  height: 44px;
+}
+
+.exp-visual .plan {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+
+.exp-visual .plan .way {
+  stroke: #fff;
+  opacity: 0.16;
+}
+
+.exp-visual .plan .drive {
+  stroke: #fff;
+}
+
+.exp-visual figcaption,
+.edu-photo figcaption {
+  position: absolute;
+  z-index: 1;
   left: 22px;
   bottom: 18px;
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.85);
 }
 
-.big-type {
-  font-family: var(--serif);
-  font-size: clamp(6rem, 13vw, 12rem);
-  font-style: italic;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: var(--ink);
-  opacity: 0.9;
+/* ---- Ausbildung ---- */
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
-.exp-progress {
-  display: none;
+.edu-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
 }
 
-/* Breite Bildschirme: Karten laufen seitlich durch, während der Abschnitt steht */
-@media (min-width: 900px) {
-  .js .exp.horizontal .exp-sticky {
-    position: sticky;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 100vh;
-    padding-block: 90px 40px;
-    overflow: hidden;
-  }
+.edu-photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #111;
+}
 
-  .js .exp.horizontal .exp-track {
-    flex-direction: row;
-    gap: 24px;
-    width: max-content;
-    will-change: transform;
-  }
+.edu-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6) saturate(0.9);
+  transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 
-  .js .exp.horizontal .exp-card {
-    width: min(1020px, calc(100vw - 2 * var(--gutter) - 80px));
-    min-height: 0;
-    height: min(560px, calc(100vh - 290px));
-  }
+.edu-card:hover .edu-photo > img {
+  scale: 1.04;
+}
 
-  .js .exp.horizontal .exp-progress {
-    display: block;
-    height: 2px;
-    margin-top: 24px;
-    background: var(--line);
-  }
+.edu-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.45), transparent 35%, transparent 55%, rgba(0, 0, 0, 0.65));
+  pointer-events: none;
+}
 
-  .exp-progress i {
-    display: block;
-    height: 100%;
-    width: 100%;
-    background: var(--ink);
-    transform-origin: left;
-    scale: var(--p, 0) 1;
-  }
+/* Logos weiß auf dem abgedunkelten Foto, ohne Hintergrund */
+.edu-logo {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 20px;
+  display: block;
+  line-height: 0;
+}
+
+.edu-logo img {
+  display: block;
+  width: auto;
+  max-width: 190px;
+  height: 40px;
+  object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
 }
 
 /* ---- Grafiken aus den Projekten ---- */
@@ -2247,13 +2329,18 @@ dialog .links {
   }
 
   .exp-card,
-  .project {
+  .project,
+  .edu-grid {
     grid-template-columns: 1fr;
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .exp-visual {
     order: -1;
-    min-height: 220px;
+    min-height: 260px;
   }
 
   .project-visual {
@@ -2278,7 +2365,7 @@ dialog .links {
     padding-right: 4px;
   }
 
-  .facts {
+  .skill-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2380,4 +2467,8 @@ dialog .links {
     opacity: 1;
     translate: 0;
   }
+}
+
+.edu-logo img[src*="hla"] {
+  height: 56px;
 }

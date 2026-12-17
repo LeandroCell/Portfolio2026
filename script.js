@@ -64,9 +64,9 @@ const strings = {
   },
 };
 
-/* ---- Sprache: Standard Englisch ---- */
+/* ---- Sprache: Standard Deutsch ---- */
 
-let lang = store.get("lang") === "de" ? "de" : "en";
+let lang = store.get("lang") === "en" ? "en" : "de";
 const langToggle = document.getElementById("lang-toggle");
 
 function applyLang() {
@@ -214,40 +214,6 @@ function updateWords() {
   words.forEach((word, i) => word.classList.toggle("lit", i < lit));
 }
 
-/* ---- Werdegang: seitlich scrollen, solange der Abschnitt steht ---- */
-
-const exp = document.querySelector(".exp");
-const expSticky = exp.querySelector(".exp-sticky");
-const expTrack = exp.querySelector(".exp-track");
-const wide = matchMedia("(min-width: 900px)");
-let expDistance = 0;
-
-function layoutExp() {
-  const on = wide.matches && !reduceMotion.matches;
-  exp.classList.toggle("horizontal", on);
-  if (!on) {
-    exp.style.height = "";
-    expTrack.style.transform = "";
-    expDistance = 0;
-    return;
-  }
-  const style = getComputedStyle(expSticky);
-  const inner = expSticky.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-  expDistance = Math.max(0, expTrack.scrollWidth - inner);
-  exp.style.height = `${innerHeight + expDistance}px`;
-  updateExp();
-}
-
-function updateExp() {
-  if (!expDistance) return;
-  const progress = clamp(-exp.getBoundingClientRect().top / expDistance, 0, 1);
-  expTrack.style.transform = `translate3d(${-progress * expDistance}px, 0, 0)`;
-  exp.style.setProperty("--p", progress.toFixed(4));
-}
-
-wide.addEventListener("change", layoutExp);
-reduceMotion.addEventListener("change", layoutExp);
-
 /* ---- Scrollen ---- */
 
 let scrollQueued = false;
@@ -259,16 +225,12 @@ addEventListener(
     requestAnimationFrame(() => {
       scrollQueued = false;
       updateWords();
-      updateExp();
     });
   },
   { passive: true },
 );
 
-addEventListener("resize", () => {
-  layoutExp();
-  updateWords();
-});
+addEventListener("resize", updateWords);
 
 // Einblenden, sobald etwas ins Bild kommt
 document.querySelectorAll(".section-head, .project-visual").forEach((el) => el.classList.add("reveal"));
@@ -744,5 +706,4 @@ document.getElementById("reset").addEventListener("click", () => {
 setUp();
 applyLang();
 fillStrap();
-layoutExp();
 setUpLanyard(!reduceMotion.matches);
