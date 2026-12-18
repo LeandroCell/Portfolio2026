@@ -27,14 +27,13 @@ const strings = {
     langLabel: "Auf Deutsch umschalten",
     toLight: "Switch to light mode",
     toDark: "Switch to dark mode",
-    roles: ["Computer science student", "Driverless team, Bremergy", "Chess player", "Building chess-coach"],
+    roles: ["Computer science student", "Driverless team, Bremergy", "Data analyst", "Building chess-coach"],
     strap: "LEANDRO PAOLICELLI ✦ BREMEN ✦ ",
     board: "Chess board, seen from Black’s side",
     empty: "empty",
     names: { K: "king", R: "rook", B: "bishop", P: "pawn" },
     white: "white",
     black: "black",
-    start: "From one of my blitz games, February 2024. I had Black. Your move.",
     hint1: "The white king can’t go forward. Which piece can stop it from going sideways?",
     hint2: "The king is trapped. Check it along the first rank.",
     wrong1: "Legal, but not mate in two. Try another move.",
@@ -47,14 +46,13 @@ const strings = {
     langLabel: "Switch to English",
     toLight: "Zum hellen Modus wechseln",
     toDark: "Zum dunklen Modus wechseln",
-    roles: ["Informatikstudent", "Driverless-Team, Bremergy", "Schachspieler", "Baut an chess-coach"],
+    roles: ["Informatikstudent", "Driverless-Team, Bremergy", "Data Analyst", "Baut an chess-coach"],
     strap: "LEANDRO PAOLICELLI ✦ BREMEN ✦ ",
     board: "Schachbrett aus Sicht von Schwarz",
     empty: "leer",
     names: { K: "König", R: "Turm", B: "Läufer", P: "Bauer" },
     white: "Weiß",
     black: "Schwarz",
-    start: "Aus einer Blitzpartie von mir, Februar 2024. Ich hatte Schwarz. Du bist dran.",
     hint1: "Der weiße König kommt nicht nach vorn. Welche Figur kann ihm den Weg zur Seite nehmen?",
     hint2: "Der König kommt nicht mehr weg. Gib ihm auf der Grundreihe Schach.",
     wrong1: "Erlaubt, aber damit ist es kein Matt in zwei. Probier einen anderen Zug.",
@@ -502,7 +500,6 @@ const shapes = {
 };
 
 const board = document.getElementById("board");
-const statusLine = document.getElementById("status");
 const feedback = document.getElementById("feedback");
 const tones = { hint1: "hint", hint2: "hint", wrong1: "wrong", wrong2: "wrong", reply: "right", solved: "right" };
 const squares = {};
@@ -572,7 +569,6 @@ function drawBoard() {
   const t = strings[lang];
   const open = targets();
   board.setAttribute("aria-label", t.board);
-  statusLine.textContent = t.start;
   feedback.textContent = message in tones ? t[message] : "";
   for (const [name, el] of Object.entries(squares)) {
     const code = pieces[name]?.code;
