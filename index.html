@@ -407,13 +407,14 @@
       <section class="puzzle" id="puzzle">
         <div class="puzzle-text">
           <p class="eyebrow" data-de="Kurze Pause">Quick break</p>
-          <h2 data-de="Schwarz am Zug, Matt in zwei">Black to move, mate in two</h2>
+          <h2 id="puzzle-title">Schwarz am Zug, Matt in zwei</h2>
           <p id="feedback" class="feedback" role="status"></p>
           <div class="actions">
             <button id="hint" class="btn" type="button" data-de="Tipp">Hint</button>
             <button id="reset" class="btn ghost" type="button" data-de="Zurücksetzen">Reset</button>
+            <button id="next-puzzle" class="btn ghost" type="button" data-de="Neues Puzzle">New puzzle</button>
           </div>
-          <noscript><p>The board needs JavaScript. The solution is 1… Rd7 2. Kf1 Rd1#.</p></noscript>
+          <noscript><p>The board needs JavaScript.</p></noscript>
         </div>
         <div id="board" class="board" role="group"></div>
       </section>
