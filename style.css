@@ -1359,32 +1359,6 @@ h1 em {
   }
 }
 
-.sticker {
-  position: absolute;
-  z-index: 3;
-  padding: 7px 13px;
-  border-radius: 999px;
-  font: italic 400 1rem/1 var(--serif);
-  white-space: nowrap;
-  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5);
-}
-
-.sticker.coffee {
-  top: 9%;
-  left: 6%;
-  background: #6b4226;
-  color: #fbefe2;
-  rotate: -6deg;
-}
-
-.sticker.tea {
-  right: 6%;
-  bottom: 9%;
-  background: #3f8763;
-  color: #eefaf2;
-  rotate: 5deg;
-}
-
 /* ---- Home Data System: Datenfluss ---- */
 
 .flow {
@@ -2339,10 +2313,6 @@ dialog .links {
 
   .phone.right {
     transform: translate(8%, -45%) rotate(9deg) scale(0.84);
-  }
-
-  .sticker {
-    font-size: 0.875rem;
   }
 
   /* Datenfluss untereinander: Quellen nebeneinander, Plattform darunter */
