@@ -29,17 +29,14 @@ const strings = {
     toDark: "Switch to dark mode",
     roles: ["Computer science student", "Driverless team, Bremergy", "Data analyst", "Building chess-coach"],
     strap: "LEANDRO PAOLICELLI ✦ BREMEN ✦ ",
-    board: "Chess board, seen from Black’s side",
+    title: { w: "White to move, mate in two", b: "Black to move, mate in two" },
+    board: { w: "Chess board, seen from White’s side", b: "Chess board, seen from Black’s side" },
     empty: "empty",
-    names: { K: "king", R: "rook", B: "bishop", P: "pawn" },
+    names: { K: "king", Q: "queen", R: "rook", B: "bishop", N: "knight", P: "pawn" },
     white: "white",
     black: "black",
-    hint1: "The white king can’t go forward. Which piece can stop it from going sideways?",
-    hint2: "The king is trapped. Check it along the first rank.",
     wrong1: "Legal, but not mate in two. Try another move.",
     wrong2: "Legal, but not mate. Try another move.",
-    reply: "Rd7, exactly. White’s only legal move is Kf1. Now finish it.",
-    solved: "Rd1 is mate. That’s how the game ended, too.",
   },
   de: {
     langButton: "EN",
@@ -48,17 +45,14 @@ const strings = {
     toDark: "Zum dunklen Modus wechseln",
     roles: ["Informatikstudent", "Driverless-Team, Bremergy", "Data Analyst", "Baut an chess-coach"],
     strap: "LEANDRO PAOLICELLI ✦ BREMEN ✦ ",
-    board: "Schachbrett aus Sicht von Schwarz",
+    title: { w: "Weiß am Zug, Matt in zwei", b: "Schwarz am Zug, Matt in zwei" },
+    board: { w: "Schachbrett aus Sicht von Weiß", b: "Schachbrett aus Sicht von Schwarz" },
     empty: "leer",
-    names: { K: "König", R: "Turm", B: "Läufer", P: "Bauer" },
+    names: { K: "König", Q: "Dame", R: "Turm", B: "Läufer", N: "Springer", P: "Bauer" },
     white: "Weiß",
     black: "Schwarz",
-    hint1: "Der weiße König kommt nicht nach vorn. Welche Figur kann ihm den Weg zur Seite nehmen?",
-    hint2: "Der König kommt nicht mehr weg. Gib ihm auf der Grundreihe Schach.",
     wrong1: "Erlaubt, aber damit ist es kein Matt in zwei. Probier einen anderen Zug.",
     wrong2: "Erlaubt, aber kein Matt. Probier einen anderen Zug.",
-    reply: "Td7, genau. Weiß hat nur noch Kf1. Jetzt mach es zu Ende.",
-    solved: "Td1 ist matt. So ging auch die Partie zu Ende.",
   },
 };
 
@@ -471,25 +465,53 @@ new ResizeObserver(() => {
   setUpLanyard(false);
 }).observe(lanyard);
 
-/* ---- Schachaufgabe ----
-   Stellung: 8/p5r1/Pk5p/2b1p2P/8/5p2/5P2/4K3, Schwarz am Zug.
-   Lösung: 1… Td7 2. Kf1 (einziger Zug) Td1#
-   Die legalen Züge sind vorberechnet, deshalb braucht die Seite keine Schachbibliothek. */
+/* ---- Schachaufgabe: drei Puzzles, beim Laden zufällig eins, danach der Reihe nach ----
+   Alle sind Matt in zwei mit genau einer Lösung und nur einer Antwort des Gegners.
+   Die legalen Züge sind mit python-chess vorberechnet, deshalb braucht die Seite keine Schachbibliothek. */
 
-const startPieces = {
-  e1: "wK", f2: "wP", a6: "wP", h5: "wP",
-  b6: "bK", g7: "bR", c5: "bB", a7: "bP", h6: "bP", e5: "bP", f3: "bP",
-};
-
-const otherMoves = {
-  b6: "c7 c6 a6 b5 a5",
-  c5: "f8 e7 d6 d4 b4 e3 a3 f2",
-  e5: "e4",
-};
-
-const steps = [
-  { legal: { g7: "g8 h7 f7 e7 d7 c7 b7 g6 g5 g4 g3 g2 g1", ...otherMoves }, from: "g7", to: "d7" },
-  { legal: { d7: "d8 h7 g7 f7 e7 c7 b7 d6 d5 d4 d3 d2 d1", ...otherMoves }, from: "d7", to: "d1" },
+const puzzles = [
+  // 3k1K2/8/P7/8/R3P1B1/p4P2/8/8, Weiß am Zug. 1. Tc4! a2 2. Tc8#
+  {
+    side: "w",
+    pieces: {"f8": "wK", "d8": "bK", "a6": "wP", "g4": "wB", "e4": "wP", "a4": "wR", "f3": "wP", "a3": "bP"},
+    steps: [
+      { legal: {"f8": "g8 g7 f7", "g4": "c8 d7 e6 h5 f5 h3", "a4": "a5 d4 c4 b4 a3", "a6": "a7", "e4": "e5", "f3": "f4"}, move: ["a4", "c4"] },
+      { legal: {"f8": "g8 g7 f7", "g4": "c8 d7 e6 h5 f5 h3", "c4": "c8 c7 c6 c5 d4 b4 a4 c3 c2 c1", "a6": "a7", "e4": "e5", "f3": "f4"}, move: ["c4", "c8"] },
+    ],
+    reply: ["a3", "a2"],
+    text: {
+      en: {"hint1": "The black king can only escape along the c-file. Close it.", "hint2": "Now check it on the back rank.", "reply": "Rc4, exactly. Black has only a2 left. Now finish it.", "solved": "Rc8 is mate."},
+      de: {"hint1": "Der schwarze König kann nur noch über die c-Linie fliehen. Mach sie zu.", "hint2": "Jetzt Schach auf der Grundreihe.", "reply": "Tc4, genau. Schwarz bleibt nur a2. Jetzt mach es zu Ende.", "solved": "Tc8 ist matt."},
+    },
+  },
+  // 8/3P4/8/6P1/4R3/5Kp1/7p/4N2k, Weiß am Zug. 1. Sg2! Kg1 2. Te1#
+  {
+    side: "w",
+    pieces: {"d7": "wP", "g5": "wP", "e4": "wR", "g3": "bP", "f3": "wK", "h2": "bP", "h1": "bK", "e1": "wN"},
+    steps: [
+      { legal: {"e4": "e8 e7 e6 e5 h4 g4 f4 d4 c4 b4 a4 e3 e2", "f3": "g4 f4 g3 e3 e2", "e1": "d3 g2 c2", "d7": "d8", "g5": "g6"}, move: ["e1", "g2"] },
+      { legal: {"e4": "e8 e7 e6 e5 h4 g4 f4 d4 c4 b4 a4 e3 e2 e1", "f3": "g4 f4 g3 e3 e2", "g2": "h4 f4 e3 e1", "d7": "d8", "g5": "g6"}, move: ["e4", "e1"] },
+    ],
+    reply: ["h1", "g1"],
+    text: {
+      en: {"hint1": "Black can only move the king. Leave it exactly one square.", "hint2": "The first rank is open.", "reply": "Ng2, exactly. Black’s only move is Kg1. Now finish it.", "solved": "Re1 is mate."},
+      de: {"hint1": "Schwarz kann nur noch mit dem König ziehen. Lass ihm genau ein Feld.", "hint2": "Die erste Reihe ist frei.", "reply": "Sg2, genau. Schwarz hat nur noch Kg1. Jetzt mach es zu Ende.", "solved": "Te1 ist matt."},
+    },
+  },
+  // 8/p6k/3q4/Kp6/4P3/4P1b1/8/8, Schwarz am Zug. 1… a6! 2. e5 Le1#
+  {
+    side: "b",
+    pieces: {"h7": "bK", "a7": "bP", "d6": "bQ", "b5": "bP", "a5": "wK", "e4": "wP", "g3": "bB", "e3": "wP"},
+    steps: [
+      { legal: {"h7": "h8 g8 g7 h6 g6", "d6": "f8 d8 b8 e7 d7 c7 h6 g6 f6 e6 c6 b6 a6 e5 d5 c5 f4 d4 b4 d3 a3 d2 d1", "g3": "e5 h4 f4 h2 f2 e1", "a7": "a6", "b5": "b4"}, move: ["a7", "a6"] },
+      { legal: {"h7": "h8 g8 g7 h6 g6", "d6": "f8 d8 b8 e7 d7 c7 h6 g6 f6 e6 c6 b6 e5 d5 c5 d4 b4 d3 a3 d2 d1", "g3": "e5 h4 f4 h2 f2 e1", "b5": "b4"}, move: ["g3", "e1"] },
+    ],
+    reply: ["e4", "e5"],
+    text: {
+      en: {"hint1": "The white king is almost stuck. Take away its last square.", "hint2": "Look for a long diagonal to the king.", "reply": "a6, exactly. White’s only move is e5. Now finish it.", "solved": "Be1 is mate."},
+      de: {"hint1": "Der weiße König ist fast eingesperrt. Nimm ihm das letzte Feld.", "hint2": "Such eine lange Diagonale zum König.", "reply": "a6, genau. Weiß bleibt nur e5. Jetzt mach es zu Ende.", "solved": "Le1 ist matt."},
+    },
+  },
 ];
 
 const shapes = {
@@ -497,14 +519,19 @@ const shapes = {
   R: "M11 8v9l4 3.5V31l-4 4v4h23v-4l-4-4V20.5l4-3.5V8h-5v4h-4V8h-5v4h-4V8z",
   B: "M22.5 5a3 3 0 0 0-2 5.2C15 14 12.5 18.5 12.5 23c0 3.5 1.8 6 4.5 7.5L15.5 35H11v4h23v-4h-4.5L28 30.5c2.7-1.5 4.5-4 4.5-7.5 0-2.5-.8-5-2.5-7.4l-6 7-2-1.7 6.2-7.3a24 24 0 0 0-3.7-3.4 3 3 0 0 0-2-5.2z",
   K: "M20.5 4v3.5H17v4h3.5V15c-1 .4-1.8 1-2.4 1.8C11.5 14.5 6.5 18 6.5 23c0 4 3 7 6 9v7h20v-7c3-2 6-5 6-9 0-5-5-8.5-11.6-6.2-.6-.8-1.4-1.4-2.4-1.8v-3.5H28v-4h-3.5V4z",
+  Q: "M8 13.5a2.5 2.5 0 1 1 3.4 2.3L14 27l4.6-13.3a2.5 2.5 0 1 1 3.3-.4L22.5 26l.6-12.7a2.5 2.5 0 1 1 3.3.4L31 27l2.6-11.2A2.5 2.5 0 1 1 37 13.5a2.5 2.5 0 0 1-1.5 2.3L32 31H13L9.5 15.8A2.5 2.5 0 0 1 8 13.5zM12.5 33h20v2.5l1.5 1V39H11v-2.5l1.5-1z",
+  N: "M21 9c-1.8 0-3.2 1-4 2.5-2.6.6-4.6 2.6-5.7 5.4L8.6 23c-.7 1.6.1 3.3 1.7 3.9l1.2.4c1.1.4 2.3 0 3-1l2.1-2.8c1.2.2 2.5-.2 3.5-1-1.6 4-4.9 6.9-6.1 10.5V39h21v-6.5C35 20 29.5 9.5 21 9z",
 };
 
 const board = document.getElementById("board");
 const feedback = document.getElementById("feedback");
+const title = document.getElementById("puzzle-title");
 const tones = { hint1: "hint", hint2: "hint", wrong1: "wrong", wrong2: "wrong", reply: "right", solved: "right" };
 const squares = {};
-const files = "hgfedcba"; // Schwarz sitzt unten
 
+let puzzle = Math.floor(Math.random() * puzzles.length);
+let files; // von links nach rechts, die Seite am Zug sitzt unten
+let order; // Felder in der Reihenfolge der Buttons, für die Pfeiltasten
 let pieces; // Feld -> { code, el }
 let step;
 let selected;
@@ -513,28 +540,40 @@ let busy = false;
 let lastMove = [];
 let tried = null; // falscher Zug: { from, to }
 
-for (let i = 0; i < 64; i++) {
-  const name = files[i % 8] + (Math.floor(i / 8) + 1);
-  const square = document.createElement("button");
-  square.type = "button";
-  square.className = "square";
-  if ((i + Math.floor(i / 8)) % 2 === 1) square.classList.add("dark");
-  square.dataset.square = name;
-  square.tabIndex = name === "g7" ? 0 : -1;
-  squares[name] = square;
-  board.append(square);
+const current = () => puzzles[puzzle];
+const rowOf = (rank) => (current().side === "w" ? 8 - rank : rank - 1);
+
+// Brett neu aufbauen, weil sich mit der Seite am Zug die Blickrichtung ändert
+function buildSquares() {
+  board.querySelectorAll(".square").forEach((el) => el.remove());
+  const white = current().side === "w";
+  files = white ? "abcdefgh" : "hgfedcba";
+  order = [];
+  for (let i = 0; i < 64; i++) {
+    const row = Math.floor(i / 8);
+    const name = files[i % 8] + (white ? 8 - row : row + 1);
+    const square = document.createElement("button");
+    square.type = "button";
+    square.className = "square";
+    if ((i + row) % 2 === 1) square.classList.add("dark");
+    square.dataset.square = name;
+    square.tabIndex = name === current().steps[0].move[0] ? 0 : -1;
+    squares[name] = square;
+    order.push(name);
+    board.append(square);
+  }
 }
 
 function place(el, square) {
   const x = files.indexOf(square[0]);
-  const y = Number(square[1]) - 1;
+  const y = rowOf(Number(square[1]));
   el.style.transform = `translate(${x * 100}%, ${y * 100}%)`;
 }
 
 function setUp() {
   board.querySelectorAll(".piece").forEach((el) => el.remove());
   pieces = {};
-  for (const [square, code] of Object.entries(startPieces)) {
+  for (const [square, code] of Object.entries(current().pieces)) {
     const el = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     el.setAttribute("viewBox", "0 0 45 45");
     el.setAttribute("aria-hidden", "true");
@@ -560,16 +599,20 @@ function say(key) {
 }
 
 function targets() {
-  const moves = selected && steps[step]?.legal[selected];
+  const moves = selected && current().steps[step]?.legal[selected];
   return moves ? moves.split(" ") : [];
 }
+
+const solved = () => step === current().steps.length;
 
 function drawBoard() {
   if (!pieces) return;
   const t = strings[lang];
+  const side = current().side;
   const open = targets();
-  board.setAttribute("aria-label", t.board);
-  feedback.textContent = message in tones ? t[message] : "";
+  title.textContent = t.title[side];
+  board.setAttribute("aria-label", t.board[side]);
+  feedback.textContent = message in tones ? (current().text[lang][message] ?? t[message]) : "";
   for (const [name, el] of Object.entries(squares)) {
     const code = pieces[name]?.code;
     const label = code ? `${code[0] === "w" ? t.white : t.black} ${t.names[code[1]]}` : t.empty;
@@ -584,6 +627,7 @@ function drawBoard() {
 }
 
 function movePiece(from, to) {
+  pieces[to]?.el.remove(); // geschlagene Figur
   const piece = pieces[from];
   delete pieces[from];
   pieces[to] = piece;
@@ -594,7 +638,7 @@ function movePiece(from, to) {
 function tryMove(to) {
   const from = selected;
   selected = null;
-  const { from: rightFrom, to: rightTo } = steps[step];
+  const [rightFrom, rightTo] = current().steps[step].move;
   if (from !== rightFrom || to !== rightTo) {
     // Zug kurz zeigen, dann zurücknehmen
     const { el } = pieces[from];
@@ -612,7 +656,7 @@ function tryMove(to) {
   }
   movePiece(from, to);
   step++;
-  if (step === steps.length) {
+  if (solved()) {
     say("solved");
     drawBoard();
     return;
@@ -621,26 +665,26 @@ function tryMove(to) {
   busy = true;
   drawBoard();
   setTimeout(() => {
-    movePiece("e1", "f1");
+    movePiece(...current().reply);
     busy = false;
     drawBoard();
   }, 600);
 }
 
 function pick(name) {
-  if (busy || step === steps.length) return;
+  if (busy || solved()) return;
   tried = null;
   if (targets().includes(name)) {
     tryMove(name);
     return;
   }
-  const own = pieces[name]?.code[0] === "b";
+  const own = pieces[name]?.code[0] === current().side;
   selected = own && name !== selected ? name : null;
   drawBoard();
 }
 
 function focusSquare(name) {
-  board.querySelector('[tabindex="0"]').tabIndex = -1;
+  board.querySelector('.square[tabindex="0"]').tabIndex = -1;
   squares[name].tabIndex = 0;
   squares[name].focus();
 }
@@ -657,12 +701,12 @@ let dragFrom = null;
 
 board.addEventListener("pointerdown", (event) => {
   const name = event.target.closest(".square")?.dataset.square;
-  dragFrom = event.pointerType === "mouse" && pieces[name]?.code[0] === "b" ? name : null;
+  dragFrom = event.pointerType === "mouse" && pieces[name]?.code[0] === current().side ? name : null;
 });
 
 board.addEventListener("pointerup", (event) => {
   const name = event.target.closest(".square")?.dataset.square;
-  if (!dragFrom || !name || name === dragFrom || busy || step === steps.length) return;
+  if (!dragFrom || !name || name === dragFrom || busy || solved()) return;
   selected = dragFrom;
   dragFrom = null;
   if (targets().includes(name)) tryMove(name);
@@ -677,15 +721,15 @@ board.addEventListener("keydown", (event) => {
   const name = event.target.dataset.square;
   if (!offset || !name) return;
   event.preventDefault();
-  const index = files.indexOf(name[0]) + (Number(name[1]) - 1) * 8;
+  const index = order.indexOf(name);
   const next = index + offset;
   const leavesRow = Math.abs(offset) === 1 && Math.floor(next / 8) !== Math.floor(index / 8);
   if (next < 0 || next > 63 || leavesRow) return;
-  focusSquare(files[next % 8] + (Math.floor(next / 8) + 1));
+  focusSquare(order[next]);
 });
 
 document.getElementById("hint").addEventListener("click", () => {
-  if (busy || step === steps.length) return;
+  if (busy || solved()) return;
   tried = null;
   say(step === 0 ? "hint1" : "hint2");
   drawBoard();
@@ -697,8 +741,17 @@ document.getElementById("reset").addEventListener("click", () => {
   drawBoard();
 });
 
+document.getElementById("next-puzzle").addEventListener("click", () => {
+  if (busy) return;
+  puzzle = (puzzle + 1) % puzzles.length;
+  buildSquares();
+  setUp();
+  drawBoard();
+});
+
 /* ---- Start ---- */
 
+buildSquares();
 setUp();
 applyLang();
 fillStrap();
