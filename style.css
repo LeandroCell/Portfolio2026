@@ -878,7 +878,6 @@ h1 em {
 }
 
 .exp-info h3,
-.edu-info h3,
 .project-info h3 {
   font-size: clamp(1.9rem, 3.4vw, 3rem);
   font-stretch: 80%;
@@ -886,10 +885,6 @@ h1 em {
   letter-spacing: -0.015em;
   line-height: 0.98;
   text-transform: uppercase;
-}
-
-.edu-info h3 {
-  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
 }
 
 .org {
@@ -1013,72 +1008,42 @@ h1 em {
 
 /* ---- Ausbildung ---- */
 
-.edu-grid {
+.edu-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+  max-width: 820px;
 }
 
-.edu-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--card);
+.edu-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 2px 18px;
 }
 
-.edu-photo {
-  position: relative;
-  margin: 0;
-  aspect-ratio: 2 / 1;
-  overflow: hidden;
-  background: #111;
+.edu-list h3 {
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
 }
 
-.edu-photo > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.6) saturate(0.9);
-  transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+.edu-list p {
+  color: var(--muted);
 }
 
-.edu-card:hover .edu-photo > img {
-  scale: 1.04;
-}
-
-.edu-info {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: clamp(16px, 2vw, 26px);
-  padding: clamp(18px, 2vw, 28px);
-}
-
-.edu-info .org {
-  margin: 0 0 8px;
-}
-
-.degree {
-  text-transform: none;
-}
-
-/* Logos in Originalfarben, auf Weiß, weil das HLA-Logo schwarze Schrift hat */
+/* Weißer Grund, weil das HLA-Logo schwarze Schrift hat */
 .edu-logo {
-  flex: none;
   display: grid;
   place-items: center;
-  width: 92px;
-  height: 92px;
-  padding: 10px;
-  border-radius: 14px;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
   background: #fff;
 }
 
 .edu-logo img {
-  width: 100%;
-  height: 100%;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
 }
 
@@ -2239,8 +2204,7 @@ dialog .links {
   }
 
   .exp-card,
-  .project,
-  .edu-grid {
+  .project {
     grid-template-columns: 1fr;
   }
 
@@ -2263,6 +2227,14 @@ dialog .links {
 }
 
 @media (max-width: 600px) {
+  .edu-list .edu-date {
+    grid-column: 2;
+  }
+
+  .edu-logo {
+    grid-row: span 2;
+  }
+
   .brand-text {
     display: none;
   }
