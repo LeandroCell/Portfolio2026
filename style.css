@@ -698,23 +698,6 @@ h1 em {
   box-shadow: 0 0 0 3px rgba(34, 163, 82, 0.2);
 }
 
-.barcode {
-  position: relative;
-  z-index: 1;
-  height: 14px;
-  margin-top: 10px;
-  background: repeating-linear-gradient(
-    90deg,
-    #fff 0 2px,
-    transparent 2px 4px,
-    #fff 4px 5px,
-    transparent 5px 8px,
-    #fff 8px 11px,
-    transparent 11px 12px
-  );
-  opacity: 0.7;
-}
-
 .drag-hint {
   position: absolute;
   right: 4%;
@@ -754,12 +737,6 @@ h1 em {
   line-height: 1.12;
   text-align: center;
   text-wrap: balance;
-}
-
-.statement strong {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
 }
 
 .statement .w {
@@ -876,8 +853,7 @@ h1 em {
   background: var(--card);
 }
 
-.exp-info,
-.edu-info {
+.exp-info {
   display: flex;
   flex-direction: column;
   padding: clamp(22px, 3vw, 40px);
@@ -925,14 +901,9 @@ h1 em {
   text-transform: uppercase;
 }
 
-.exp-info > p:not([class]),
-.edu-info > p:not([class]) {
+.exp-info > p:not([class]) {
   color: var(--muted);
   max-width: 46ch;
-}
-
-.edu-info > p:not([class]) {
-  margin-bottom: 22px;
 }
 
 .highlights {
@@ -1028,8 +999,7 @@ h1 em {
   stroke: #fff;
 }
 
-.exp-visual figcaption,
-.edu-photo figcaption {
+.exp-visual figcaption {
   position: absolute;
   z-index: 1;
   left: 22px;
@@ -1061,7 +1031,7 @@ h1 em {
 .edu-photo {
   position: relative;
   margin: 0;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   background: #111;
 }
@@ -1078,31 +1048,38 @@ h1 em {
   scale: 1.04;
 }
 
-.edu-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(0, 0, 0, 0.45), transparent 35%, transparent 55%, rgba(0, 0, 0, 0.65));
-  pointer-events: none;
+.edu-info {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: clamp(16px, 2vw, 26px);
+  padding: clamp(18px, 2vw, 28px);
 }
 
-/* Logos weiß auf dem abgedunkelten Foto, ohne Hintergrund */
+.edu-info .org {
+  margin: 0 0 8px;
+}
+
+.degree {
+  text-transform: none;
+}
+
+/* Logos in Originalfarben, auf Weiß, weil das HLA-Logo schwarze Schrift hat */
 .edu-logo {
-  position: absolute;
-  z-index: 1;
-  top: 18px;
-  left: 20px;
-  display: block;
-  line-height: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
 }
 
 .edu-logo img {
-  display: block;
-  width: auto;
-  max-width: 190px;
-  height: 40px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
 }
 
 /* ---- Grafiken aus den Projekten ---- */
@@ -1220,6 +1197,16 @@ h1 em {
 }
 
 @media (min-width: 900px) and (min-height: 640px) {
+  /* Gleich hohe Karten, sonst ragt eine höhere unter den folgenden hervor */
+  .stack {
+    grid-auto-rows: 1fr;
+  }
+
+  /* Screenshots nach Fensterhöhe begrenzen, damit die klebende Karte ganz ins Bild passt */
+  .project .shot-stack {
+    max-width: calc((100vh - 380px) * 16 / 11);
+  }
+
   .project {
     position: sticky;
     top: 90px;
@@ -2378,8 +2365,4 @@ dialog .links {
     opacity: 1;
     translate: 0;
   }
-}
-
-.edu-logo img[src*="hla"] {
-  height: 56px;
 }
