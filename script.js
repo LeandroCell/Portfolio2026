@@ -121,10 +121,12 @@ const menuLinks = [...menuList.querySelectorAll("a")];
 const placeBox = document.querySelector(".place");
 let here = 0; // Abschnitt, in dem man gerade ist
 
-// Die gelbe Fläche gleitet zu diesem Eintrag
+// Die gelbe Fläche gleitet zu diesem Eintrag, bei -1 verschwindet sie
 function glideTo(index) {
-  menuList.style.setProperty("--at", index);
   menuLinks.forEach((link, i) => link.classList.toggle("on", i === index));
+  if (index >= 0) menuList.style.setProperty("--at", index);
+  menuList.getBoundingClientRect(); // War sie weg, erscheint sie direkt am Eintrag statt heranzufliegen
+  menuList.classList.toggle("lit", index >= 0);
 }
 
 async function setMenu(open) {
@@ -134,8 +136,7 @@ async function setMenu(open) {
   if (open) {
     menu.hidden = false;
     menu.style.setProperty("--w0", `${menuToggle.offsetWidth}px`);
-    menu.style.setProperty("--h", `${menu.firstElementChild.scrollHeight + 2}px`);
-    glideTo(here);
+    glideTo(-1);
     menu.getBoundingClientRect(); // Startzustand festhalten, sonst gibt es keinen Übergang
     menu.classList.add("open");
     menuLinks[here].focus({ preventScroll: true });
@@ -151,10 +152,11 @@ menuToggle.addEventListener("click", () => setMenu(!menuOpen()));
 for (const type of ["pointerover", "focusin"]) {
   menuList.addEventListener(type, (event) => {
     const link = event.target.closest("a");
-    if (link) glideTo(menuLinks.indexOf(link));
+    // Der Fokus zählt nur bei Tastaturbedienung
+    if (link && (type === "pointerover" || link.matches(":focus-visible"))) glideTo(menuLinks.indexOf(link));
   });
 }
-menuList.addEventListener("pointerleave", () => glideTo(here));
+menuList.addEventListener("pointerleave", () => glideTo(-1));
 document.addEventListener("click", (event) => {
   // Ein Eintrag oder ein Klick daneben schließt das Menü, die Knöpfe daneben lassen es offen
   if (menuOpen() && (event.target.closest(".menu a") || !event.target.closest(".menu, .tools"))) setMenu(false);
@@ -277,7 +279,6 @@ function updatePlace() {
   if (now === here || now < 0) return;
   here = now;
   menuLinks.forEach((link, i) => (i === here ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current")));
-  if (menuOpen()) glideTo(here);
   showPlace(down);
 }
 
@@ -314,14 +315,15 @@ addEventListener("resize", onScroll);
 updatePlace();
 updateVisuals();
 
-// Den Stammbaum schiebt man mit der Maus hin und her
-const tree = document.querySelector(".tree");
-tree.addEventListener("pointermove", (event) => {
-  if (event.pointerType !== "mouse") return;
-  const box = tree.getBoundingClientRect();
-  tree.style.setProperty("--at", clamp((event.clientX - box.left) / box.width, 0, 1).toFixed(3));
-});
-tree.addEventListener("pointerleave", () => tree.style.removeProperty("--at"));
+// Stammbaum und Hell-dunkel-Kante folgen der Maus
+for (const el of document.querySelectorAll(".tree, .split")) {
+  el.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const box = el.getBoundingClientRect();
+    el.style.setProperty("--at", clamp((event.clientX - box.left) / box.width, 0, 1).toFixed(3));
+  });
+  el.addEventListener("pointerleave", () => el.style.removeProperty("--at"));
+}
 
 // Einblenden, sobald etwas ins Bild kommt
 document.querySelectorAll(".section-head, .project-visual").forEach((el) => el.classList.add("reveal"));
