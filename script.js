@@ -113,20 +113,35 @@ themeToggle.addEventListener("click", () => {
 const menu = document.getElementById("menu");
 const menuToggle = document.getElementById("menu-toggle");
 
-function setMenu(open) {
-  menu.hidden = !open;
-  menu.classList.toggle("open", open);
+const menuOpen = () => menu.classList.contains("open");
+
+menu.querySelectorAll("li").forEach((li, i) => li.style.setProperty("--i", i));
+
+async function setMenu(open) {
+  const button = menuToggle.getBoundingClientRect();
+  menu.style.setProperty("--x", `${button.left + button.width / 2}px`);
   menuToggle.setAttribute("aria-expanded", String(open));
   root.classList.toggle("menu-open", open);
-  if (open) menu.querySelector("a").focus();
+  menu.inert = !open;
+  if (open) {
+    menu.hidden = false;
+    menu.getBoundingClientRect(); // Startzustand festhalten, sonst gibt es keinen Übergang
+    menu.classList.add("open");
+    menu.querySelector("a").focus({ preventScroll: true });
+    return;
+  }
+  menu.classList.remove("open");
+  // Erst verstecken, wenn die Animation durch ist und niemand wieder geöffnet hat
+  await Promise.allSettled(menu.getAnimations({ subtree: true }).map((animation) => animation.finished));
+  if (!menuOpen()) menu.hidden = true;
 }
 
-menuToggle.addEventListener("click", () => setMenu(menu.hidden));
+menuToggle.addEventListener("click", () => setMenu(!menuOpen()));
 menu.addEventListener("click", (event) => {
   if (event.target.closest("a")) setMenu(false);
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !menu.hidden) {
+  if (event.key === "Escape" && menuOpen()) {
     setMenu(false);
     menuToggle.focus();
   }
@@ -208,6 +223,17 @@ function updateWords() {
 
 /* ---- Scrollen ---- */
 
+const brand = document.querySelector(".brand");
+let lastY = scrollY;
+
+function updateBar() {
+  brand.style.setProperty("--progress", clamp(scrollY / (root.scrollHeight - innerHeight), 0, 1));
+  if (Math.abs(scrollY - lastY) < 6) return;
+  brand.classList.toggle("slim", scrollY > lastY && scrollY > 200);
+  lastY = scrollY;
+}
+updateBar();
+
 let scrollQueued = false;
 addEventListener(
   "scroll",
@@ -217,6 +243,7 @@ addEventListener(
     requestAnimationFrame(() => {
       scrollQueued = false;
       updateWords();
+      updateBar();
     });
   },
   { passive: true },
@@ -237,6 +264,83 @@ const revealer = new IntersectionObserver(
   { rootMargin: "0px 0px -8% 0px" },
 );
 document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
+
+// Projektbilder mit eigenem Auftritt starten erst, wenn sie gut zu sehen sind
+const scenes = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("play");
+      scenes.unobserve(entry.target);
+      if (entry.target.classList.contains("wipe")) moveStrap(46);
+    });
+  },
+  { threshold: 0.45 },
+);
+document.querySelectorAll("[data-scene]").forEach((el) => scenes.observe(el));
+
+/* ---- Portfolio-Karte: das Band trennt dunkel und hell und schwingt nach ---- */
+
+const wipe = document.querySelector(".wipe .shot-stack");
+const wipeWindow = wipe.querySelector(".halves");
+const wipeStrap = wipe.querySelector(".wipe-strap");
+let strapGoal = 46;
+let strapTop = reduceMotion.matches ? 46 : 88;
+let strapLow = strapTop;
+let strapSpeed = 0;
+let strapFrame = 0;
+let strapTime = 0;
+
+// Oben und unten in Prozent der Fensterbreite. Das untere Ende hängt an einer Feder.
+function drawStrap() {
+  const box = wipe.getBoundingClientRect();
+  const view = wipeWindow.getBoundingClientRect();
+  const x = (percent) => view.left - box.left + (percent / 100) * view.width;
+  const slope = (x(strapLow) - x(strapTop)) / view.height;
+  const above = view.top - box.top - wipeStrap.offsetTop;
+  wipe.style.setProperty("--top", `${strapTop}%`);
+  wipe.style.setProperty("--bottom", `${strapLow}%`);
+  wipeStrap.style.transform = `translateX(${x(strapTop) - slope * above}px) rotate(${-Math.atan(slope)}rad)`;
+}
+
+function swingStrap(now) {
+  const dt = Math.min((now - strapTime) / 1000, 1 / 30);
+  strapTime = now;
+  strapTop += (strapGoal - strapTop) * (1 - Math.exp(-12 * dt));
+  strapSpeed += ((strapTop - strapLow) * 90 - strapSpeed * 7) * dt;
+  strapLow += strapSpeed * dt;
+  const resting = Math.abs(strapGoal - strapTop) + Math.abs(strapTop - strapLow) + Math.abs(strapSpeed) < 0.05;
+  if (resting) strapTop = strapLow = strapGoal;
+  drawStrap();
+  strapFrame = resting ? 0 : requestAnimationFrame(swingStrap);
+}
+
+function moveStrap(percent) {
+  strapGoal = clamp(percent, 3, 97);
+  if (reduceMotion.matches) {
+    strapTop = strapLow = strapGoal;
+    drawStrap();
+  } else if (!strapFrame) {
+    strapTime = performance.now();
+    strapFrame = requestAnimationFrame(swingStrap);
+  }
+}
+
+wipe.addEventListener("pointermove", (event) => {
+  const view = wipeWindow.getBoundingClientRect();
+  moveStrap(((event.clientX - view.left) / view.width) * 100);
+});
+// Wer das Band mit gedrückter Taste zieht, will beim Loslassen nicht die Großansicht öffnen
+let strapGrab = 0;
+wipe.addEventListener("pointerdown", (event) => (strapGrab = event.clientX));
+wipe.addEventListener(
+  "click",
+  (event) => {
+    if (event.detail && Math.abs(event.clientX - strapGrab) > 8) event.stopImmediatePropagation();
+  },
+  true,
+);
+new ResizeObserver(drawStrap).observe(wipe);
 
 /* ---- Uhr im Kontaktbereich, Bremer Zeit ---- */
 
@@ -324,8 +428,9 @@ document.querySelectorAll("dialog .gallery").forEach((gallery) => {
 // In den Karten öffnet sich das angeklickte Bild, sonst das vorderste
 document.querySelectorAll("[data-shots]").forEach((stack) => {
   stack.addEventListener("click", (event) => {
-    const frame = event.target.closest(".browser, .phone") ?? stack.querySelector(".front");
-    openLightbox(document.querySelector(`#more-${stack.dataset.shots} .gallery`), frame.querySelector("img").src);
+    const frame = event.target.closest("img, .browser, .phone") ?? stack.querySelector(".front");
+    const img = frame.querySelector("img") ?? frame;
+    openLightbox(document.querySelector(`#more-${stack.dataset.shots} .gallery`), img.src);
   });
 });
 
