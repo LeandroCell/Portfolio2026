@@ -258,9 +258,11 @@ function splitWords() {
 
 function updateWords() {
   const rect = statement.getBoundingClientRect();
-  const progress = reduceMotion.matches
-    ? 1
-    : clamp((innerHeight * 0.85 - rect.top) / (rect.height + innerHeight * 0.35), 0, 1);
+  const from = innerHeight * 0.85;
+  // Fertig, kurz bevor der Abschnitt oben ankommt, aber erst wenn die letzte Zeile zu sehen ist
+  const offset = rect.top - statement.parentElement.getBoundingClientRect().top;
+  const to = Math.min(offset + innerHeight * 0.06, innerHeight * 0.9 - rect.height);
+  const progress = reduceMotion.matches ? 1 : clamp((from - rect.top) / (from - to), 0, 1);
   const lit = Math.round(progress * words.length);
   words.forEach((word, i) => word.classList.toggle("lit", i < lit));
 }
