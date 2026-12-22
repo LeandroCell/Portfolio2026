@@ -27,8 +27,6 @@ const strings = {
     langLabel: "Auf Deutsch umschalten",
     toLight: "Switch to light mode",
     toDark: "Switch to dark mode",
-    roles: ["Computer science student", "Driverless team, Bremergy", "Data analyst", "Building chess-coach"],
-    strap: "LEANDRO PAOLICELLI ✦ BREMEN ✦ ",
     title: { w: "White to move, mate in two", b: "Black to move, mate in two" },
     board: { w: "Chess board, seen from White’s side", b: "Chess board, seen from Black’s side" },
     empty: "empty",
@@ -43,8 +41,6 @@ const strings = {
     langLabel: "Switch to English",
     toLight: "Zum hellen Modus wechseln",
     toDark: "Zum dunklen Modus wechseln",
-    roles: ["Informatikstudent", "Driverless-Team, Bremergy", "Data Analyst", "Baut an chess-coach"],
-    strap: "LEANDRO PAOLICELLI ✦ BREMEN ✦ ",
     title: { w: "Weiß am Zug, Matt in zwei", b: "Schwarz am Zug, Matt in zwei" },
     board: { w: "Schachbrett aus Sicht von Weiß", b: "Schachbrett aus Sicht von Schwarz" },
     empty: "leer",
@@ -80,8 +76,6 @@ function applyLang() {
   langToggle.setAttribute("aria-label", t.langLabel);
   langToggle.lang = lang === "en" ? "de" : "en";
   showTheme();
-  splitWords();
-  startRoles();
   tickClock();
   drawBoard();
 }
@@ -112,16 +106,10 @@ themeToggle.addEventListener("click", () => {
 
 const menu = document.getElementById("menu");
 const menuToggle = document.getElementById("menu-toggle");
-
 const menuOpen = () => menu.classList.contains("open");
 
-menu.querySelectorAll("li").forEach((li, i) => li.style.setProperty("--i", i));
-
 async function setMenu(open) {
-  const button = menuToggle.getBoundingClientRect();
-  menu.style.setProperty("--x", `${button.left + button.width / 2}px`);
   menuToggle.setAttribute("aria-expanded", String(open));
-  root.classList.toggle("menu-open", open);
   menu.inert = !open;
   if (open) {
     menu.hidden = false;
@@ -131,14 +119,17 @@ async function setMenu(open) {
     return;
   }
   menu.classList.remove("open");
-  // Erst verstecken, wenn die Animation durch ist und niemand wieder geöffnet hat
-  await Promise.allSettled(menu.getAnimations({ subtree: true }).map((animation) => animation.finished));
+  // Erst verstecken, wenn es ausgeblendet ist und niemand wieder geöffnet hat
+  await Promise.allSettled(menu.getAnimations().map((animation) => animation.finished));
   if (!menuOpen()) menu.hidden = true;
 }
 
 menuToggle.addEventListener("click", () => setMenu(!menuOpen()));
-menu.addEventListener("click", (event) => {
-  if (event.target.closest("a")) setMenu(false);
+document.addEventListener("click", (event) => {
+  // Ein Eintrag oder ein Klick daneben schließt das Menü
+  if (menuOpen() && !menuToggle.contains(event.target) && (event.target.closest("a") || !menu.contains(event.target))) {
+    setMenu(false);
+  }
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuOpen()) {
@@ -146,113 +137,13 @@ document.addEventListener("keydown", (event) => {
     menuToggle.focus();
   }
 });
+document.addEventListener("focusin", (event) => {
+  // Mit Tab hinausgewandert
+  if (menuOpen() && !menuToggle.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+});
 
-/* ---- Rolle unter dem Namen, Buchstabe für Buchstabe ---- */
+/* ---- Einblenden, sobald etwas ins Bild kommt ---- */
 
-const roleEl = document.getElementById("role");
-let roleTimer;
-
-function startRoles() {
-  clearTimeout(roleTimer);
-  const roles = strings[lang].roles;
-  let index = 0;
-  let shown = roles[0].length;
-  let deleting = false;
-  roleEl.textContent = roles[0];
-
-  if (reduceMotion.matches) {
-    const swap = () => {
-      index = (index + 1) % roles.length;
-      roleEl.textContent = roles[index];
-      roleTimer = setTimeout(swap, 2600);
-    };
-    roleTimer = setTimeout(swap, 2600);
-    return;
-  }
-
-  const tick = () => {
-    const word = roles[index];
-    if (deleting) {
-      shown--;
-      if (shown === 0) {
-        deleting = false;
-        index = (index + 1) % roles.length;
-      }
-    } else if (shown < word.length) {
-      shown++;
-    } else {
-      deleting = true;
-      roleTimer = setTimeout(tick, 2200);
-      return;
-    }
-    roleEl.textContent = roles[index].slice(0, shown) || "​";
-    roleTimer = setTimeout(tick, deleting ? 35 : 70);
-  };
-  roleTimer = setTimeout(tick, 2200);
-}
-
-/* ---- Über mich: Wörter leuchten beim Scrollen auf ---- */
-
-const statement = document.querySelector(".statement");
-let words = [];
-
-function splitWords() {
-  statement.querySelectorAll(".words").forEach((el) => {
-    const text = el.textContent.trim();
-    el.textContent = "";
-    text.split(/\s+/).forEach((word, i) => {
-      if (i) el.append(" ");
-      const span = document.createElement("span");
-      span.className = "w";
-      span.textContent = word;
-      el.append(span);
-    });
-  });
-  words = [...statement.querySelectorAll(".w")];
-  updateWords();
-}
-
-function updateWords() {
-  const rect = statement.getBoundingClientRect();
-  const progress = reduceMotion.matches
-    ? 1
-    : clamp((innerHeight * 0.85 - rect.top) / (rect.height + innerHeight * 0.35), 0, 1);
-  const lit = Math.round(progress * words.length);
-  words.forEach((word, i) => word.classList.toggle("lit", i < lit));
-}
-
-/* ---- Scrollen ---- */
-
-const brand = document.querySelector(".brand");
-let lastY = scrollY;
-
-function updateBar() {
-  brand.style.setProperty("--progress", clamp(scrollY / (root.scrollHeight - innerHeight), 0, 1));
-  if (Math.abs(scrollY - lastY) < 6) return;
-  brand.classList.toggle("slim", scrollY > lastY && scrollY > 200);
-  lastY = scrollY;
-}
-updateBar();
-
-let scrollQueued = false;
-addEventListener(
-  "scroll",
-  () => {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    requestAnimationFrame(() => {
-      scrollQueued = false;
-      updateWords();
-      updateBar();
-    });
-  },
-  { passive: true },
-);
-
-addEventListener("resize", updateWords);
-
-// Einblenden, sobald etwas ins Bild kommt
-document.querySelectorAll(".section-head, .project-visual").forEach((el) => el.classList.add("reveal"));
 const revealer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -263,84 +154,10 @@ const revealer = new IntersectionObserver(
   },
   { rootMargin: "0px 0px -8% 0px" },
 );
-document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
-
-// Projektbilder mit eigenem Auftritt starten erst, wenn sie gut zu sehen sind
-const scenes = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("play");
-      scenes.unobserve(entry.target);
-      if (entry.target.classList.contains("wipe")) moveStrap(46);
-    });
-  },
-  { threshold: 0.45 },
-);
-document.querySelectorAll("[data-scene]").forEach((el) => scenes.observe(el));
-
-/* ---- Portfolio-Karte: das Band trennt dunkel und hell und schwingt nach ---- */
-
-const wipe = document.querySelector(".wipe .shot-stack");
-const wipeWindow = wipe.querySelector(".halves");
-const wipeStrap = wipe.querySelector(".wipe-strap");
-let strapGoal = 46;
-let strapTop = reduceMotion.matches ? 46 : 88;
-let strapLow = strapTop;
-let strapSpeed = 0;
-let strapFrame = 0;
-let strapTime = 0;
-
-// Oben und unten in Prozent der Fensterbreite. Das untere Ende hängt an einer Feder.
-function drawStrap() {
-  const box = wipe.getBoundingClientRect();
-  const view = wipeWindow.getBoundingClientRect();
-  const x = (percent) => view.left - box.left + (percent / 100) * view.width;
-  const slope = (x(strapLow) - x(strapTop)) / view.height;
-  const above = view.top - box.top - wipeStrap.offsetTop;
-  wipe.style.setProperty("--top", `${strapTop}%`);
-  wipe.style.setProperty("--bottom", `${strapLow}%`);
-  wipeStrap.style.transform = `translateX(${x(strapTop) - slope * above}px) rotate(${-Math.atan(slope)}rad)`;
-}
-
-function swingStrap(now) {
-  const dt = Math.min((now - strapTime) / 1000, 1 / 30);
-  strapTime = now;
-  strapTop += (strapGoal - strapTop) * (1 - Math.exp(-12 * dt));
-  strapSpeed += ((strapTop - strapLow) * 90 - strapSpeed * 7) * dt;
-  strapLow += strapSpeed * dt;
-  const resting = Math.abs(strapGoal - strapTop) + Math.abs(strapTop - strapLow) + Math.abs(strapSpeed) < 0.05;
-  if (resting) strapTop = strapLow = strapGoal;
-  drawStrap();
-  strapFrame = resting ? 0 : requestAnimationFrame(swingStrap);
-}
-
-function moveStrap(percent) {
-  strapGoal = clamp(percent, 3, 97);
-  if (reduceMotion.matches) {
-    strapTop = strapLow = strapGoal;
-    drawStrap();
-  } else if (!strapFrame) {
-    strapTime = performance.now();
-    strapFrame = requestAnimationFrame(swingStrap);
-  }
-}
-
-wipe.addEventListener("pointermove", (event) => {
-  const view = wipeWindow.getBoundingClientRect();
-  moveStrap(((event.clientX - view.left) / view.width) * 100);
+document.querySelectorAll(".car, .shot, .stage").forEach((el) => {
+  el.classList.add("reveal");
+  revealer.observe(el);
 });
-// Wer das Band mit gedrückter Taste zieht, will beim Loslassen nicht die Großansicht öffnen
-let strapGrab = 0;
-wipe.addEventListener("pointerdown", (event) => (strapGrab = event.clientX));
-wipe.addEventListener(
-  "click",
-  (event) => {
-    if (event.detail && Math.abs(event.clientX - strapGrab) > 8) event.stopImmediatePropagation();
-  },
-  true,
-);
-new ResizeObserver(drawStrap).observe(wipe);
 
 /* ---- Uhr im Kontaktbereich, Bremer Zeit ---- */
 
@@ -351,11 +168,9 @@ function tickClock() {
     timeZone: "Europe/Berlin",
     hour: "2-digit",
     minute: "2-digit",
-    second: "2-digit",
-    timeZoneName: "short",
   }).format(new Date());
 }
-setInterval(tickClock, 1000);
+setInterval(tickClock, 10000);
 document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---- Detailansichten ---- */
@@ -425,11 +240,11 @@ document.querySelectorAll("dialog .gallery").forEach((gallery) => {
   });
 });
 
-// In den Karten öffnet sich das angeklickte Bild, sonst das vorderste
+// In den Projekten öffnet sich das angeklickte Bild, sonst das erste sichtbare
 document.querySelectorAll("[data-shots]").forEach((stack) => {
   stack.addEventListener("click", (event) => {
-    const frame = event.target.closest("img, .browser, .phone") ?? stack.querySelector(".front");
-    const img = frame.querySelector("img") ?? frame;
+    const visible = [...stack.querySelectorAll("img")].find((img) => img.offsetParent);
+    const img = event.target.closest("img") ?? visible;
     openLightbox(document.querySelector(`#more-${stack.dataset.shots} .gallery`), img.src);
   });
 });
@@ -682,7 +497,7 @@ badge.addEventListener("pointercancel", letGo);
 badge.addEventListener("lostpointercapture", letGo);
 
 function fillStrap() {
-  strapText.textContent = strings[lang].strap.repeat(8);
+  strapText.textContent = "Leandro Paolicelli\u2003Bremen\u2003".repeat(10);
 }
 
 let lanyardWidth = 0;

@@ -13,7 +13,7 @@
     <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23ededea'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-style='italic' font-size='19' text-anchor='middle' fill='%230e0e0e'%3EL%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e3b23c'/%3E%3Cpath d='M11 7h4v14h7v4H11z' fill='%231d1606'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="style.css" />
     <script>
@@ -31,71 +31,46 @@
     <a class="skip" href="#projects" data-de="Zu den Projekten springen">Skip to projects</a>
 
     <header class="top">
-      <a class="brand" href="#top" aria-label="Leandro Paolicelli, back to top" data-de-label="Leandro Paolicelli, nach oben">
-        <span class="mark" aria-hidden="true">L</span>
-        <span class="brand-text">Leandro / Portfolio</span>
-      </a>
+      <a class="brand" href="#top">Leandro Paolicelli</a>
       <div class="tools">
-        <button id="lang-toggle" class="pill" type="button" lang="de" aria-label="Auf Deutsch umschalten">DE</button>
-        <button id="theme-toggle" class="pill round" type="button" aria-label="Switch to light mode">
+        <button id="lang-toggle" class="tool" type="button" lang="de" aria-label="Auf Deutsch umschalten">DE</button>
+        <button id="theme-toggle" class="tool" type="button" aria-label="Switch to light mode">
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" /></svg>
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg>
         </button>
-        <button id="menu-toggle" class="pill" type="button" aria-expanded="false" aria-controls="menu">
+        <button id="menu-toggle" class="tool" type="button" aria-expanded="false" aria-controls="menu">
           <span data-de="Menü">Menu</span>
-          <i class="plus" aria-hidden="true"></i>
+          <svg class="burger" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12M2 10.5h12" /></svg>
         </button>
       </div>
     </header>
 
     <nav id="menu" class="menu" aria-label="Main" data-de-label="Hauptmenü" hidden>
-      <ol>
-        <li><a href="#top"><small>01</small><span data-de="Start">Home</span></a></li>
-        <li><a href="#about"><small>02</small><span data-de="Über mich">About</span></a></li>
-        <li><a href="#experience"><small>03</small><span data-de="Erfahrung">Experience</span></a></li>
-        <li><a href="#education"><small>04</small><span data-de="Ausbildung">Education</span></a></li>
-        <li><a href="#projects"><small>05</small><span data-de="Projekte">Projects</span></a></li>
-        <li><a href="#certificates"><small>06</small><span data-de="Zertifikate">Certificates</span></a></li>
-        <li><a href="#contact"><small>07</small><span data-de="Kontakt">Contact</span></a></li>
-      </ol>
-      <div class="menu-foot">
-        <span class="eyebrow">Socials</span>
-        <a href="https://github.com/LeandroCell">GitHub</a>
-        <a href="https://www.linkedin.com/in/leandropaolicelli">LinkedIn</a>
-        <a href="mailto:leandropaolicelli@gmail.com">E-Mail</a>
-      </div>
+      <ul>
+        <li><a href="#top" data-de="Start">Home</a></li>
+        <li><a href="#about" data-de="Über mich">About</a></li>
+        <li><a href="#experience" data-de="Erfahrung">Experience</a></li>
+        <li><a href="#education" data-de="Ausbildung">Education</a></li>
+        <li><a href="#projects" data-de="Projekte">Projects</a></li>
+        <li><a href="#certificates" data-de="Zertifikate">Certificates</a></li>
+        <li><a href="#contact" data-de="Kontakt">Contact</a></li>
+      </ul>
     </nav>
 
     <main>
       <!-- ---------- Start ---------- -->
       <section class="hero" id="top">
         <div class="hero-text">
-          <ul class="socials" aria-label="Profiles">
-            <li>
-              <a href="https://github.com/LeandroCell" aria-label="GitHub">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/leandropaolicelli" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:leandropaolicelli@gmail.com" aria-label="E-Mail">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
-              </a>
-            </li>
-          </ul>
-          <p class="eyebrow" data-de="Bremen · Deutschland">Bremen · Germany</p>
-          <h1>
-            <span class="hi" data-de="Hi, ich bin">Hi, I’m</span>
-            <em>Leandro.</em>
-          </h1>
-          <p class="role" aria-live="off"><span id="role">Computer science student</span><i class="caret" aria-hidden="true"></i></p>
+          <h1 data-de="Hi, ich bin Leandro">Hi, I’m Leandro</h1>
+          <p class="role" data-de="Informatikstudent in Bremen, Data Analyst und Teil des Driverless-Teams von Bremergy. Gerade baue ich chess-coach.">Computer science student in Bremen, data analyst and part of the Bremergy driverless team. Right now I’m building chess-coach.</p>
           <div class="hero-cta">
             <a class="btn" href="#projects" data-de="Projekte ansehen">See projects</a>
-            <a class="btn ghost" href="#contact" data-de="Kontakt">Get in touch</a>
+            <a class="btn quiet" href="#contact" data-de="Kontakt">Get in touch</a>
+            <ul class="socials" aria-label="Profiles" data-de-label="Profile">
+              <li><a href="https://github.com/LeandroCell" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/leandropaolicelli" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z" /></svg></a></li>
+              <li><a href="mailto:leandropaolicelli@gmail.com" aria-label="E-Mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.8" /></svg></a></li>
+            </ul>
           </div>
         </div>
 
@@ -124,80 +99,51 @@
               <span data-de="Informatik · Uni Bremen">Computer science · Uni Bremen</span>
             </div>
             <div class="badge-foot" aria-hidden="true">
-              <span class="dot"></span><span data-de="Driverless · Bremergy">Driverless · Bremergy</span>
+              <span data-de="Driverless · Bremergy">Driverless · Bremergy</span>
             </div>
           </div>
-          <p class="drag-hint" aria-hidden="true" data-de="zieh mal dran">give it a pull</p>
+          <p class="drag-hint" aria-hidden="true" data-de="Zieh mal dran">Give it a pull</p>
         </div>
-
-        <a class="scroll-hint" href="#about"><span data-de="Runter scrollen">Scroll down</span><i aria-hidden="true"></i></a>
       </section>
 
       <!-- ---------- Über mich ---------- -->
-      <section class="about" id="about">
-        <p class="eyebrow center" data-de="Über mich">About me</p>
-        <p class="statement">
-          <span class="words" data-de="Ich bin Informatikstudent mit Fokus auf">I’m a computer science student focused on</span>
-          <span class="words" data-de="datengetriebene Softwareentwicklung und Datenanalyse.">data-driven software development and data analysis.</span>
-          <span class="words" data-de="Ich bin Teil des Driverless-Teams bei Bremergy, wo ich an der Software für autonomes Fahren arbeite.">I’m part of the driverless team at Bremergy, where I work on the software for autonomous driving.</span>
-        </p>
-      </section>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>Python</span><i>✦</i><span>Java</span><i>✦</i><span>SQL</span><i>✦</i><span>pandas</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>SQLite</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Git</span><i>✦</i><span>Linux</span><i>✦</i><span>ROS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>Claude Code</span><i>✦</i><span>AI agents</span><i>✦</i>
-          <span>Python</span><i>✦</i><span>Java</span><i>✦</i><span>SQL</span><i>✦</i><span>pandas</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>SQLite</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Git</span><i>✦</i><span>Linux</span><i>✦</i><span>ROS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>Claude Code</span><i>✦</i><span>AI agents</span><i>✦</i>
+      <section class="split about" id="about">
+        <h2 data-de="Über mich">About me</h2>
+        <div>
+          <p class="statement" data-de="Ich bin Informatikstudent mit Fokus auf datengetriebene Softwareentwicklung und Datenanalyse. Ich bin Teil des Driverless-Teams bei Bremergy, wo ich an der Software für autonomes Fahren arbeite.">I’m a computer science student focused on data-driven software development and data analysis. I’m part of the driverless team at Bremergy, where I work on the software for autonomous driving.</p>
+          <h3 data-de="Womit ich arbeite">What I work with</h3>
+          <ul class="tags"><li>Python</li><li>Java</li><li>SQL</li><li>pandas</li><li>PostgreSQL</li><li>SQLite</li><li>FastAPI</li><li>Git</li><li>Linux</li><li>ROS</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Claude Code</li><li data-de="KI-Agenten">AI agents</li></ul>
         </div>
-      </div>
+      </section>
 
       <!-- ---------- Erfahrung ---------- -->
       <section class="exp" id="experience">
-        <header class="section-head">
+        <h2 data-de="Erfahrung">Experience</h2>
+        <figure class="car">
+          <img src="img/bremergy-car.jpg" width="2000" height="1334" loading="lazy" alt="The Bremergy race car with number 472 at Formula Student Spain" data-de-alt="Der Bremergy-Rennwagen mit der Startnummer 472 bei der Formula Student Spain" />
+          <figcaption data-de="Startnummer 472 bei der Formula Student Spain. Foto: @gabriele.dimonte">Number 472 at Formula Student Spain. Photo: @gabriele.dimonte</figcaption>
+        </figure>
+        <div class="exp-body">
           <div>
-            <p class="eyebrow" data-de="Was ich mache">What I do</p>
-            <h2 data-de="Erfahrung">Experience</h2>
-          </div>
-          <p class="section-note" data-de="Neben dem Studium, im Team.">Next to my studies, in a team.</p>
-        </header>
-        <article class="exp-card">
-          <div class="exp-info">
-            <p class="tag-row"><span class="eyebrow" data-de="Team">Team</span><span class="chip">Bremergy</span></p>
-            <h3 data-de="Driverless-Team">Driverless team</h3>
-            <p class="org">Bremergy · Formula Student Germany</p>
+            <h3 data-de="Driverless-Team, Bremergy">Driverless team, Bremergy</h3>
+            <p class="meta" data-de="Formula Student Germany, seit November 2026">Formula Student Germany, since November 2026</p>
             <p data-de="Ein Rennwagen, der völlig autonom fährt: Er erkennt Pylonen, leitet daraus den Streckenverlauf ab und berechnet seine ideale Fahrlinie. Da kein Fahrer eingreift, muss die Software jede Entscheidung selbst treffen – und jeder Fehler wird unmittelbar auf der Strecke sichtbar.">A race car that drives fully on its own: it spots the cones, works out the course of the track from them and calculates its ideal racing line. With no driver to step in, the software has to make every decision itself – and every mistake shows up on the track right away.</p>
-            <p class="eyebrow small" data-de="Schwerpunkte">Highlights</p>
-            <ol class="highlights">
-              <li>Planner</li>
-              <li>Perception</li>
-              <li>SLAM</li>
-              <li>Control</li>
-              <li>Simulation</li>
-              <li>Git</li>
-              <li>Linux</li>
-            </ol>
+            <ul class="tags"><li>Planner</li><li>Perception</li><li>SLAM</li><li>Control</li><li>Simulation</li><li>Git</li><li>Linux</li></ul>
           </div>
-          <figure class="exp-visual photo">
-            <img class="bg" src="img/bremergy-car.jpg" width="2000" height="1334" loading="lazy" alt="The Bremergy race car with number 472 at Formula Student Spain" data-de-alt="Der Bremergy-Rennwagen mit der Startnummer 472 bei der Formula Student Spain" />
-            <img class="logo" src="img/bremergy-logo.png" width="150" height="150" alt="Bremergy" />
+          <figure class="track">
             <svg class="plan" viewBox="0 0 400 124" role="img" aria-label="Track from above: blue cones on the left, yellow on the right, the planned line in between" data-de-label="Strecke von oben: links blaue, rechts gelbe Pylonen, dazwischen die geplante Linie">
-              <path d="M14.0 62.0 L26.4 69.1 L38.8 75.9 L51.2 81.8 L63.6 86.6 L76.0 90.0 L88.4 91.7 L100.8 91.8 L113.2 90.2 L125.6 86.9 L138.0 82.3 L150.4 76.4 L162.8 69.8 L175.2 62.6 L187.6 55.5 L200.0 48.7 L212.4 42.7 L224.8 37.8 L237.2 34.3 L249.6 32.3 L262.0 32.1 L274.4 33.6 L286.8 36.7 L299.2 41.3 L311.6 47.0 L324.0 53.6 L336.4 60.7 L348.8 67.9 L361.2 74.7 L373.6 80.8 L386.0 85.8" class="way" pathLength="100" />
-              <path d="M14.0 62.0 L26.4 69.1 L38.8 75.9 L51.2 81.8 L63.6 86.6 L76.0 90.0 L88.4 91.7 L100.8 91.8 L113.2 90.2 L125.6 86.9 L138.0 82.3 L150.4 76.4 L162.8 69.8 L175.2 62.6 L187.6 55.5 L200.0 48.7 L212.4 42.7 L224.8 37.8 L237.2 34.3 L249.6 32.3 L262.0 32.1 L274.4 33.6 L286.8 36.7 L299.2 41.3 L311.6 47.0 L324.0 53.6 L336.4 60.7 L348.8 67.9 L361.2 74.7 L373.6 80.8 L386.0 85.8" class="drive" pathLength="100" />
-              <g class="cone-blue"><circle cx="22.5" cy="47.3" r="3.6" /><circle cx="48.2" cy="61.6" r="3.6" /><circle cx="72.0" cy="71.4" r="3.6" /><circle cx="94.0" cy="75.0" r="3.6" /><circle cx="115.8" cy="72.1" r="3.6" /><circle cx="139.4" cy="62.9" r="3.6" /><circle cx="164.9" cy="49.0" r="3.6" /><circle cx="192.1" cy="33.6" r="3.6" /><circle cx="221.3" cy="21.0" r="3.6" /><circle cx="252.3" cy="15.1" r="3.6" /><circle cx="283.7" cy="18.2" r="3.6" /><circle cx="313.5" cy="29.0" r="3.6" /><circle cx="341.4" cy="43.9" r="3.6" /><circle cx="367.4" cy="58.8" r="3.6" /><circle cx="391.7" cy="69.8" r="3.6" /></g>
-              <g class="cone-yellow"><circle cx="5.5" cy="76.7" r="3.6" /><circle cx="32.9" cy="91.9" r="3.6" /><circle cx="62.3" cy="104.0" r="3.6" /><circle cx="93.4" cy="109.0" r="3.6" /><circle cx="124.7" cy="104.9" r="3.6" /><circle cx="154.3" cy="93.5" r="3.6" /><circle cx="182.0" cy="78.4" r="3.6" /><circle cx="207.9" cy="63.8" r="3.6" /><circle cx="231.9" cy="53.4" r="3.6" /><circle cx="254.0" cy="49.1" r="3.6" /><circle cx="275.7" cy="51.3" r="3.6" /><circle cx="299.0" cy="59.8" r="3.6" /><circle cx="324.4" cy="73.4" r="3.6" /><circle cx="351.4" cy="88.7" r="3.6" /><circle cx="380.3" cy="101.8" r="3.6" /></g>
-            </svg>
-            <figcaption data-de="seit November 2026">since November 2026</figcaption>
+                <path d="M14.0 62.0 L26.4 69.1 L38.8 75.9 L51.2 81.8 L63.6 86.6 L76.0 90.0 L88.4 91.7 L100.8 91.8 L113.2 90.2 L125.6 86.9 L138.0 82.3 L150.4 76.4 L162.8 69.8 L175.2 62.6 L187.6 55.5 L200.0 48.7 L212.4 42.7 L224.8 37.8 L237.2 34.3 L249.6 32.3 L262.0 32.1 L274.4 33.6 L286.8 36.7 L299.2 41.3 L311.6 47.0 L324.0 53.6 L336.4 60.7 L348.8 67.9 L361.2 74.7 L373.6 80.8 L386.0 85.8" class="drive" />
+                <g class="cone-blue"><circle cx="22.5" cy="47.3" r="3.6" /><circle cx="48.2" cy="61.6" r="3.6" /><circle cx="72.0" cy="71.4" r="3.6" /><circle cx="94.0" cy="75.0" r="3.6" /><circle cx="115.8" cy="72.1" r="3.6" /><circle cx="139.4" cy="62.9" r="3.6" /><circle cx="164.9" cy="49.0" r="3.6" /><circle cx="192.1" cy="33.6" r="3.6" /><circle cx="221.3" cy="21.0" r="3.6" /><circle cx="252.3" cy="15.1" r="3.6" /><circle cx="283.7" cy="18.2" r="3.6" /><circle cx="313.5" cy="29.0" r="3.6" /><circle cx="341.4" cy="43.9" r="3.6" /><circle cx="367.4" cy="58.8" r="3.6" /><circle cx="391.7" cy="69.8" r="3.6" /></g>
+                <g class="cone-yellow"><circle cx="5.5" cy="76.7" r="3.6" /><circle cx="32.9" cy="91.9" r="3.6" /><circle cx="62.3" cy="104.0" r="3.6" /><circle cx="93.4" cy="109.0" r="3.6" /><circle cx="124.7" cy="104.9" r="3.6" /><circle cx="154.3" cy="93.5" r="3.6" /><circle cx="182.0" cy="78.4" r="3.6" /><circle cx="207.9" cy="63.8" r="3.6" /><circle cx="231.9" cy="53.4" r="3.6" /><circle cx="254.0" cy="49.1" r="3.6" /><circle cx="275.7" cy="51.3" r="3.6" /><circle cx="299.0" cy="59.8" r="3.6" /><circle cx="324.4" cy="73.4" r="3.6" /><circle cx="351.4" cy="88.7" r="3.6" /><circle cx="380.3" cy="101.8" r="3.6" /></g>
+              </svg>
+            <figcaption data-de="Links blaue, rechts gelbe Pylonen, dazwischen die geplante Fahrlinie">Blue cones on the left, yellow on the right, the planned line in between</figcaption>
           </figure>
-        </article>
+        </div>
       </section>
 
       <!-- ---------- Ausbildung ---------- -->
-      <section class="edu" id="education">
-        <header class="section-head">
-          <div>
-            <p class="eyebrow" data-de="Wo ich lerne">Where I learn</p>
-            <h2 data-de="Ausbildung">Education</h2>
-          </div>
-        </header>
+      <section class="split edu" id="education">
+        <h2 data-de="Ausbildung">Education</h2>
         <ul class="edu-list">
           <li>
             <span class="edu-logo"><img src="img/uni-bremen-u.webp" width="320" height="320" loading="lazy" alt="" /></span>
@@ -221,170 +167,146 @@
       <!-- ---------- Projekte ---------- -->
       <section class="projects" id="projects">
         <header class="section-head">
-          <div>
-            <p class="eyebrow" data-de="Eigene Projekte">Things I built</p>
-            <h2 data-de="Projekte">Selected projects</h2>
-          </div>
-          <a class="section-note link" href="https://github.com/LeandroCell" data-de="Alles auf GitHub">Everything on GitHub</a>
+          <h2 data-de="Projekte">Projects</h2>
+          <a class="link" href="https://github.com/LeandroCell" data-de="Alles auf GitHub">Everything on GitHub</a>
         </header>
 
-        <div class="stack">
-          <article class="project">
+        <div class="project-grid">
+          <article class="project side">
+            <button class="shot chess" type="button" data-shots="coach" aria-label="Enlarge the screenshots of chess-coach" data-de-label="Screenshots von chess-coach vergrößern">
+              <img src="img/chess-puzzles.png" width="1914" height="882" loading="lazy" alt="Puzzle mode with puzzle rating and themes like fork and pin" data-de-alt="Puzzle-Modus mit Puzzle-Rating und Motiven wie Gabel und Fesselung" />
+            </button>
             <div class="project-info">
-              <p class="tag-row"><span class="num">01</span><span class="eyebrow" data-de="Web-App · zu zweit">Web app · team of two</span></p>
               <h3>chess-coach</h3>
-              <p class="desc" data-de="Lernt aus den eigenen Chess.com-Partien: Die App findet die Fehler und macht daraus Training. Ich baue Backend und Engine, mein Teampartner die Web-App.">Learns from your own Chess.com games: the app finds the mistakes and turns them into training. I build the backend and the engine, my teammate the web app.</p>
-              <div class="actions">
-                <button class="btn" type="button" data-more="coach" data-de="Mehr dazu">More about it</button>
-                <a class="btn ghost" href="https://github.com/LeandroCell/chess-coach" target="_blank" rel="noopener">Code</a>
-              </div>
-              <ol class="highlights">
+              <p class="meta" data-de="Web-App, zu zweit">Web app, team of two</p>
+              <p data-de="Lernt aus den eigenen Chess.com-Partien: Die App findet die Fehler und macht daraus Training. Ich baue Backend und Engine, mein Teampartner die Web-App.">Learns from your own Chess.com games: the app finds the mistakes and turns them into training. I build the backend and the engine, my teammate the web app.</p>
+              <ul class="facts">
                 <li data-de="Partien kommen automatisch">Games come in automatically</li>
                 <li data-de="Stockfish bewertet jede Stellung">Stockfish rates every position</li>
                 <li data-de="Eigene Patzer werden zu Aufgaben">Your blunders become puzzles</li>
                 <li data-de="Eigene Engine, etwa 1850 Elo">Our own engine, about 1850 Elo</li>
-              </ol>
+              </ul>
               <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Rust</li><li>React</li></ul>
+              <div class="actions">
+                <button class="btn quiet" type="button" data-more="coach" data-de="Mehr dazu">More about it</button>
+                <a class="link" href="https://github.com/LeandroCell/chess-coach" target="_blank" rel="noopener">Code</a>
+              </div>
             </div>
-            <figure class="project-visual shots">
-              <button class="shot-stack" type="button" data-shots="coach" aria-label="Enlarge the screenshots of chess-coach" data-de-label="Screenshots von chess-coach vergrößern">
-                <span class="browser back"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/chess-board.png" width="1912" height="907" loading="lazy" alt="Free board: playing against the coach at 400 Elo" data-de-alt="Freies Brett: Partie gegen den Coach mit 400 Elo" /></span>
-                <span class="browser mid"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/chess-puzzles.png" width="1914" height="882" loading="lazy" alt="Puzzle mode with puzzle rating and themes like fork and pin" data-de-alt="Puzzle-Modus mit Puzzle-Rating und Motiven wie Gabel und Fesselung" /></span>
-                <span class="browser front"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/chess-today.png" width="1889" height="899" loading="lazy" alt="Today page: training plan of the day and accuracy per game" data-de-alt="Seite Heute: Trainingsplan des Tages und Genauigkeit pro Partie" /></span>
-              </button>
-              <figcaption data-de="Trainingsplan, Puzzles und freies Brett. Zum Vergrößern anklicken.">Training plan, puzzles and a free board. Click to enlarge.</figcaption>
-            </figure>
           </article>
 
-          <article class="project">
-            <div class="project-info">
-              <p class="tag-row"><span class="num">02</span><span class="eyebrow" data-de="IoT- und Datenplattform">IoT and data platform</span><span class="chip live" data-de="In Arbeit">In progress</span></p>
-              <h3>Home Data System</h3>
-              <p class="desc" data-de="Mein privates Lernprojekt rund um IoT und Daten. Zwei Geräte messen zu Hause, die Werte landen in einer eigenen Datenplattform.">My private project for learning about IoT and data. Two devices take readings at home, and the values end up in a data platform of my own.</p>
-              <ol class="highlights">
-                <li data-de="ESP32-S3: Temperatur und Helligkeit">ESP32-S3: temperature and brightness</li>
-                <li data-de="Raspberry Pi: Netzwerkqualität">Raspberry Pi: network quality</li>
-                <li data-de="Validiert, gespeichert, analysiert">Validated, stored, analyzed</li>
-                <li data-de="Komplett lokal, ohne Cloud">Fully local, no cloud</li>
-              </ol>
-              <ul class="tags"><li>ESP32-S3</li><li>Raspberry Pi</li><li>IoT</li><li>Data engineering</li></ul>
-            </div>
-            <figure class="project-visual">
+          <article class="project half">
+            <div class="stage">
               <div class="flow" role="img" aria-label="Data flow: the ESP32-S3 and the Raspberry Pi send their readings to a local data platform that validates, stores and analyzes them, all inside the home network without a cloud" data-de-label="Datenfluss: ESP32-S3 und Raspberry Pi schicken ihre Messwerte an eine lokale Datenplattform, die sie validiert, speichert und analysiert, alles im Heimnetz ohne Cloud">
-                <span class="net-label" data-de="Heimnetz">Home network</span>
-                <span class="no-cloud" data-de="keine Cloud">no cloud</span>
                 <div class="node esp">
-                  <span class="node-kind">ESP32-S3</span>
-                  <strong data-de="Temperatur, Helligkeit">Temperature, brightness</strong>
-                  <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,20 10,18 20,19 30,14 40,12 50,13 60,9 70,10 80,7 90,9 100,6" /></svg>
+                  <strong>ESP32-S3</strong>
+                  <span data-de="Temperatur, Helligkeit">Temperature, brightness</span>
                 </div>
                 <div class="node pi">
-                  <span class="node-kind">Raspberry Pi</span>
-                  <strong data-de="Netzwerkqualität">Network quality</strong>
-                  <svg class="spark bars" viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M3 28V16M13 28V12M23 28V18M33 28V10M43 28V14M53 28V6M63 28V13M73 28V9M83 28V15M93 28V8" /></svg>
+                  <strong>Raspberry Pi</strong>
+                  <span data-de="Netzwerkqualität">Network quality</span>
                 </div>
                 <svg class="wires" viewBox="0 0 60 200" preserveAspectRatio="none">
                   <path d="M0 50C32 50 28 100 60 100" />
                   <path d="M0 150C32 150 28 100 60 100" />
                 </svg>
                 <div class="node platform">
-                  <span class="node-kind" data-de="Lokale Datenplattform">Local data platform</span>
-                  <ol class="pipeline">
+                  <strong data-de="Lokale Datenplattform">Local data platform</strong>
+                  <ol>
                     <li data-de="Validieren">Validate</li>
                     <li data-de="Speichern">Store</li>
                     <li data-de="Analysieren">Analyze</li>
                   </ol>
                 </div>
               </div>
-              <figcaption data-de="Zwei Messquellen, eine Plattform, alles bleibt zu Hause.">Two sources, one platform, and everything stays at home.</figcaption>
-            </figure>
+            </div>
+            <div class="project-info">
+              <h3>Home Data System</h3>
+              <p class="meta" data-de="IoT- und Datenplattform, in Arbeit">IoT and data platform, in progress</p>
+              <p data-de="Mein privates Lernprojekt rund um IoT und Daten. Zwei Geräte messen zu Hause, die Werte landen in einer eigenen Datenplattform.">My private project for learning about IoT and data. Two devices take readings at home, and the values end up in a data platform of my own.</p>
+              <ul class="facts">
+                <li data-de="ESP32-S3: Temperatur und Helligkeit">ESP32-S3: temperature and brightness</li>
+                <li data-de="Raspberry Pi: Netzwerkqualität">Raspberry Pi: network quality</li>
+                <li data-de="Validiert, gespeichert, analysiert">Validated, stored, analyzed</li>
+                <li data-de="Komplett lokal, ohne Cloud">Fully local, no cloud</li>
+              </ul>
+              <ul class="tags"><li>ESP32-S3</li><li>Raspberry Pi</li><li>IoT</li><li>Data engineering</li></ul>
+            </div>
           </article>
 
-          <article class="project">
+          <article class="project half">
+            <button class="stage phones" type="button" data-shots="brew" aria-label="Enlarge the screenshots of Pomodoro Brew" data-de-label="Screenshots von Pomodoro Brew vergrößern">
+              <img src="img/pomodoro-focus.webp" width="480" height="950" loading="lazy" alt="Focus phase: coffee, 25:00" data-de-alt="Fokusphase: Kaffee, 25:00" />
+              <img src="img/pomodoro-break.webp" width="480" height="950" loading="lazy" alt="Short break: green tea, 05:00" data-de-alt="Kurze Pause: grüner Tee, 05:00" />
+              <img src="img/pomodoro-settings.webp" width="480" height="950" loading="lazy" alt="Settings with the length of each phase" data-de-alt="Einstellungen mit der Länge jeder Phase" />
+            </button>
             <div class="project-info">
-              <p class="tag-row"><span class="num">03</span><span class="eyebrow" data-de="App · iOS, Android, Web">App · iOS, Android, web</span></p>
               <h3>Pomodoro Brew</h3>
-              <p class="desc" data-de="Ein Fokus-Timer als Kaffeetasse: Je weniger Zeit bleibt, desto leerer die Tasse. So wird die Pomodoro-Technik sichtbar, der Wechsel aus Fokus und Pause.">A focus timer shaped like a coffee cup: the less time is left, the emptier the cup. It makes the Pomodoro technique visible, the switch between focus and break.</p>
-              <div class="actions">
-                <button class="btn" type="button" data-more="brew" data-de="Mehr dazu">More about it</button>
-                <a class="btn ghost" href="https://dist-nine-chi-71.vercel.app" target="_blank" rel="noopener" data-de="App öffnen">Open the app</a>
-                <a class="btn ghost" href="https://github.com/LeandroCell/PomodoroApp" target="_blank" rel="noopener">Code</a>
-              </div>
-              <ol class="highlights">
+              <p class="meta" data-de="App für iOS, Android und Web">App for iOS, Android and web</p>
+              <p data-de="Ein Fokus-Timer als Kaffeetasse: Je weniger Zeit bleibt, desto leerer die Tasse. So wird die Pomodoro-Technik sichtbar, der Wechsel aus Fokus und Pause.">A focus timer shaped like a coffee cup: the less time is left, the emptier the cup. It makes the Pomodoro technique visible, the switch between focus and break.</p>
+              <ul class="facts">
                 <li data-de="Bleibt genau, auch im Hintergrund">Stays accurate in the background</li>
                 <li data-de="Eine Codebasis für drei Plattformen">One codebase, three platforms</li>
                 <li data-de="Installierbar und offline nutzbar">Installable and usable offline</li>
                 <li data-de="Daten bleiben auf dem Gerät">Data stays on the device</li>
-              </ol>
+              </ul>
               <ul class="tags"><li>TypeScript</li><li>React Native</li><li>Expo</li></ul>
+              <div class="actions">
+                <button class="btn quiet" type="button" data-more="brew" data-de="Mehr dazu">More about it</button>
+                <a class="link" href="https://dist-nine-chi-71.vercel.app" target="_blank" rel="noopener" data-de="App öffnen">Open the app</a>
+                <a class="link" href="https://github.com/LeandroCell/PomodoroApp" target="_blank" rel="noopener">Code</a>
+              </div>
             </div>
-            <figure class="project-visual brew">
-              <button class="fan" type="button" data-shots="brew" aria-label="Enlarge the screenshots of Pomodoro Brew" data-de-label="Screenshots von Pomodoro Brew vergrößern">
-                <span class="phone left"><img src="img/pomodoro-break.webp" width="480" height="950" loading="lazy" alt="Short break: green tea, 05:00" data-de-alt="Kurze Pause: grüner Tee, 05:00" /></span>
-                <span class="phone right"><img src="img/pomodoro-settings.webp" width="480" height="950" loading="lazy" alt="Settings with the length of each phase" data-de-alt="Einstellungen mit der Länge jeder Phase" /></span>
-                <span class="phone front"><img src="img/pomodoro-focus.webp" width="480" height="950" loading="lazy" alt="Focus phase: coffee, 25:00" data-de-alt="Fokusphase: Kaffee, 25:00" /></span>
-              </button>
-            </figure>
           </article>
 
-          <article class="project">
+          <article class="project wide">
+            <!-- Dasselbe Bild in hell und dunkel, style.css zeigt das passende -->
+            <button class="shot family" type="button" data-shots="tree" aria-label="Enlarge the screenshots of the family tree" data-de-label="Screenshots vom Stammbaum vergrößern">
+              <img class="on-dark" src="img/tree-overview.png" width="2880" height="1800" loading="lazy" alt="Classic view: six generations of the made-up Petersen family" data-de-alt="Klassische Ansicht: sechs Generationen der erfundenen Familie Petersen" />
+              <img class="on-light" src="img/tree-light.png" width="2880" height="1800" loading="lazy" alt="Classic view: six generations of the made-up Petersen family" data-de-alt="Klassische Ansicht: sechs Generationen der erfundenen Familie Petersen" />
+            </button>
             <div class="project-info">
-              <p class="tag-row"><span class="num">04</span><span class="eyebrow">Web app</span></p>
-              <h3 data-de="Stammbaum">Family tree</h3>
-              <p class="desc" data-de="Zwei Personen pflegen hier gemeinsam ihren Familien-Stammbaum. Die App ist privat, eine Demo mit erfundener Familie kann jeder ausprobieren.">Two people keep their family tree together here. The app is private, but anyone can try the demo with a made-up family.</p>
-              <div class="actions">
-                <button class="btn" type="button" data-more="tree" data-de="Mehr dazu">More about it</button>
-                <a class="btn ghost" href="https://leandrocell.github.io/Stammbaum/" target="_blank" rel="noopener" data-de="Demo öffnen">Open the demo</a>
-                <a class="btn ghost" href="https://github.com/LeandroCell/Stammbaum" target="_blank" rel="noopener">Code</a>
+              <div>
+                <h3 data-de="Stammbaum">Family tree</h3>
+                <p class="meta" data-de="Web-App">Web app</p>
+                <p data-de="Zwei Personen pflegen hier gemeinsam ihren Familien-Stammbaum. Die App ist privat, eine Demo mit erfundener Familie kann jeder ausprobieren.">Two people keep their family tree together here. The app is private, but anyone can try the demo with a made-up family.</p>
+                <div class="actions">
+                  <button class="btn quiet" type="button" data-more="tree" data-de="Mehr dazu">More about it</button>
+                  <a class="link" href="https://leandrocell.github.io/Stammbaum/" target="_blank" rel="noopener" data-de="Demo öffnen">Open the demo</a>
+                  <a class="link" href="https://github.com/LeandroCell/Stammbaum" target="_blank" rel="noopener">Code</a>
+                </div>
               </div>
-              <ol class="highlights">
+              <div>
+                <ul class="facts">
                 <li data-de="Klassische und runde Ansicht">Classic and round view</li>
                 <li data-de="Fotos, PDFs und Quellen">Photos, PDFs and sources</li>
                 <li data-de="Ältere Stände zurückholen">Restore earlier versions</li>
                 <li data-de="Liest und schreibt GEDCOM">Reads and writes GEDCOM</li>
-              </ol>
-              <ul class="tags"><li>TypeScript</li><li>React</li><li>D3</li><li>Postgres</li><li>Vercel</li></ul>
+              </ul>
+                <ul class="tags"><li>TypeScript</li><li>React</li><li>D3</li><li>Postgres</li><li>Vercel</li></ul>
+              </div>
             </div>
-            <figure class="project-visual shots tree" data-scene>
-              <button class="shot-stack" type="button" data-shots="tree" aria-label="Enlarge the screenshots of the family tree" data-de-label="Screenshots vom Stammbaum vergrößern">
-                <svg class="branch" viewBox="0 0 1600 1100" aria-hidden="true"><path pathLength="1" d="M740 208H860M800 208V500" /><path class="pulse" pathLength="1" d="M800 208V500" /></svg>
-                <span class="leaf right"><img src="img/tree-light.png" width="2880" height="1800" loading="lazy" alt="The same tree in light mode" data-de-alt="Derselbe Stammbaum im hellen Modus" /></span>
-                <span class="leaf left"><img src="img/tree-person.png" width="2880" height="1800" loading="lazy" alt="Info panel of one person with parents, partner, children and pictures" data-de-alt="Info-Panel einer Person mit Eltern, Partner, Kindern und Bildern" /></span>
-                <span class="leaf front"><img src="img/tree-overview.png" width="2880" height="1800" loading="lazy" alt="Classic view: six generations of the made-up Petersen family" data-de-alt="Klassische Ansicht: sechs Generationen der erfundenen Familie Petersen" /></span>
-              </button>
-              <figcaption data-de="Die Demo mit der Familie Petersen. Zum Vergrößern anklicken.">The demo with the Petersen family. Click to enlarge.</figcaption>
-            </figure>
           </article>
 
-          <article class="project">
+          <article class="project wide text-only">
             <div class="project-info">
-              <p class="tag-row"><span class="num">05</span><span class="eyebrow" data-de="Website · diese Seite">Website · this page</span></p>
-              <h3>Portfolio</h3>
-              <p class="desc" data-de="Die Seite, auf der du gerade bist. Sie zeigt, wer ich bin, woran ich arbeite und was ich kann.">The page you’re on right now. It shows who I am, what I work on and what I can do.</p>
-              <div class="actions">
-                <button class="btn" type="button" data-more="portfolio" data-de="Mehr dazu">More about it</button>
-                <a class="btn ghost" href="https://github.com/LeandroCell/Portfolio2026" target="_blank" rel="noopener">Code</a>
+              <div>
+                <h3>Portfolio</h3>
+                <p class="meta" data-de="Diese Website">This website</p>
+                <p data-de="Die Seite, auf der du gerade bist. Sie zeigt, wer ich bin, woran ich arbeite und was ich kann.">The page you’re on right now. It shows who I am, what I work on and what I can do.</p>
+                <div class="actions">
+                  <button class="btn quiet" type="button" data-more="portfolio" data-de="Mehr dazu">More about it</button>
+                  <a class="link" href="https://github.com/LeandroCell/Portfolio2026" target="_blank" rel="noopener">Code</a>
+                </div>
               </div>
-              <ol class="highlights">
+              <div>
+                <ul class="facts">
                 <li data-de="Reines HTML, CSS und JavaScript">Plain HTML, CSS and JavaScript</li>
                 <li data-de="Englisch und Deutsch, dunkel und hell">English and German, dark and light</li>
                 <li data-de="Namensschild mit eigener Seilphysik">Name badge with its own rope physics</li>
-              </ol>
-              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>three.js</li><li>Vercel</li></ul>
+              </ul>
+                <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vercel</li></ul>
+              </div>
             </div>
-            <figure class="project-visual shots wipe" data-scene>
-              <button class="shot-stack" type="button" data-shots="portfolio" aria-label="Enlarge the screenshots of this page" data-de-label="Screenshots dieser Seite vergrößern">
-                <span class="browser front">
-                  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="halves">
-                    <img src="img/site-hero.png" width="1440" height="900" loading="lazy" draggable="false" alt="Start of the page with the name badge" data-de-alt="Anfang der Seite mit dem Namensschild" />
-                    <img class="light" src="img/site-light.png" width="1440" height="900" loading="lazy" draggable="false" alt="This page in light mode" data-de-alt="Diese Seite im hellen Modus" />
-                  </span>
-                </span>
-                <span class="wipe-strap" aria-hidden="true"><span>LEANDRO PAOLICELLI ✦ BREMEN ✦ LEANDRO PAOLICELLI ✦ BREMEN ✦ LEANDRO PAOLICELLI ✦ BREMEN</span></span>
-              </button>
-              <figcaption data-de="Schieb das Band: links dunkel, rechts hell. Zum Vergrößern anklicken.">Move the strap: dark on the left, light on the right. Click to enlarge.</figcaption>
-            </figure>
           </article>
         </div>
       </section>
@@ -392,13 +314,13 @@
       <!-- ---------- Schachaufgabe ---------- -->
       <section class="puzzle" id="puzzle">
         <div class="puzzle-text">
-          <p class="eyebrow" data-de="Kurze Pause">Quick break</p>
           <h2 id="puzzle-title">Schwarz am Zug, Matt in zwei</h2>
+          <p data-de="Kurze Pause? Zieh die Figuren direkt auf dem Brett.">Quick break? Move the pieces right on the board.</p>
           <p id="feedback" class="feedback" role="status"></p>
           <div class="actions">
-            <button id="hint" class="btn" type="button" data-de="Tipp">Hint</button>
-            <button id="reset" class="btn ghost" type="button" data-de="Zurücksetzen">Reset</button>
-            <button id="next-puzzle" class="btn ghost" type="button" data-de="Neues Puzzle">New puzzle</button>
+            <button id="hint" class="btn quiet" type="button" data-de="Tipp">Hint</button>
+            <button id="reset" class="btn quiet" type="button" data-de="Zurücksetzen">Reset</button>
+            <button id="next-puzzle" class="btn quiet" type="button" data-de="Neues Puzzle">New puzzle</button>
           </div>
           <noscript><p>The board needs JavaScript.</p></noscript>
         </div>
@@ -407,32 +329,14 @@
 
       <!-- ---------- Zertifikate ----------
            Weitere Zertifikate: einfach ein <article class="cert"> kopieren und anpassen. -->
-      <section class="certs" id="certificates">
-        <header class="section-head">
-          <div>
-            <p class="eyebrow" data-de="Weiterbildung">Always learning</p>
-            <h2 data-de="Zertifikate">Certificates</h2>
-          </div>
-          <p class="section-note" data-de="Kurse, die ich neben dem Studium abgeschlossen habe.">Courses I finished next to my studies.</p>
-        </header>
-        <div class="cert-grid">
-          <article class="cert reveal">
-            <div class="seal" aria-hidden="true">
-              <svg viewBox="0 0 120 120">
-                <defs><path id="seal-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
-                <circle cx="60" cy="60" r="56" class="seal-outer" />
-                <circle cx="60" cy="60" r="34" class="seal-inner" />
-                <text class="seal-ring-text"><textPath href="#seal-ring">HARVARD UNIVERSITY ✦ CS50 ✦ PYTHON ✦ </textPath></text>
-                <text x="60" y="58" text-anchor="middle" class="seal-big">CS50</text>
-                <text x="60" y="76" text-anchor="middle" class="seal-small">P</text>
-              </svg>
-            </div>
-            <div class="cert-body">
-              <p class="eyebrow">Harvard University · CS50</p>
-              <h3 data-de="CS50’s Introduction to Programming with Python">CS50’s Introduction to Programming with Python</h3>
-              <p data-de="Funktionen, Bedingungen, Schleifen, Ausnahmen, Bibliotheken, Unit-Tests, Dateien, reguläre Ausdrücke und objektorientierte Programmierung, mit einem Abschlussprojekt.">Functions, conditionals, loops, exceptions, libraries, unit tests, file I/O, regular expressions and object-oriented programming, finished with a final project.</p>
-              <ul class="tags"><li>Python</li><li>pytest</li><li>OOP</li></ul>
-            </div>
+      <section class="split certs" id="certificates">
+        <h2 data-de="Zertifikate">Certificates</h2>
+        <div>
+          <article class="cert">
+            <h3 data-de="CS50’s Introduction to Programming with Python">CS50’s Introduction to Programming with Python</h3>
+            <p class="meta">Harvard University, CS50</p>
+            <p data-de="Funktionen, Bedingungen, Schleifen, Ausnahmen, Bibliotheken, Unit-Tests, Dateien, reguläre Ausdrücke und objektorientierte Programmierung, mit einem Abschlussprojekt.">Functions, conditionals, loops, exceptions, libraries, unit tests, file I/O, regular expressions and object-oriented programming, finished with a final project.</p>
+            <ul class="tags"><li>Python</li><li>pytest</li><li>OOP</li></ul>
           </article>
         </div>
       </section>
@@ -440,23 +344,17 @@
 
     <!-- ---------- Kontakt ---------- -->
     <footer class="contact" id="contact">
-      <div class="contact-top">
-        <p class="eyebrow" data-de="Kontakt">Get in touch</p>
-        <p class="eyebrow"><span data-de="Bremen, DE">Bremen, DE</span> / <time id="clock">--:--:--</time></p>
-      </div>
-      <h2 class="contact-title">
-        <span data-de="Schreib">Let’s</span>
-        <em data-de="mir.">talk.</em>
-      </h2>
-      <p class="contact-lead" data-de="Über Software, Driverless oder etwas, das du gerade baust.">About software, driverless, or something you’re building.</p>
+      <h2 data-de="Schreib mir">Let’s talk</h2>
+      <p data-de="Über Software, Driverless oder etwas, das du gerade baust.">About software, driverless, or something you’re building.</p>
       <a class="mail" href="mailto:leandropaolicelli@gmail.com">leandropaolicelli@gmail.com</a>
       <ul class="contact-links">
-        <li><a class="btn ghost" href="https://github.com/LeandroCell">GitHub</a></li>
-        <li><a class="btn ghost" href="https://www.linkedin.com/in/leandropaolicelli">LinkedIn</a></li>
+        <li><a class="link" href="https://github.com/LeandroCell">GitHub</a></li>
+        <li><a class="link" href="https://www.linkedin.com/in/leandropaolicelli">LinkedIn</a></li>
       </ul>
       <div class="legal">
         <span>© <span id="year">2026</span> Leandro Paolicelli</span>
-        <a href="#top" data-de="Nach oben ↑">Back to top ↑</a>
+        <span><span data-de="Bremen, Ortszeit">Bremen, local time</span> <time id="clock">--:--</time></span>
+        <a href="#top" data-de="Nach oben">Back to top</a>
       </div>
     </footer>
 
@@ -499,9 +397,9 @@
       <div class="gallery wide">
         <figure><img src="img/site-hero.png" width="1440" height="900" loading="lazy" alt="Start of the page with the name badge" data-de-alt="Anfang der Seite mit dem Namensschild" /><figcaption data-de="Der Anfang, mit einem Namensschild zum Ziehen">The start, with a name badge you can pull</figcaption></figure>
         <figure><img src="img/site-light.png" width="1440" height="900" loading="lazy" alt="This page in light mode" data-de-alt="Diese Seite im hellen Modus" /><figcaption data-de="Dieselbe Seite im hellen Modus">The same page in light mode</figcaption></figure>
-        <figure><img src="img/site-experience.png" width="1440" height="900" loading="lazy" alt="The experience section with the Bremergy race car" data-de-alt="Der Abschnitt Erfahrung mit dem Bremergy-Rennwagen" /><figcaption data-de="Erfahrung, mit der Strecke über dem Rennwagen">Experience, with the track drawn over the race car</figcaption></figure>
+        <figure><img src="img/site-experience.png" width="1440" height="900" loading="lazy" alt="The experience section with the Bremergy race car" data-de-alt="Der Abschnitt Erfahrung mit dem Bremergy-Rennwagen" /><figcaption data-de="Erfahrung, mit dem Bremergy-Rennwagen">Experience, with the Bremergy race car</figcaption></figure>
         <figure><img src="img/site-education.png" width="1440" height="900" loading="lazy" alt="The education section with logos" data-de-alt="Der Abschnitt Ausbildung mit Logos" /><figcaption data-de="Ausbildung als kurze Liste">Education as a short list</figcaption></figure>
-        <figure><img src="img/site-projects.png" width="1440" height="900" loading="lazy" alt="The projects section" data-de-alt="Der Abschnitt Projekte" /><figcaption data-de="Projekte als gestapelte Karten">Projects as stacked cards</figcaption></figure>
+        <figure><img src="img/site-projects.png" width="1440" height="900" loading="lazy" alt="The projects section" data-de-alt="Der Abschnitt Projekte" /><figcaption data-de="Projekte mit großen Bildern">Projects with large images</figcaption></figure>
       </div>
       <div class="story">
         <section><h3 data-de="Ohne Framework">No framework</h3><p data-de="Reines HTML, CSS und JavaScript. Das Namensschild hängt an einem Seil mit eigenem kleinen Physikmodell.">Plain HTML, CSS and JavaScript. The name badge hangs on a rope with its own small physics model.</p></section>
@@ -512,7 +410,7 @@
       <h2 id="more-brew-title">Pomodoro Brew</h2>
       <div class="actions">
         <a class="btn" href="https://dist-nine-chi-71.vercel.app" target="_blank" rel="noopener" data-de="App öffnen">Open the app</a>
-        <a class="btn ghost" href="https://github.com/LeandroCell/PomodoroApp" target="_blank" rel="noopener">Code</a>
+        <a class="btn quiet" href="https://github.com/LeandroCell/PomodoroApp" target="_blank" rel="noopener">Code</a>
       </div>
       <div class="gallery">
         <img src="img/pomodoro-focus.webp" width="480" height="950" loading="lazy" alt="Focus phase: coffee, 25:00" data-de-alt="Fokusphase: Kaffee, 25:00" />
@@ -525,12 +423,12 @@
         <section><h3 data-de="Die Daten bleiben bei dir">Your data stays with you</h3><p data-de="Einheiten, Serien und Wochenstatistik liegen nur auf dem Gerät. Bei Bedarf exportierst du sie als CSV.">Sessions, streaks and weekly statistics are stored on the device only. If you need them elsewhere, export them as CSV.</p></section>
       </div>
     </dialog>
-        <dialog id="more-tree" aria-labelledby="more-tree-title">
+    <dialog id="more-tree" aria-labelledby="more-tree-title">
       <button type="button" class="close" data-close data-de="Schließen">Close</button>
       <h2 id="more-tree-title" data-de="Stammbaum">Family tree</h2>
       <div class="actions">
         <a class="btn" href="https://leandrocell.github.io/Stammbaum/" target="_blank" rel="noopener" data-de="Demo öffnen">Open the demo</a>
-        <a class="btn ghost" href="https://github.com/LeandroCell/Stammbaum" target="_blank" rel="noopener">Code</a>
+        <a class="btn quiet" href="https://github.com/LeandroCell/Stammbaum" target="_blank" rel="noopener">Code</a>
       </div>
       <div class="gallery wide">
         <figure><img src="img/tree-light.png" width="2880" height="1800" loading="lazy" alt="Classic view: six generations of the made-up Petersen family" data-de-alt="Klassische Ansicht: sechs Generationen der erfundenen Familie Petersen" /><figcaption data-de="Die klassische Ansicht mit Geschwistern, im hellen Modus">The classic view with siblings, in light mode</figcaption></figure>
