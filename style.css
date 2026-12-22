@@ -30,6 +30,7 @@
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
   --gutter: clamp(16px, 4vw, 56px);
   --radius: 22px;
+  --spring: linear(0, 0.057, 0.187, 0.343, 0.497, 0.634, 0.747, 0.836, 0.902, 0.948, 0.979, 0.998, 1.009, 1.014, 1.015, 1.014, 1.012, 1.01, 1.008, 1.006, 1.004, 1.002, 1.001, 1.001, 1);
 }
 
 :root[data-theme="light"] {
@@ -313,7 +314,6 @@ svg {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   text-decoration: none;
-  transition: padding 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .mark {
@@ -328,37 +328,26 @@ svg {
   font: italic 400 1.25rem/1 var(--serif);
 }
 
-/* Ring um das L: wie weit die Seite gescrollt ist */
-.mark::before {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: conic-gradient(var(--accent) calc(var(--progress, 0) * 1turn), transparent 0);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-}
-
 .brand-text {
-  max-width: 200px;
-  overflow: hidden;
+  display: inline-flex;
+  gap: 1ch;
   white-space: nowrap;
   font-family: var(--mono);
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  transition: max-width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
 }
 
-/* Beim Runterscrollen bleibt nur das L stehen, beim Hochscrollen kommt der Name zurück */
-.brand.slim:not(:hover, :focus-visible) {
-  padding-right: 4px;
+/* Hier rollt der Name des aktuellen Abschnitts durch */
+.place {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  overflow: clip;
 }
 
-.brand.slim:not(:hover, :focus-visible) .brand-text {
-  max-width: 0;
-  margin-left: -10px;
-  opacity: 0;
+.place > * {
+  display: inline-block;
 }
 
 .tools {
@@ -366,131 +355,142 @@ svg {
   gap: 8px;
 }
 
+/* Der Menüknopf wächst selbst zum Menü auf. Die Fläche liegt zuerst genau hinter dem Knopf,
+   offen umschließt sie die ganze Knopfreihe. --w0 und --h setzt script.js. */
 .menu {
+  --wide: min(336px, 100vw - 2 * var(--gutter) + 16px);
   position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 100px var(--gutter) 32px;
-  overflow-y: auto;
-  isolation: isolate;
+  top: 16px;
+  right: var(--gutter);
+  z-index: 49;
+  width: var(--w0, 88px);
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  overflow: hidden;
+  opacity: 0;
+  transition: top 0.4s var(--spring), right 0.4s var(--spring), width 0.4s var(--spring), height 0.4s var(--spring),
+    border-radius 0.4s var(--spring), box-shadow 0.3s, opacity 0.12s 0.28s;
+}
+
+.menu.open {
+  top: 8px;
+  right: calc(var(--gutter) - 8px);
+  width: var(--wide);
+  height: min(var(--h, 480px), 100dvh - 16px);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  opacity: 1;
+  transition-duration: 0.6s, 0.6s, 0.6s, 0.6s, 0.6s, 0.3s, 0.05s;
+  transition-delay: 0s;
 }
 
 .menu[hidden] {
   display: none;
 }
 
-/* Das Menü fährt wie ein Vorhang von oben herunter und schiebt die Seite ein Stück mit */
-.menu {
-  background: var(--bg);
-  clip-path: inset(0 0 100%);
-  transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+.menu-body {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(var(--wide) - 2px);
+  max-height: calc(100dvh - 18px);
+  padding: 60px 8px 8px;
+  overflow-y: auto;
+  opacity: 0;
+  translate: 0 -10px;
+  transition: opacity 0.12s, translate 0.3s;
 }
 
-.menu.open {
-  clip-path: inset(0);
-  transition-duration: 0.75s;
+.menu.open .menu-body {
+  opacity: 1;
+  translate: 0;
+  transition: opacity 0.25s 0.08s, translate 0.6s var(--spring);
 }
 
-main,
-.contact {
-  transition: translate 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+.menu ol {
+  position: relative;
 }
 
-.menu-jump main,
-.menu-jump .contact {
-  transition: none;
-}
-
-.menu-open main,
-.menu-open .contact {
-  translate: 0 22vh;
-  transition-duration: 0.75s;
+/* Eine einzige gelbe Fläche gleitet zum gewählten Eintrag */
+.menu .glide {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 48px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--accent) 94%, #000);
+  translate: 0 calc(var(--at, 0) * 48px);
+  transition: translate 0.45s var(--spring);
 }
 
 .menu ol a {
+  position: relative;
   display: flex;
-  align-items: baseline;
-  gap: 18px;
-  border-bottom: 1px solid var(--line);
-  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  align-items: center;
+  gap: 14px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 20px;
+  font-size: 1.625rem;
   font-stretch: 75%;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
-  transition: opacity 0.25s;
+  transition: color 0.15s;
 }
 
 .menu ol a:focus-visible {
   outline-offset: -4px;
 }
 
-.menu ol:hover a:not(:hover) {
-  opacity: 0.35;
+.menu ol a.on {
+  color: var(--on-accent);
 }
 
-/* Jeder Buchstabe rollt einzeln: Sein gelber Zwilling ist ein Schatten eine Zeile tiefer.
-   Die Buchstaben und --n setzt script.js. */
-.menu ol a > span {
-  padding: 0.14em 0.04em 0;
-  overflow: hidden;
-  overflow: clip;
-}
-
-.menu .letter {
-  display: inline-block;
-  white-space: pre;
-  text-shadow: 0 1.3em 0 var(--accent);
-  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: calc(var(--n) * 0.018s);
-}
-
-.menu ol a:is(:hover, :focus-visible) .letter {
-  translate: 0 -1.3em;
-}
-
-.menu.open .letter {
-  animation: letter-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  animation-delay: calc(0.28s + var(--i) * 0.045s + var(--n) * 0.016s);
-}
-
-@keyframes letter-in {
-  from {
-    translate: 0 1.3em;
-  }
+.menu ol a.on:focus-visible {
+  outline-color: var(--on-accent);
 }
 
 .menu small {
+  width: 20px;
   font-family: var(--mono);
   font-size: 0.75rem;
   font-weight: 400;
   color: var(--muted);
 }
 
+.menu a.on small {
+  color: inherit;
+}
+
 .menu-foot {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px 24px;
-  margin-top: 32px;
+  gap: 4px 18px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border-top: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0;
-  transition: opacity 0.2s;
 }
 
-.menu.open .menu-foot {
-  opacity: 1;
-  transition: opacity 0.5s 0.8s;
+.menu-foot a {
+  padding: 14px 0;
 }
 
-html.menu-open {
-  overflow: hidden;
+.menu-foot .eyebrow {
+  display: none;
+}
+
+.menu-open #menu-toggle {
+  border-color: transparent;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* ---- Start ---- */
@@ -1263,11 +1263,6 @@ h1 em {
     grid-auto-rows: 1fr;
   }
 
-  /* Screenshots nach Fensterhöhe begrenzen, damit die klebende Karte ganz ins Bild passt */
-  .project .shot-stack {
-    max-width: calc((100vh - 380px) * 16 / 11);
-  }
-
   .project {
     position: sticky;
     top: 90px;
@@ -1317,317 +1312,274 @@ h1 em {
   }
 }
 
-/* ---- Pomodoro Brew: drei Handys im Fächer ---- */
+/* ---- Projektbilder: jedes Projekt hat seine eigene Fläche und seinen eigenen Aufbau ----
+   --p läuft von 0 bis 1, während die Karte ins Bild kommt (script.js). Alle Bewegungen hängen
+   daran, also am Scrollen. Ohne JavaScript und bei reduzierter Bewegung ist sie 1. */
 
-.brew {
+.project-visual {
+  --p: 1;
+  position: relative;
+  container-type: size;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 22% 28%, rgba(122, 74, 40, 0.55), transparent 52%),
-    radial-gradient(circle at 80% 78%, rgba(72, 140, 106, 0.5), transparent 52%),
-    var(--card-2);
 }
 
-.fan {
-  position: relative;
+.stage {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: clamp(380px, 40vw, 500px);
   padding: 0;
   border: 0;
   background: none;
+  overflow: hidden;
   cursor: zoom-in;
 }
 
-.phone {
+.stage:focus-visible {
+  outline-offset: -6px;
+  border-radius: var(--radius);
+}
+
+.stage img {
+  display: block;
+  max-width: none;
+}
+
+.zoom {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(150px, 14.5vw, 205px);
-  aspect-ratio: 480 / 950;
-  padding: 6px;
-  border-radius: 32px;
-  background: #0b0b0b;
-  box-shadow:
-    0 40px 60px -24px rgba(0, 0, 0, 0.75),
-    inset 0 0 0 1.5px #3b3b3b;
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: #151514;
+  color: #ededea;
+  transition: scale 0.3s var(--spring);
 }
 
-/* Kamera-Aussparung */
-.phone::before {
-  content: "";
+.stage:hover .zoom {
+  scale: 1.12;
+}
+
+/* chess-coach: die App groß, sie läuft rechts und unten aus der Karte */
+.chess {
+  background: #4b3585;
+}
+
+.app {
   position: absolute;
-  top: 14px;
-  left: 50%;
-  z-index: 1;
-  width: 30%;
-  height: 11px;
-  translate: -50% 0;
-  border-radius: 99px;
-  background: #0b0b0b;
+  top: 11cqh;
+  left: 9cqw;
+  width: 110cqw;
+  height: 110cqh;
+  border-radius: 16px 0 0;
+  overflow: hidden;
+  background: #0b0a0d;
+  translate: calc((1 - var(--p)) * 24cqw) 0;
 }
 
-/* leichter Glanz über dem Glas */
-.phone::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border-radius: 26px;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.18), transparent 38%);
-  pointer-events: none;
+.app img {
+  width: auto;
+  height: 97cqh;
+  margin-left: -38cqh; /* der leere Rand links neben der App */
 }
 
-.phone img {
-  width: 100%;
-  height: 100%;
-  border-radius: 26px;
-  object-fit: cover;
+/* Home Data System: eine Messtafel ohne Rand, die Kurven zeichnen sich mit dem Scrollen */
+.data {
+  background: var(--card-2);
 }
-
-.phone.front {
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  animation: float 6s ease-in-out infinite;
-}
-
-.phone.left {
-  transform: translate(-118%, -45%) rotate(-10deg) scale(0.86);
-}
-
-.phone.right {
-  transform: translate(18%, -45%) rotate(10deg) scale(0.86);
-}
-
-.project:hover .phone.left {
-  transform: translate(-128%, -47%) rotate(-13deg) scale(0.88);
-}
-
-.project:hover .phone.right {
-  transform: translate(28%, -47%) rotate(13deg) scale(0.88);
-}
-
-@keyframes float {
-  50% {
-    translate: 0 -10px;
-  }
-}
-
-/* ---- Home Data System: Datenfluss ---- */
 
 .flow {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1.1fr);
-  grid-template-areas:
-    "esp wire plat"
-    "pi wire plat";
-  gap: 14px 0;
-  width: 100%;
-  max-width: 560px;
-  padding: 40px 18px 18px;
-  border: 1.5px dashed var(--faint);
-  border-radius: 20px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
 }
 
 .net-label,
-.no-cloud {
-  position: absolute;
-  top: 12px;
+.no-cloud,
+.node-kind {
   font-family: var(--mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.net-label {
-  left: 18px;
+.net-label,
+.no-cloud {
+  padding: 24px clamp(16px, 5cqw, 32px);
 }
 
 .no-cloud {
-  right: 18px;
-  text-decoration: line-through;
-  text-decoration-color: #d65a4a;
-  text-decoration-thickness: 2px;
+  text-align: right;
 }
 
 .node {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-}
-
-.node.esp {
-  grid-area: esp;
+  padding: 24px clamp(16px, 5cqw, 32px);
+  border-top: 1px solid var(--line);
 }
 
 .node.pi {
-  grid-area: pi;
-}
-
-.node.platform {
-  grid-area: plat;
-  justify-content: center;
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent);
-}
-
-.node-kind {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
+  border-left: 1px solid var(--line);
 }
 
 .node strong {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.25;
 }
 
 .spark {
+  flex: 1;
   width: 100%;
-  height: 28px;
-  margin-top: 6px;
+  min-height: 60px;
+  margin-top: 20px;
   overflow: visible;
+  clip-path: inset(-4px calc((1 - var(--p)) * 100%) -4px 0);
 }
 
 .spark polyline,
 .spark path {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
 .spark.bars path {
-  stroke-width: 5;
+  stroke-width: clamp(6px, 1.6cqw, 11px);
   stroke-linecap: butt;
-  opacity: 0.85;
 }
 
-.wires {
-  grid-area: wire;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.wires path {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-dasharray: 4 7;
-  vector-effect: non-scaling-stroke;
-  animation: data 1s linear infinite;
-}
-
-@keyframes data {
-  to {
-    stroke-dashoffset: -11;
-  }
+.node.platform {
+  grid-column: 1 / -1;
 }
 
 .pipeline {
   display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
   gap: 8px;
-  margin-top: 10px;
-  counter-reset: step;
+  margin-top: 8px;
+  font-size: clamp(1rem, 3.6cqw, 1.5rem);
+  font-weight: 700;
+  font-stretch: 85%;
 }
 
-.pipeline li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: var(--card-2);
-  font-weight: 600;
-  counter-increment: step;
-  animation: step 3s ease-in-out infinite;
-}
-
-.pipeline li::before {
-  content: counter(step, decimal-leading-zero);
-  font-family: var(--mono);
-  font-size: 0.6875rem;
+.pipeline li:not(:last-child)::after {
+  content: "→" / "";
+  margin-left: clamp(8px, 4cqw, 28px);
   font-weight: 400;
-  color: var(--muted);
+  color: var(--accent);
 }
 
-.pipeline li:nth-child(2) {
-  animation-delay: 1s;
+/* Pomodoro Brew: drei Handys gerade nebeneinander auf Milchschaum, unten angeschnitten */
+.brew {
+  background: #e6d6c1;
 }
 
-.pipeline li:nth-child(3) {
-  animation-delay: 2s;
+.phone {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  padding: 6px;
+  border-radius: 34px;
+  background: #1d1410;
+  translate: 0 calc((1 - var(--p)) * var(--lift));
 }
 
-/* Die Daten laufen Schritt für Schritt durch */
-@keyframes step {
-  0%,
-  40%,
-  100% {
-    box-shadow: inset 0 0 0 1px transparent;
-  }
-  15% {
-    box-shadow: inset 0 0 0 1px var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, var(--card-2));
-  }
+.phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
 }
 
-/* ---- Portfolio: Branches ---- */
-
-.branches .lane {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 3;
-  stroke-linecap: round;
-  opacity: 0.7;
+.phone.front {
+  --x: 29cqw;
+  --y: 12cqh;
+  --w: 42cqw;
+  --lift: 22cqh;
+  z-index: 2;
 }
 
-.branches .lane.here {
-  stroke: var(--accent);
-  opacity: 1;
+.phone.left {
+  --x: -9cqw;
+  --y: 34cqh;
+  --w: 34cqw;
+  --lift: 52cqh;
 }
 
-.branches .commit circle {
-  fill: var(--card-2);
-  stroke: var(--ink);
-  stroke-width: 2.5;
+.phone.right {
+  --x: 75cqw;
+  --y: 34cqh;
+  --w: 34cqw;
+  --lift: 78cqh;
 }
 
-.branches .you {
-  fill: var(--accent);
-  stroke: color-mix(in srgb, var(--accent) 35%, transparent);
-  stroke-width: 8;
-  animation: you 2s ease-in-out infinite;
+/* Stammbaum: der Baum füllt die ganze Fläche. Beim Scrollen geht es von den Ururgroßeltern
+   zu den Kindern, mit der Maus schiebt man ihn selbst hin und her. */
+.tree {
+  background: #101413;
 }
 
-@keyframes you {
-  50% {
-    stroke-width: 14;
-  }
+:root[data-theme="light"] .tree {
+  background: #eef0ef;
 }
 
-.branches text {
-  fill: var(--ink);
-  font: 600 11px/1 var(--mono);
+.tree img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: 160cqh;
+  translate: calc((100cqw - 96%) * var(--at, calc(1 - var(--p) * 0.68))) -20%;
+  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.branches text.desc {
-  fill: var(--muted);
-  font: italic 400 13px/1 var(--serif);
+:root:not([data-theme="light"]) .on-light,
+:root[data-theme="light"] .on-dark {
+  display: none !important;
 }
 
-.branches text.here-text {
-  fill: var(--accent);
+/* Portfolio: dieselbe Seite dunkel und hell, die Streifen laufen gegeneinander */
+.strips {
+  background: #e3b23c;
+}
+
+.strip {
+  position: absolute;
+  top: 10cqh;
+  bottom: 0;
+  left: 6cqw;
+  width: 42cqw;
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+}
+
+.strip + .strip {
+  top: 0;
+  bottom: 10cqh;
+  left: 52cqw;
+  border-radius: 0 0 14px 14px;
+}
+
+.strip img {
+  width: 100%;
+  height: auto;
+  translate: 0 calc((1 - var(--p)) * -45%);
+}
+
+.strip + .strip img {
+  translate: 0 calc(var(--p) * (90cqh - 100%));
 }
 
 .project-info {
@@ -1693,30 +1645,6 @@ dialog .btn.ghost:hover {
 
 dialog .actions {
   margin-top: 22px;
-}
-
-.project-visual {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  padding: clamp(24px, 4vw, 56px);
-  background:
-    radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
-    var(--card-2);
-}
-
-.project-visual svg {
-  width: 100%;
-}
-
-.project-visual figcaption {
-  max-width: 46ch;
-  text-wrap: balance;
-  font-size: 0.875rem;
-  color: var(--muted);
-  text-align: center;
 }
 
 /* ---- Schachaufgabe ---- */
@@ -2112,188 +2040,7 @@ dialog .gallery img {
   box-shadow: var(--shadow);
 }
 
-/* ---- Screenshots im Browserfenster (chess-coach) ---- */
-
-.project-visual.shots {
-  padding-inline: clamp(16px, 3vw, 40px);
-  background:
-    radial-gradient(circle at 15% 20%, rgba(124, 92, 214, 0.35), transparent 55%),
-    radial-gradient(circle at 90% 85%, rgba(196, 92, 52, 0.28), transparent 55%),
-    #121014;
-}
-
-.shot-stack {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 11;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
-}
-
-.browser {
-  position: absolute;
-  display: block;
-  width: 78%;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #1a1a1d;
-  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.browser .bar {
-  display: flex;
-  gap: 5px;
-  padding: 7px 9px;
-  background: #26252a;
-}
-
-.browser .bar i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4a4950;
-}
-
-.browser .bar i:first-child {
-  background: #e0605a;
-}
-
-.browser .bar i:nth-child(2) {
-  background: #e3b23c;
-}
-
-.browser .bar i:nth-child(3) {
-  background: #3fae5a;
-}
-
-.browser img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.browser.back {
-  top: 0;
-  right: 0;
-  transform: rotate(3deg);
-}
-
-.browser.mid {
-  top: 18%;
-  left: 0;
-  transform: rotate(-3deg);
-}
-
-.browser.front {
-  bottom: 0;
-  left: 50%;
-  translate: -50% 0;
-  width: 86%;
-}
-
-.project:hover .browser.back {
-  transform: rotate(4deg) translate(4%, -4%);
-}
-
-.project:hover .browser.mid {
-  transform: rotate(-4deg) translate(-4%, -2%);
-}
-
-.project:hover .browser.front {
-  transform: translateY(3%) scale(1.02);
-}
-
-.shot-stack:focus-visible,
-.fan:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 6px;
-  border-radius: 12px;
-}
-
-.project-visual.shots figcaption {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-/* ---- Stammbaum: dieselben Fenster auf Grün ---- */
-
-.project-visual.shots.tree {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(62, 122, 96, 0.45), transparent 55%),
-    radial-gradient(circle at 10% 90%, rgba(239, 176, 122, 0.2), transparent 50%),
-    #0f1614;
-}
-
-/* Diese Screenshots sind höher als die von chess-coach, darum sitzen die hinteren weiter oben */
-.tree .browser.mid {
-  top: 6%;
-}
-
-/* ---- Portfolio: ein Fenster, in dem die Seite durchscrollt, davor ein Handy ---- */
-
-.project-visual.shots.site {
-  background: radial-gradient(circle at 70% 0%, #3a3020, transparent 60%), #171511;
-}
-
-.site .browser.front {
-  top: 3%;
-  bottom: auto;
-  left: 0;
-  translate: none;
-  width: 88%;
-}
-
-.project:hover .site .browser.front {
-  transform: none;
-}
-
-.page {
-  container-type: size;
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-
-.page img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transition: translate 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.site .phone {
-  top: auto;
-  right: 0;
-  bottom: 0;
-  left: auto;
-  width: 22%;
-  padding: 0.9%;
-  border-radius: clamp(14px, 2vw, 26px);
-}
-
-.site .phone::before {
-  content: none;
-}
-
-.site .phone img,
-.site .phone::after {
-  border-radius: clamp(11px, 1.6vw, 21px);
-}
-
-@media (hover: hover) {
-  .project:hover .page img {
-    translate: 0 calc(-100% + 100cqh);
-    transition: translate 9s cubic-bezier(0.4, 0, 0.4, 1) 0.2s;
-  }
-
-  .project:hover .site .phone {
-    transform: translateY(-4%);
-  }
-}
+/* ---- Bilder in der Detailansicht ---- */
 
 dialog .gallery.wide {
   grid-template-columns: repeat(2, 1fr);
@@ -2547,6 +2294,9 @@ dialog .gallery .enlarge:hover img {
 
   .project-visual {
     order: -1;
+    aspect-ratio: 1.05;
+    max-height: 70vh;
+    width: 100%;
   }
 
   .puzzle {
@@ -2583,54 +2333,19 @@ dialog .gallery .enlarge:hover img {
     grid-template-columns: 1fr;
   }
 
-  .fan {
-    height: 360px;
+  .phone {
+    padding: 4px;
+    border-radius: 22px;
   }
 
-  .fan .phone {
-    width: 138px;
-    border-radius: 26px;
-    padding: 5px;
+  .phone img {
+    border-radius: 18px;
   }
 
-  .fan .phone img,
-  .fan .phone::after {
-    border-radius: 21px;
-  }
-
-  .phone.left {
-    transform: translate(-108%, -45%) rotate(-9deg) scale(0.84);
-  }
-
-  .phone.right {
-    transform: translate(8%, -45%) rotate(9deg) scale(0.84);
-  }
-
-  /* Datenfluss untereinander: Quellen nebeneinander, Plattform darunter */
-  .flow {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "esp pi"
-      "plat plat";
-    gap: 10px;
-    padding-inline: 12px;
-  }
-
-  .wires {
-    display: none;
-  }
-
+  .no-cloud,
+  .net-label,
   .node {
-    padding: 12px;
-  }
-
-  .node.platform::before {
-    content: "↓";
-    align-self: center;
-    margin: -38px 0 8px;
-    color: var(--accent);
-    font-size: 1.25rem;
-    line-height: 1;
+    padding-block: 14px;
   }
 
   dialog .gallery {

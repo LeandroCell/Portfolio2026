@@ -33,7 +33,7 @@
     <header class="top">
       <a class="brand" href="#top" aria-label="Leandro Paolicelli, back to top" data-de-label="Leandro Paolicelli, nach oben">
         <span class="mark" aria-hidden="true">L</span>
-        <span class="brand-text">Leandro / Portfolio</span>
+        <span class="brand-text">Leandro / <span class="place"><span>Portfolio</span></span></span>
       </a>
       <div class="tools">
         <button id="lang-toggle" class="pill" type="button" lang="de" aria-label="Auf Deutsch umschalten">DE</button>
@@ -49,7 +49,9 @@
     </header>
 
     <nav id="menu" class="menu" aria-label="Main" data-de-label="Hauptmenü" hidden>
+      <div class="menu-body">
       <ol>
+        <li class="glide" aria-hidden="true"></li>
         <li><a href="#top"><small>01</small><span data-de="Start">Home</span></a></li>
         <li><a href="#about"><small>02</small><span data-de="Über mich">About</span></a></li>
         <li><a href="#experience"><small>03</small><span data-de="Erfahrung">Experience</span></a></li>
@@ -63,6 +65,7 @@
         <a href="https://github.com/LeandroCell">GitHub</a>
         <a href="https://www.linkedin.com/in/leandropaolicelli">LinkedIn</a>
         <a href="mailto:leandropaolicelli@gmail.com">E-Mail</a>
+      </div>
       </div>
     </nav>
 
@@ -246,13 +249,11 @@
               </ol>
               <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Rust</li><li>React</li></ul>
             </div>
-            <figure class="project-visual shots">
-              <button class="shot-stack" type="button" data-shots="coach" aria-label="Enlarge the screenshots of chess-coach" data-de-label="Screenshots von chess-coach vergrößern">
-                <span class="browser back"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/chess-board.png" width="1912" height="907" loading="lazy" alt="Free board: playing against the coach at 400 Elo" data-de-alt="Freies Brett: Partie gegen den Coach mit 400 Elo" /></span>
-                <span class="browser mid"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/chess-puzzles.png" width="1914" height="882" loading="lazy" alt="Puzzle mode with puzzle rating and themes like fork and pin" data-de-alt="Puzzle-Modus mit Puzzle-Rating und Motiven wie Gabel und Fesselung" /></span>
-                <span class="browser front"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/chess-today.png" width="1889" height="899" loading="lazy" alt="Today page: training plan of the day and accuracy per game" data-de-alt="Seite Heute: Trainingsplan des Tages und Genauigkeit pro Partie" /></span>
+            <figure class="project-visual chess">
+              <button class="stage" type="button" data-shots="coach" aria-label="Enlarge the screenshots of chess-coach" data-de-label="Screenshots von chess-coach vergrößern">
+                <span class="app"><img src="img/chess-puzzles.png" width="1914" height="882" loading="lazy" alt="Puzzle mode with puzzle rating and themes like fork and pin" data-de-alt="Puzzle-Modus mit Puzzle-Rating und Motiven wie Gabel und Fesselung" /></span>
+                <span class="zoom" aria-hidden="true"><i class="plus"></i></span>
               </button>
-              <figcaption data-de="Trainingsplan, Puzzles und freies Brett. Zum Vergrößern anklicken.">Training plan, puzzles and a free board. Click to enlarge.</figcaption>
             </figure>
           </article>
 
@@ -269,24 +270,20 @@
               </ol>
               <ul class="tags"><li>ESP32-S3</li><li>Raspberry Pi</li><li>IoT</li><li>Data engineering</li></ul>
             </div>
-            <figure class="project-visual">
+            <figure class="project-visual data">
               <div class="flow" role="img" aria-label="Data flow: the ESP32-S3 and the Raspberry Pi send their readings to a local data platform that validates, stores and analyzes them, all inside the home network without a cloud" data-de-label="Datenfluss: ESP32-S3 und Raspberry Pi schicken ihre Messwerte an eine lokale Datenplattform, die sie validiert, speichert und analysiert, alles im Heimnetz ohne Cloud">
                 <span class="net-label" data-de="Heimnetz">Home network</span>
                 <span class="no-cloud" data-de="keine Cloud">no cloud</span>
                 <div class="node esp">
                   <span class="node-kind">ESP32-S3</span>
                   <strong data-de="Temperatur, Helligkeit">Temperature, brightness</strong>
-                  <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,20 10,18 20,19 30,14 40,12 50,13 60,9 70,10 80,7 90,9 100,6" /></svg>
+                  <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,20 5,21 10,22 15,22 20,23 25,22 30,18 35,14 40,11 45,9 50,7 55,6 60,6 65,8 70,10 75,9 80,12 85,15 90,16 95,18 100,18" /></svg>
                 </div>
                 <div class="node pi">
                   <span class="node-kind">Raspberry Pi</span>
                   <strong data-de="Netzwerkqualität">Network quality</strong>
                   <svg class="spark bars" viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M3 28V16M13 28V12M23 28V18M33 28V10M43 28V14M53 28V6M63 28V13M73 28V9M83 28V15M93 28V8" /></svg>
                 </div>
-                <svg class="wires" viewBox="0 0 60 200" preserveAspectRatio="none">
-                  <path d="M0 50C32 50 28 100 60 100" />
-                  <path d="M0 150C32 150 28 100 60 100" />
-                </svg>
                 <div class="node platform">
                   <span class="node-kind" data-de="Lokale Datenplattform">Local data platform</span>
                   <ol class="pipeline">
@@ -296,7 +293,6 @@
                   </ol>
                 </div>
               </div>
-              <figcaption data-de="Zwei Messquellen, eine Plattform, alles bleibt zu Hause.">Two sources, one platform, and everything stays at home.</figcaption>
             </figure>
           </article>
 
@@ -319,10 +315,11 @@
               <ul class="tags"><li>TypeScript</li><li>React Native</li><li>Expo</li></ul>
             </div>
             <figure class="project-visual brew">
-              <button class="fan" type="button" data-shots="brew" aria-label="Enlarge the screenshots of Pomodoro Brew" data-de-label="Screenshots von Pomodoro Brew vergrößern">
+              <button class="stage" type="button" data-shots="brew" aria-label="Enlarge the screenshots of Pomodoro Brew" data-de-label="Screenshots von Pomodoro Brew vergrößern">
                 <span class="phone left"><img src="img/pomodoro-break.webp" width="480" height="950" loading="lazy" alt="Short break: green tea, 05:00" data-de-alt="Kurze Pause: grüner Tee, 05:00" /></span>
                 <span class="phone right"><img src="img/pomodoro-settings.webp" width="480" height="950" loading="lazy" alt="Settings with the length of each phase" data-de-alt="Einstellungen mit der Länge jeder Phase" /></span>
                 <span class="phone front"><img src="img/pomodoro-focus.webp" width="480" height="950" loading="lazy" alt="Focus phase: coffee, 25:00" data-de-alt="Fokusphase: Kaffee, 25:00" /></span>
+                <span class="zoom" aria-hidden="true"><i class="plus"></i></span>
               </button>
             </figure>
           </article>
@@ -345,13 +342,12 @@
               </ol>
               <ul class="tags"><li>TypeScript</li><li>React</li><li>D3</li><li>Postgres</li><li>Vercel</li></ul>
             </div>
-            <figure class="project-visual shots tree">
-              <button class="shot-stack" type="button" data-shots="tree" aria-label="Enlarge the screenshots of the family tree" data-de-label="Screenshots vom Stammbaum vergrößern">
-                <span class="browser back"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/tree-light.png" width="2880" height="1800" loading="lazy" alt="The same tree in light mode" data-de-alt="Derselbe Stammbaum im hellen Modus" /></span>
-                <span class="browser mid"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/tree-person.png" width="2880" height="1800" loading="lazy" alt="Info panel of one person with parents, partner, children and pictures" data-de-alt="Info-Panel einer Person mit Eltern, Partner, Kindern und Bildern" /></span>
-                <span class="browser front"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/tree-overview.png" width="2880" height="1800" loading="lazy" alt="Classic view: six generations of the made-up Petersen family" data-de-alt="Klassische Ansicht: sechs Generationen der erfundenen Familie Petersen" /></span>
+            <figure class="project-visual tree">
+              <button class="stage" type="button" data-shots="tree" aria-label="Enlarge the screenshots of the family tree" data-de-label="Screenshots vom Stammbaum vergrößern">
+                <img class="on-dark" src="img/tree-overview.png" width="2880" height="1800" loading="lazy" alt="Classic view: six generations of the made-up Petersen family" data-de-alt="Klassische Ansicht: sechs Generationen der erfundenen Familie Petersen" />
+                <img class="on-light" src="img/tree-light.png" width="2880" height="1800" loading="lazy" alt="Classic view: six generations of the made-up Petersen family" data-de-alt="Klassische Ansicht: sechs Generationen der erfundenen Familie Petersen" />
+                <span class="zoom" aria-hidden="true"><i class="plus"></i></span>
               </button>
-              <figcaption data-de="Die Demo mit der Familie Petersen. Zum Vergrößern anklicken.">The demo with the Petersen family. Click to enlarge.</figcaption>
             </figure>
           </article>
 
@@ -371,15 +367,12 @@
               </ol>
               <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>three.js</li><li>Vercel</li></ul>
             </div>
-            <figure class="project-visual shots site">
-              <button class="shot-stack" type="button" data-shots="portfolio" aria-label="Enlarge the screenshots of this page" data-de-label="Screenshots dieser Seite vergrößern">
-                <span class="browser front">
-                  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="page"><img src="img/site-long.webp" data-full="img/site-hero.png" width="1008" height="3360" loading="lazy" alt="This page from the start down to the projects" data-de-alt="Diese Seite vom Anfang bis zu den Projekten" /></span>
-                </span>
-                <span class="phone"><img src="img/site-phone.webp" data-full="img/site-light.png" width="507" height="1004" loading="lazy" alt="This page on a phone in light mode" data-de-alt="Diese Seite auf dem Handy im hellen Modus" /></span>
+            <figure class="project-visual strips">
+              <button class="stage" type="button" data-shots="portfolio" aria-label="Enlarge the screenshots of this page" data-de-label="Screenshots dieser Seite vergrößern">
+                <span class="strip"><img src="img/site-long.webp" data-full="img/site-hero.png" width="1008" height="3360" loading="lazy" alt="This page in dark mode, from the start down to the projects" data-de-alt="Diese Seite im dunklen Modus, vom Anfang bis zu den Projekten" /></span>
+                <span class="strip"><img src="img/site-long-light.webp" data-full="img/site-light.png" width="1008" height="3360" loading="lazy" alt="This page in light mode, from the start down to the projects" data-de-alt="Diese Seite im hellen Modus, vom Anfang bis zu den Projekten" /></span>
+                <span class="zoom" aria-hidden="true"><i class="plus"></i></span>
               </button>
-              <figcaption data-de="Am Rechner und auf dem Handy, dunkel und hell. Zum Vergrößern anklicken.">On desktop and phone, dark and light. Click to enlarge.</figcaption>
             </figure>
           </article>
         </div>

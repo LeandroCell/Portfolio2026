@@ -80,7 +80,7 @@ function applyLang() {
   langToggle.setAttribute("aria-label", t.langLabel);
   langToggle.lang = lang === "en" ? "de" : "en";
   showTheme();
-  splitMenu();
+  showPlace(true);
   splitWords();
   startRoles();
   tickClock();
@@ -116,24 +116,15 @@ const menuToggle = document.getElementById("menu-toggle");
 
 const menuOpen = () => menu.classList.contains("open");
 
-menu.querySelectorAll("li").forEach((li, i) => li.style.setProperty("--i", i));
+const menuList = menu.querySelector("ol");
+const menuLinks = [...menuList.querySelectorAll("a")];
+const placeBox = document.querySelector(".place");
+let here = 0; // Abschnitt, in dem man gerade ist
 
-// Jeder Buchstabe bekommt ein eigenes Element, damit er einzeln rollen kann
-function splitMenu() {
-  menu.querySelectorAll("ol a").forEach((link) => {
-    const label = link.querySelector("span");
-    const text = label.textContent;
-    link.setAttribute("aria-label", text);
-    label.replaceChildren(
-      ...[...text].map((char, n) => {
-        const letter = document.createElement("span");
-        letter.className = "letter";
-        letter.style.setProperty("--n", n);
-        letter.textContent = char;
-        return letter;
-      }),
-    );
-  });
+// Die gelbe Fläche gleitet zu diesem Eintrag
+function glideTo(index) {
+  menuList.style.setProperty("--at", index);
+  menuLinks.forEach((link, i) => link.classList.toggle("on", i === index));
 }
 
 async function setMenu(open) {
@@ -141,11 +132,13 @@ async function setMenu(open) {
   root.classList.toggle("menu-open", open);
   menu.inert = !open;
   if (open) {
-    root.classList.remove("menu-jump");
     menu.hidden = false;
+    menu.style.setProperty("--w0", `${menuToggle.offsetWidth}px`);
+    menu.style.setProperty("--h", `${menu.firstElementChild.scrollHeight + 2}px`);
+    glideTo(here);
     menu.getBoundingClientRect(); // Startzustand festhalten, sonst gibt es keinen Übergang
     menu.classList.add("open");
-    menu.querySelector("a").focus({ preventScroll: true });
+    menuLinks[here].focus({ preventScroll: true });
     return;
   }
   menu.classList.remove("open");
@@ -155,11 +148,19 @@ async function setMenu(open) {
 }
 
 menuToggle.addEventListener("click", () => setMenu(!menuOpen()));
-menu.addEventListener("click", (event) => {
-  if (!event.target.closest("a")) return;
-  // Hinter dem Vorhang sofort zurückschieben, sonst landet der Sprung zu tief
-  root.classList.add("menu-jump");
-  setMenu(false);
+for (const type of ["pointerover", "focusin"]) {
+  menuList.addEventListener(type, (event) => {
+    const link = event.target.closest("a");
+    if (link) glideTo(menuLinks.indexOf(link));
+  });
+}
+menuList.addEventListener("pointerleave", () => glideTo(here));
+document.addEventListener("click", (event) => {
+  // Ein Eintrag oder ein Klick daneben schließt das Menü, die Knöpfe daneben lassen es offen
+  if (menuOpen() && (event.target.closest(".menu a") || !event.target.closest(".menu, .tools"))) setMenu(false);
+});
+document.addEventListener("focusin", (event) => {
+  if (menuOpen() && !event.target.closest(".menu, .tools")) setMenu(false);
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuOpen()) {
@@ -167,6 +168,26 @@ document.addEventListener("keydown", (event) => {
     menuToggle.focus();
   }
 });
+
+// Oben links steht, wo man ist. Der neue Name rollt in Scrollrichtung herein.
+function showPlace(down) {
+  const text = here ? menuLinks[here].querySelector("span").textContent : "Portfolio";
+  const old = placeBox.lastElementChild;
+  if (old.textContent === text) return;
+  while (placeBox.firstElementChild !== old) placeBox.firstElementChild.remove();
+  const next = document.createElement("span");
+  next.textContent = text;
+  const from = placeBox.offsetWidth;
+  old.style.position = "absolute";
+  old.style.left = 0;
+  placeBox.append(next);
+  if (reduceMotion.matches) return old.remove();
+  const move = { duration: 420, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" };
+  const [enter, leave] = down ? ["0 100%", "0 -100%"] : ["0 -100%", "0 100%"];
+  placeBox.animate({ width: [`${from}px`, `${placeBox.offsetWidth}px`] }, move);
+  next.animate({ translate: [enter, "0 0"] }, move);
+  old.animate({ translate: ["0 0", leave] }, { ...move, fill: "forwards" }).finished.then(() => old.remove());
+}
 
 /* ---- Rolle unter dem Namen, Buchstabe für Buchstabe ---- */
 
@@ -244,16 +265,36 @@ function updateWords() {
 
 /* ---- Scrollen ---- */
 
-const brand = document.querySelector(".brand");
+const sections = menuLinks.map((link) => document.querySelector(link.hash));
+const visuals = document.querySelectorAll(".project-visual");
 let lastY = scrollY;
 
-function updateBar() {
-  brand.style.setProperty("--progress", clamp(scrollY / (root.scrollHeight - innerHeight), 0, 1));
-  if (Math.abs(scrollY - lastY) < 6) return;
-  brand.classList.toggle("slim", scrollY > lastY && scrollY > 200);
+function updatePlace() {
+  const atEnd = scrollY + innerHeight > root.scrollHeight - 4;
+  const now = atEnd ? sections.length - 1 : sections.findLastIndex((el) => el.getBoundingClientRect().top < innerHeight * 0.4);
+  const down = scrollY >= lastY;
   lastY = scrollY;
+  if (now === here || now < 0) return;
+  here = now;
+  menuLinks.forEach((link, i) => (i === here ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current")));
+  if (menuOpen()) glideTo(here);
+  showPlace(down);
 }
-updateBar();
+
+// Wie weit jedes Projektbild hereingescrollt ist. Die Bewegungen dazu stehen in style.css.
+function updateVisuals() {
+  if (reduceMotion.matches) return;
+  visuals.forEach((el) => {
+    const top = el.getBoundingClientRect().top;
+    if (top < innerHeight * 1.2) el.style.setProperty("--p", clamp((innerHeight - top) / (innerHeight * 0.8), 0, 1).toFixed(4));
+  });
+}
+
+function onScroll() {
+  updateWords();
+  updatePlace();
+  updateVisuals();
+}
 
 let scrollQueued = false;
 addEventListener(
@@ -263,14 +304,24 @@ addEventListener(
     scrollQueued = true;
     requestAnimationFrame(() => {
       scrollQueued = false;
-      updateWords();
-      updateBar();
+      onScroll();
     });
   },
   { passive: true },
 );
 
-addEventListener("resize", updateWords);
+addEventListener("resize", onScroll);
+updatePlace();
+updateVisuals();
+
+// Den Stammbaum schiebt man mit der Maus hin und her
+const tree = document.querySelector(".tree");
+tree.addEventListener("pointermove", (event) => {
+  if (event.pointerType !== "mouse") return;
+  const box = tree.getBoundingClientRect();
+  tree.style.setProperty("--at", clamp((event.clientX - box.left) / box.width, 0, 1).toFixed(3));
+});
+tree.addEventListener("pointerleave", () => tree.style.removeProperty("--at"));
 
 // Einblenden, sobald etwas ins Bild kommt
 document.querySelectorAll(".section-head, .project-visual").forEach((el) => el.classList.add("reveal"));
@@ -372,8 +423,8 @@ document.querySelectorAll("dialog .gallery").forEach((gallery) => {
 // In den Karten öffnet sich das angeklickte Bild, sonst das vorderste
 document.querySelectorAll("[data-shots]").forEach((stack) => {
   stack.addEventListener("click", (event) => {
-    const frame = event.target.closest("img, .browser, .phone") ?? stack.querySelector(".front");
-    const img = frame.querySelector("img") ?? frame;
+    const visible = [...stack.querySelectorAll("img")].find((img) => img.offsetParent);
+    const img = event.target.closest("img") ?? stack.querySelector(".front img") ?? visible;
     openLightbox(document.querySelector(`#more-${stack.dataset.shots} .gallery`), new URL(img.dataset.full ?? img.src, location).href);
   });
 });
