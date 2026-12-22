@@ -1118,32 +1118,6 @@ h1 em {
   font-weight: 750;
 }
 
-.family path {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 1.5;
-}
-
-.family rect {
-  fill: var(--card);
-  stroke: var(--ink);
-  stroke-width: 1.5;
-}
-
-.family text {
-  fill: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.family .me rect {
-  fill: var(--ink);
-}
-
-.family .me text {
-  fill: var(--card);
-}
-
 /* ---- Projekte: Karten stapeln sich beim Scrollen ---- */
 
 .projects {
