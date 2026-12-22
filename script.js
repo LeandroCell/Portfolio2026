@@ -268,6 +268,79 @@ document.querySelectorAll("dialog").forEach((dialog) => {
   dialog.addEventListener("close", () => (dialog.scrollTop = 0));
 });
 
+/* ---- Großansicht der Projektbilder ---- */
+
+const lightbox = document.getElementById("lightbox");
+const lbStage = document.getElementById("lb-stage");
+const lbZoom = document.getElementById("lb-zoom");
+const lbImg = document.getElementById("lb-img");
+let shots = [];
+let shot = 0;
+
+const isZoomed = () => lbZoom.getAttribute("aria-pressed") === "true";
+
+function setZoom(on, event) {
+  // Klickpunkt merken, damit er nach dem Vergrößern in der Mitte liegt. Die Tastatur meldet keinen (detail 0).
+  const rect = lbImg.getBoundingClientRect();
+  const x = event?.detail ? (event.clientX - rect.left) / rect.width : 0.5;
+  const y = event?.detail ? (event.clientY - rect.top) / rect.height : 0.5;
+  lbZoom.setAttribute("aria-pressed", String(on));
+  lbImg.style.width = on ? `${Math.max(rect.width * 1.6, Math.min(lbImg.naturalWidth, 1600))}px` : "";
+  if (!on) return;
+  lbStage.scrollLeft = x * lbImg.offsetWidth - lbStage.clientWidth / 2;
+  lbStage.scrollTop = y * lbImg.offsetHeight - lbStage.clientHeight / 2;
+}
+
+function showShot(index) {
+  shot = (index + shots.length) % shots.length;
+  const source = shots[shot];
+  setZoom(false);
+  lbImg.width = source.getAttribute("width");
+  lbImg.height = source.getAttribute("height");
+  lbImg.src = source.src;
+  lbImg.alt = source.alt;
+  document.getElementById("lb-caption").textContent =
+    source.closest("figure")?.querySelector("figcaption").textContent ?? source.alt;
+  document.getElementById("lb-count").textContent = `${shot + 1} / ${shots.length}`;
+}
+
+function openLightbox(gallery, src) {
+  shots = [...gallery.querySelectorAll("img")];
+  showShot(shots.findIndex((img) => img.src === src));
+  lightbox.showModal();
+}
+
+document.querySelectorAll("dialog .gallery").forEach((gallery) => {
+  gallery.querySelectorAll("img").forEach((img) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "enlarge";
+    img.replaceWith(button);
+    button.append(img);
+    button.addEventListener("click", () => openLightbox(gallery, img.src));
+  });
+});
+
+// In den Karten öffnet sich das angeklickte Bild, sonst das vorderste
+document.querySelectorAll("[data-shots]").forEach((stack) => {
+  stack.addEventListener("click", (event) => {
+    const frame = event.target.closest(".browser, .phone") ?? stack.querySelector(".front");
+    openLightbox(document.querySelector(`#more-${stack.dataset.shots} .gallery`), frame.querySelector("img").src);
+  });
+});
+
+lbZoom.addEventListener("click", (event) => setZoom(!isZoomed(), event));
+lbStage.addEventListener("click", (event) => {
+  if (event.target === lbStage) lightbox.close();
+});
+document.getElementById("lb-prev").addEventListener("click", () => showShot(shot - 1));
+document.getElementById("lb-next").addEventListener("click", () => showShot(shot + 1));
+lightbox.addEventListener("keydown", (event) => {
+  // Vergrößert scrollen die Pfeiltasten das Bild
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (step && !isZoomed()) showShot(shot + step);
+});
+
 /* ---- Namensschild am Band ----
    Das Band ist eine Kette aus Punkten (Verlet-Integration), das Schild hängt als starrer Stab
    aus zwei Punkten daran: oben die Klemme, unten die Unterkante. Ziehen verschiebt den

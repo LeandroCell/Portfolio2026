@@ -17,6 +17,7 @@
   --line: rgba(237, 237, 234, 0.12);
   --ink: #ededea;
   --muted: #92928c;
+  --text-soft: color-mix(in srgb, var(--ink) 78%, var(--card));
   --faint: rgba(237, 237, 234, 0.2);
   --accent: #e3b23c;
   --on-accent: #1d1606;
@@ -40,6 +41,7 @@
   --line: rgba(20, 20, 18, 0.12);
   --ink: #151514;
   --muted: #62625d;
+  --text-soft: color-mix(in srgb, var(--ink) 78%, var(--card));
   --faint: rgba(20, 20, 18, 0.18);
   --accent: #a26a00;
   --on-accent: #fff8e8;
@@ -1214,6 +1216,10 @@ h1 em {
   position: relative;
   width: 100%;
   height: clamp(380px, 40vw, 500px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
 }
 
 .phone {
@@ -1524,11 +1530,11 @@ h1 em {
 .desc {
   margin: 14px 0 22px;
   max-width: 48ch;
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .project .highlights {
-  margin-top: 0;
+  margin-top: auto;
 }
 
 .tags {
@@ -1553,8 +1559,25 @@ h1 em {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: auto;
-  padding-top: 26px;
+}
+
+/* Direkt unter der Beschreibung, die Stichpunkte rücken ans untere Ende */
+.project .actions {
+  margin-bottom: 32px;
+}
+
+.project .btn.ghost,
+dialog .btn.ghost {
+  border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.project .btn.ghost:hover,
+dialog .btn.ghost:hover {
+  border-color: var(--ink);
+}
+
+dialog .actions {
+  margin-top: 22px;
 }
 
 .project-visual {
@@ -1575,6 +1598,7 @@ h1 em {
 
 .project-visual figcaption {
   max-width: 46ch;
+  text-wrap: balance;
   font-size: 0.875rem;
   color: var(--muted);
   text-align: center;
@@ -1955,7 +1979,7 @@ dialog .story {
 }
 
 dialog .story p {
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 dialog .gallery {
@@ -2068,7 +2092,8 @@ dialog .gallery img {
   transform: translateY(3%) scale(1.02);
 }
 
-.shot-stack:focus-visible {
+.shot-stack:focus-visible,
+.fan:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 6px;
   border-radius: 12px;
@@ -2119,17 +2144,131 @@ dialog .gallery figcaption {
 
 .dialog-curve figcaption {
   margin-top: 12px;
+  text-wrap: balance;
   text-align: center;
   font-size: 0.875rem;
   color: var(--muted);
 }
 
 
-dialog .links {
+dialog .gallery .enlarge {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: zoom-in;
+}
+
+dialog .gallery .enlarge img {
+  display: block;
+  transition: filter 0.2s;
+}
+
+dialog .gallery .enlarge:hover img {
+  filter: brightness(1.12);
+}
+
+/* ---- Großansicht der Screenshots, in beiden Modi dunkel ---- */
+
+#lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #0b0b0b;
+  color: #ededea;
+  overflow: hidden;
+}
+
+#lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.lb-top,
+.lb-bottom {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 24px;
-  font-weight: 600;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px clamp(12px, 2vw, 24px);
+}
+
+#lb-count {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+#lightbox .close {
+  min-height: 44px;
+  background: #ededea;
+  color: #151514;
+}
+
+.lb-stage {
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* margin: auto statt Zentrieren, sonst wäre beim Vergrößern der linke Rand nicht erreichbar */
+#lb-zoom {
+  flex: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+#lb-zoom[aria-pressed="true"] {
+  cursor: zoom-out;
+}
+
+#lb-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 140px);
+  max-height: calc(100dvh - 140px);
+  border-radius: 8px;
+}
+
+#lb-zoom[aria-pressed="true"] img {
+  max-width: none;
+  max-height: none;
+}
+
+#lb-caption {
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.lb-nav {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 1.125rem;
+}
+
+.lb-nav:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#lightbox :focus-visible {
+  outline: 2px solid #e3b23c;
+  outline-offset: 2px;
 }
 
 .close {
