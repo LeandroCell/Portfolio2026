@@ -2173,10 +2173,11 @@ dialog .gallery .enlarge:hover img {
 /* ---- Großansicht der Screenshots, in beiden Modi dunkel ---- */
 
 #lightbox {
-  width: 100vw;
+  position: fixed;
+  inset: 0;
+  width: 100%;
   max-width: none;
-  height: 100vh;
-  height: 100dvh;
+  height: 100%;
   max-height: none;
   padding: 0;
   border: 0;
@@ -2184,6 +2185,11 @@ dialog .gallery .enlarge:hover img {
   background: #0b0b0b;
   color: #ededea;
   overflow: hidden;
+  --lb-side: 84px; /* Platz für die Pfeile neben dem Bild */
+}
+
+#lightbox::backdrop {
+  background: #0b0b0b;
 }
 
 #lightbox[open] {
@@ -2191,8 +2197,7 @@ dialog .gallery .enlarge:hover img {
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
-.lb-top,
-.lb-bottom {
+.lb-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2235,7 +2240,7 @@ dialog .gallery .enlarge:hover img {
   display: block;
   width: auto;
   height: auto;
-  max-width: calc(100vw - 24px);
+  max-width: calc(100vw - 2 * var(--lb-side));
   max-height: calc(100vh - 140px);
   max-height: calc(100dvh - 140px);
   border-radius: 8px;
@@ -2247,23 +2252,40 @@ dialog .gallery .enlarge:hover img {
 }
 
 #lb-caption {
+  padding: 20px 16px 24px;
   font-size: 0.9375rem;
   text-align: center;
 }
 
 .lb-nav {
-  flex: none;
-  width: 44px;
-  height: 44px;
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  translate: 0 -50%;
+  width: 48px;
+  height: 48px;
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 50%;
-  background: none;
+  background: rgba(11, 11, 11, 0.7);
   color: inherit;
   font-size: 1.125rem;
 }
 
+#lb-prev {
+  left: 18px;
+}
+
+#lb-next {
+  right: 18px;
+}
+
+/* Vergrößert scrollt man im Bild, da wären die Pfeile im Weg */
+#lightbox:has(#lb-zoom[aria-pressed="true"]) .lb-nav {
+  display: none;
+}
+
 .lb-nav:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: #3a3a38;
 }
 
 #lightbox :focus-visible {
@@ -2425,6 +2447,19 @@ dialog .gallery .enlarge:hover img {
 
   dialog .gallery.wide {
     grid-template-columns: 1fr;
+  }
+
+  /* Zu schmal für Pfeile daneben, sie liegen am Rand auf dem Bild */
+  #lightbox {
+    --lb-side: 12px;
+  }
+
+  #lb-prev {
+    left: 6px;
+  }
+
+  #lb-next {
+    right: 6px;
   }
 
   dialog h2 {

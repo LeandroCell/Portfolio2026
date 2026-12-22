@@ -341,6 +341,56 @@ lightbox.addEventListener("keydown", (event) => {
   if (step && !isZoomed()) showShot(shot + step);
 });
 
+// Mausrad und Trackpad: Eine Bewegung blättert ein Bild weiter. Danach zählt in derselben Bewegung
+// nur ein kräftiger Impuls (nächste Raste, neuer Wisch), nicht der abklingende Nachlauf des Trackpads.
+const WHEEL_STEP = 50;
+const wheel = { sum: 0, size: 0, last: 0, lock: 0, stepped: false };
+lightbox.addEventListener(
+  "wheel",
+  (event) => {
+    if (isZoomed() || event.ctrlKey) return; // vergrößert wird gescrollt, Strg zoomt die Seite
+    event.preventDefault();
+    const raw = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    const delta = event.deltaMode ? raw * 40 : raw; // Firefox meldet beim Mausrad Zeilen statt Pixel
+    const size = Math.abs(delta);
+    const now = performance.now();
+    if (now - wheel.last > 200) {
+      wheel.sum = 0;
+      wheel.stepped = false;
+    }
+    const fading = wheel.stepped && size < Math.max(wheel.size, WHEEL_STEP);
+    wheel.last = now;
+    wheel.size = size;
+    if (now < wheel.lock || fading) return;
+    wheel.sum += delta;
+    if (Math.abs(wheel.sum) < WHEEL_STEP) return;
+    showShot(shot + Math.sign(wheel.sum));
+    wheel.sum = 0;
+    wheel.stepped = true;
+    wheel.lock = now + 300;
+  },
+  { passive: false },
+);
+
+// Wischen auf dem Handy
+let swipe = null;
+lbStage.addEventListener(
+  "touchstart",
+  (event) => {
+    const pinched = (window.visualViewport?.scale ?? 1) > 1.01;
+    const touch = event.touches[0];
+    swipe = event.touches.length === 1 && !pinched && !isZoomed() ? { x: touch.clientX, y: touch.clientY } : null;
+  },
+  { passive: true },
+);
+lbStage.addEventListener("touchend", (event) => {
+  if (!swipe) return;
+  const dx = event.changedTouches[0].clientX - swipe.x;
+  const dy = event.changedTouches[0].clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showShot(shot - Math.sign(dx));
+});
+
 /* ---- Namensschild am Band ----
    Das Band ist eine Kette aus Punkten (Verlet-Integration), das Schild hängt als starrer Stab
    aus zwei Punkten daran: oben die Klemme, unten die Unterkante. Ziehen verschiebt den
