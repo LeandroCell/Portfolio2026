@@ -80,6 +80,7 @@ function applyLang() {
   langToggle.setAttribute("aria-label", t.langLabel);
   langToggle.lang = lang === "en" ? "de" : "en";
   showTheme();
+  splitMenu();
   splitWords();
   startRoles();
   tickClock();
@@ -117,13 +118,30 @@ const menuOpen = () => menu.classList.contains("open");
 
 menu.querySelectorAll("li").forEach((li, i) => li.style.setProperty("--i", i));
 
+// Jeder Buchstabe bekommt ein eigenes Element, damit er einzeln rollen kann
+function splitMenu() {
+  menu.querySelectorAll("ol a").forEach((link) => {
+    const label = link.querySelector("span");
+    const text = label.textContent;
+    link.setAttribute("aria-label", text);
+    label.replaceChildren(
+      ...[...text].map((char, n) => {
+        const letter = document.createElement("span");
+        letter.className = "letter";
+        letter.style.setProperty("--n", n);
+        letter.textContent = char;
+        return letter;
+      }),
+    );
+  });
+}
+
 async function setMenu(open) {
-  const button = menuToggle.getBoundingClientRect();
-  menu.style.setProperty("--x", `${button.left + button.width / 2}px`);
   menuToggle.setAttribute("aria-expanded", String(open));
   root.classList.toggle("menu-open", open);
   menu.inert = !open;
   if (open) {
+    root.classList.remove("menu-jump");
     menu.hidden = false;
     menu.getBoundingClientRect(); // Startzustand festhalten, sonst gibt es keinen Übergang
     menu.classList.add("open");
@@ -138,7 +156,10 @@ async function setMenu(open) {
 
 menuToggle.addEventListener("click", () => setMenu(!menuOpen()));
 menu.addEventListener("click", (event) => {
-  if (event.target.closest("a")) setMenu(false);
+  if (!event.target.closest("a")) return;
+  // Hinter dem Vorhang sofort zurückschieben, sonst landet der Sprung zu tief
+  root.classList.add("menu-jump");
+  setMenu(false);
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuOpen()) {
@@ -265,83 +286,6 @@ const revealer = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
 
-// Projektbilder mit eigenem Auftritt starten erst, wenn sie gut zu sehen sind
-const scenes = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("play");
-      scenes.unobserve(entry.target);
-      if (entry.target.classList.contains("wipe")) moveStrap(46);
-    });
-  },
-  { threshold: 0.45 },
-);
-document.querySelectorAll("[data-scene]").forEach((el) => scenes.observe(el));
-
-/* ---- Portfolio-Karte: das Band trennt dunkel und hell und schwingt nach ---- */
-
-const wipe = document.querySelector(".wipe .shot-stack");
-const wipeWindow = wipe.querySelector(".halves");
-const wipeStrap = wipe.querySelector(".wipe-strap");
-let strapGoal = 46;
-let strapTop = reduceMotion.matches ? 46 : 88;
-let strapLow = strapTop;
-let strapSpeed = 0;
-let strapFrame = 0;
-let strapTime = 0;
-
-// Oben und unten in Prozent der Fensterbreite. Das untere Ende hängt an einer Feder.
-function drawStrap() {
-  const box = wipe.getBoundingClientRect();
-  const view = wipeWindow.getBoundingClientRect();
-  const x = (percent) => view.left - box.left + (percent / 100) * view.width;
-  const slope = (x(strapLow) - x(strapTop)) / view.height;
-  const above = view.top - box.top - wipeStrap.offsetTop;
-  wipe.style.setProperty("--top", `${strapTop}%`);
-  wipe.style.setProperty("--bottom", `${strapLow}%`);
-  wipeStrap.style.transform = `translateX(${x(strapTop) - slope * above}px) rotate(${-Math.atan(slope)}rad)`;
-}
-
-function swingStrap(now) {
-  const dt = Math.min((now - strapTime) / 1000, 1 / 30);
-  strapTime = now;
-  strapTop += (strapGoal - strapTop) * (1 - Math.exp(-12 * dt));
-  strapSpeed += ((strapTop - strapLow) * 90 - strapSpeed * 7) * dt;
-  strapLow += strapSpeed * dt;
-  const resting = Math.abs(strapGoal - strapTop) + Math.abs(strapTop - strapLow) + Math.abs(strapSpeed) < 0.05;
-  if (resting) strapTop = strapLow = strapGoal;
-  drawStrap();
-  strapFrame = resting ? 0 : requestAnimationFrame(swingStrap);
-}
-
-function moveStrap(percent) {
-  strapGoal = clamp(percent, 3, 97);
-  if (reduceMotion.matches) {
-    strapTop = strapLow = strapGoal;
-    drawStrap();
-  } else if (!strapFrame) {
-    strapTime = performance.now();
-    strapFrame = requestAnimationFrame(swingStrap);
-  }
-}
-
-wipe.addEventListener("pointermove", (event) => {
-  const view = wipeWindow.getBoundingClientRect();
-  moveStrap(((event.clientX - view.left) / view.width) * 100);
-});
-// Wer das Band mit gedrückter Taste zieht, will beim Loslassen nicht die Großansicht öffnen
-let strapGrab = 0;
-wipe.addEventListener("pointerdown", (event) => (strapGrab = event.clientX));
-wipe.addEventListener(
-  "click",
-  (event) => {
-    if (event.detail && Math.abs(event.clientX - strapGrab) > 8) event.stopImmediatePropagation();
-  },
-  true,
-);
-new ResizeObserver(drawStrap).observe(wipe);
-
 /* ---- Uhr im Kontaktbereich, Bremer Zeit ---- */
 
 const clock = document.getElementById("clock");
@@ -430,7 +374,7 @@ document.querySelectorAll("[data-shots]").forEach((stack) => {
   stack.addEventListener("click", (event) => {
     const frame = event.target.closest("img, .browser, .phone") ?? stack.querySelector(".front");
     const img = frame.querySelector("img") ?? frame;
-    openLightbox(document.querySelector(`#more-${stack.dataset.shots} .gallery`), img.src);
+    openLightbox(document.querySelector(`#more-${stack.dataset.shots} .gallery`), new URL(img.dataset.full ?? img.src, location).href);
   });
 });
 

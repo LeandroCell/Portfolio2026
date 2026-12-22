@@ -382,46 +382,38 @@ svg {
   display: none;
 }
 
-/* Zwei Kreise wachsen aus dem Menüknopf: erst Gelb, knapp dahinter der Hintergrund.
-   Beim Schließen läuft es rückwärts. --x setzt script.js auf die Mitte des Knopfs. */
-.menu::before,
-.menu::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: var(--accent);
-  clip-path: circle(0% at var(--x, 90%) 36px);
-  transition: clip-path 0.55s cubic-bezier(0.6, 0, 0.2, 1) 0.08s;
-}
-
-.menu::after {
+/* Das Menü fährt wie ein Vorhang von oben herunter und schiebt die Seite ein Stück mit */
+.menu {
   background: var(--bg);
-  transition-delay: 0s;
+  clip-path: inset(0 0 100%);
+  transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-.menu.open::before,
-.menu.open::after {
-  clip-path: circle(142% at var(--x, 90%) 36px);
-  transition-duration: 0.8s;
-  transition-delay: 0s;
+.menu.open {
+  clip-path: inset(0);
+  transition-duration: 0.75s;
 }
 
-.menu.open::after {
-  transition-delay: 0.12s;
+main,
+.contact {
+  transition: translate 0.55s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* Jede Zeile steigt aus ihrer eigenen Kante auf */
-.menu li {
-  overflow: hidden;
-  overflow: clip;
+.menu-jump main,
+.menu-jump .contact {
+  transition: none;
+}
+
+.menu-open main,
+.menu-open .contact {
+  translate: 0 22vh;
+  transition-duration: 0.75s;
 }
 
 .menu ol a {
   display: flex;
   align-items: baseline;
   gap: 18px;
-  padding: 6px 0;
   border-bottom: 1px solid var(--line);
   font-size: clamp(2.4rem, 7vw, 5.5rem);
   font-stretch: 75%;
@@ -429,42 +421,46 @@ svg {
   line-height: 1.05;
   text-decoration: none;
   text-transform: uppercase;
-  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0% 100%;
-  translate: 0 105%;
-  transition: translate 0.25s ease-in, background-size 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s, opacity 0.2s;
-}
-
-.menu.open ol a {
-  translate: 0;
-  transition-duration: 0.7s, 0.4s, 0.2s, 0.2s;
-  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: calc(0.42s + var(--i, 0) * 0.045s), 0s, 0s, 0s;
+  transition: opacity 0.25s;
 }
 
 .menu ol a:focus-visible {
   outline-offset: -4px;
 }
 
-/* Das gelbe Band zieht sich hinter den Eintrag, die anderen treten zurück */
-.menu ol a:hover {
-  background-size: 100% 100%;
-  color: var(--on-accent);
-}
-
-.menu ol a > * {
-  transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.menu ol a:hover > * {
-  translate: 14px;
-}
-
-.menu ol a:hover small {
-  color: inherit;
-}
-
 .menu ol:hover a:not(:hover) {
-  opacity: 0.4;
+  opacity: 0.35;
+}
+
+/* Jeder Buchstabe rollt einzeln: Sein gelber Zwilling ist ein Schatten eine Zeile tiefer.
+   Die Buchstaben und --n setzt script.js. */
+.menu ol a > span {
+  padding: 0.14em 0.04em 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.menu .letter {
+  display: inline-block;
+  white-space: pre;
+  text-shadow: 0 1.3em 0 var(--accent);
+  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--n) * 0.018s);
+}
+
+.menu ol a:is(:hover, :focus-visible) .letter {
+  translate: 0 -1.3em;
+}
+
+.menu.open .letter {
+  animation: letter-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(0.28s + var(--i) * 0.045s + var(--n) * 0.016s);
+}
+
+@keyframes letter-in {
+  from {
+    translate: 0 1.3em;
+  }
 }
 
 .menu small {
@@ -2222,179 +2218,81 @@ dialog .gallery img {
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* ---- Stammbaum: die Screenshots sind selbst ein Stammbaum ---- */
+/* ---- Stammbaum: dieselben Fenster auf Grün ---- */
 
 .project-visual.shots.tree {
-  background: radial-gradient(circle at 50% 0%, #22382f, transparent 65%), #0f1614;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(62, 122, 96, 0.45), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(239, 176, 122, 0.2), transparent 50%),
+    #0f1614;
 }
 
-.leaf {
-  position: absolute;
-  display: block;
-  width: 46.25%;
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #101413;
-  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12);
-  transition: translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s, scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Diese Screenshots sind höher als die von chess-coach, darum sitzen die hinteren weiter oben */
+.tree .browser.mid {
+  top: 6%;
 }
 
-/* Die Eltern zeigen einen Ausschnitt, damit man etwas lesen kann */
-.leaf img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 200%;
-  max-width: none;
-  height: auto;
-}
+/* ---- Portfolio: ein Fenster, in dem die Seite durchscrollt, davor ein Handy ---- */
 
-.leaf.left {
-  top: 0;
-  left: 0;
-}
-
-.leaf.right {
-  top: 0;
-  right: 0;
-}
-
-.leaf.right img {
-  right: 0;
-  left: auto;
-}
-
-.leaf.front {
-  bottom: 0;
-  left: 11%;
-  width: 78%;
-  aspect-ratio: 78 / 37.5;
-  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.7), 0 0 0 1.5px #efb07a;
-}
-
-/* Der Zweig der Petersens, ohne die Bedienleisten der App */
-.leaf.front img {
-  top: -45%;
-  left: -34.6%;
-  width: 135%;
-}
-
-.branch {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  fill: none;
-  stroke: #efb07a;
-  stroke-width: 5;
-}
-
-.branch path {
-  stroke-dasharray: 1;
-  transition: stroke-dashoffset 0.8s 0.35s cubic-bezier(0.6, 0, 0.2, 1);
-}
-
-.branch .pulse {
-  stroke: #fff3e6;
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-dasharray: 0.12 2;
-  stroke-dashoffset: 0.2;
-  transition: none;
-}
-
-/* Vor dem Auftritt. Ohne JavaScript steht alles sofort da. */
-.js .tree:not(.play) .leaf {
-  opacity: 0;
-  translate: 0 24px;
-}
-
-.js .tree:not(.play) .leaf.front {
-  translate: 0 -24px;
-  scale: 0.94;
-}
-
-.js .tree:not(.play) .branch path:not(.pulse) {
-  stroke-dashoffset: 1;
-}
-
-.tree.play .leaf.right {
-  transition-delay: 0.12s;
-}
-
-.tree.play .leaf.front {
-  transition-delay: 0.85s;
-}
-
-@media (hover: hover) {
-  .project:hover .branch .pulse {
-    animation: inherit-line 1.6s ease-in-out infinite;
-  }
-}
-
-@keyframes inherit-line {
-  to {
-    stroke-dashoffset: -1.1;
-  }
-}
-
-/* ---- Portfolio: dunkel und hell in einem Fenster, das Band ist die Trennkante ---- */
-
-.project-visual.shots.wipe {
+.project-visual.shots.site {
   background: radial-gradient(circle at 70% 0%, #3a3020, transparent 60%), #171511;
 }
 
-.wipe .shot-stack {
-  --top: 46%;
-  --bottom: 46%;
-  touch-action: pan-y;
-}
-
-.wipe .browser.front {
+.site .browser.front {
+  top: 3%;
   bottom: auto;
-  top: 4%;
-  width: 92%;
+  left: 0;
+  translate: none;
+  width: 88%;
 }
 
-.project:hover .wipe .browser.front {
+.project:hover .site .browser.front {
   transform: none;
 }
 
-.halves {
+.page {
+  container-type: size;
   position: relative;
   display: block;
-}
-
-.halves .light {
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(var(--top) 0, 100% 0, 100% 100%, var(--bottom) 100%);
-}
-
-.wipe-strap {
-  position: absolute;
-  top: -6%;
-  left: 0;
-  width: clamp(14px, 3.5%, 20px);
-  height: 108%;
-  margin-left: clamp(-10px, -1.75%, -7px);
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #e3b23c;
-  color: #1d1606;
-  box-shadow: 0 0 16px rgba(0, 0, 0, 0.45);
-  transform-origin: 50% 0;
-  pointer-events: none;
 }
 
-.wipe-strap span {
+.page img {
   position: absolute;
   top: 0;
-  left: 50%;
-  translate: -50%;
-  writing-mode: vertical-rl;
-  white-space: nowrap;
-  font: 700 0.5625rem/1 var(--mono);
-  letter-spacing: 0.14em;
+  left: 0;
+  transition: translate 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.site .phone {
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: 22%;
+  padding: 0.9%;
+  border-radius: clamp(14px, 2vw, 26px);
+}
+
+.site .phone::before {
+  content: none;
+}
+
+.site .phone img,
+.site .phone::after {
+  border-radius: clamp(11px, 1.6vw, 21px);
+}
+
+@media (hover: hover) {
+  .project:hover .page img {
+    translate: 0 calc(-100% + 100cqh);
+    transition: translate 9s cubic-bezier(0.4, 0, 0.4, 1) 0.2s;
+  }
+
+  .project:hover .site .phone {
+    transform: translateY(-4%);
+  }
 }
 
 dialog .gallery.wide {
@@ -2689,19 +2587,15 @@ dialog .gallery .enlarge:hover img {
     height: 360px;
   }
 
-  .phone {
+  .fan .phone {
     width: 138px;
     border-radius: 26px;
     padding: 5px;
   }
 
-  .phone img,
-  .phone::after {
+  .fan .phone img,
+  .fan .phone::after {
     border-radius: 21px;
-  }
-
-  .wipe-strap span {
-    font-size: 0.4375rem;
   }
 
   .phone.left {
@@ -2779,6 +2673,7 @@ dialog .gallery .enlarge:hover img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+    animation-delay: 0s !important;
   }
 
   .marquee-track {
