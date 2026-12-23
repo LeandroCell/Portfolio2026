@@ -317,8 +317,8 @@ addEventListener("resize", onScroll);
 updatePlace();
 updateVisuals();
 
-// Stammbaum und Hell-dunkel-Kante folgen der Maus
-for (const el of document.querySelectorAll(".tree, .split")) {
+// Der Stammbaum folgt der Maus
+for (const el of document.querySelectorAll(".tree")) {
   el.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse") return;
     const box = el.getBoundingClientRect();
@@ -429,7 +429,7 @@ document.querySelectorAll("[data-shots]").forEach((stack) => {
   stack.addEventListener("click", (event) => {
     const visible = [...stack.querySelectorAll("img")].find((img) => img.offsetParent);
     const img = event.target.closest("img") ?? stack.querySelector(".front img") ?? visible;
-    openLightbox(document.querySelector(`#more-${stack.dataset.shots} .gallery`), new URL(img.dataset.full ?? img.src, location).href);
+    openLightbox(document.querySelector(`#more-${stack.dataset.shots} .gallery`), img.src);
   });
 });
 
