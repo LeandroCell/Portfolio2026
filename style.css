@@ -1396,8 +1396,199 @@ h1 em {
   margin-left: -38cqh; /* der leere Rand links neben der App */
 }
 
-/* Home Data System: eine Messtafel ohne Rand, die Kurven zeichnen sich mit dem Scrollen */
+/* Home Data System: der Player aus der App. Die Spur läuft durch, danach wischt die Kante zum
+   nächsten Bereich (script.js). --t ist die Abspielposition, --h die Höhe eines Balkens,
+   --w wie weit gewischt ist. */
+@property --t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --w {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --h {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.1;
+}
+
+.hdis {
+  --player: 136px;
+  --tone: #ededea;
+  background: #0a0a0a; /* wie die App, damit das Bild ohne Rand in die Karte übergeht */
+}
+
+.player {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 18px;
+  height: var(--player);
+  padding: 18px clamp(14px, 3.2cqw, 28px) 0;
+  color: #ededea;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ededea;
+  color: #0a0a0a;
+  cursor: pointer;
+  transition: scale 0.3s var(--spring);
+}
+
+.play:hover {
+  scale: 1.08;
+}
+
+.play svg {
+  width: 24px;
+  fill: currentColor;
+}
+
+.play:not(.on) .is-playing,
+.play.on .is-paused {
+  display: none;
+}
+
+.wave {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+}
+
+.wave i {
+  --d: calc(var(--t) * var(--n) - var(--i));
+  --near: max(0, 1 - max(var(--d), -1 * var(--d)) / 5);
+  flex: none;
+  width: min(4px, 0.55cqw);
+  height: 100%;
+  border-radius: 2px;
+  background: var(--tone);
+  opacity: clamp(0.26, 0.26 + var(--d), 1);
+  scale: 1 min(1, var(--h) * (1 + var(--near) * 0.7) * var(--p));
+  transition: --h 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 5ms), background-color 0.6s;
+}
+
+.wave::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: calc(var(--t) * 100%);
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: #fff;
+}
+
+.areas {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  margin-inline: -8px;
+}
+
+.areas button {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: #a3a39d;
+  font: 600 clamp(0.8125rem, 2.5cqw, 1rem) / 1 "Archivo", system-ui, sans-serif;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.areas button:hover {
+  color: #ededea;
+}
+
+.areas button[aria-pressed="true"] {
+  color: var(--tone);
+}
+
+.player button:focus-visible {
+  outline: 2px solid #ededea;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.player .play:focus-visible {
+  border-radius: 50%;
+}
+
+.window {
+  position: absolute;
+  inset: var(--player) 0 0;
+  overflow: hidden;
+  translate: 0 calc((1 - var(--p)) * 30cqh);
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+
+/* Ausschnitt ohne Seitenleiste und Zeitstrahl, beides übernimmt der Player */
+.window img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max(161.2cqw, (100cqh - var(--player)) * 2.38);
+  height: auto;
+  translate: -19.84% -25%;
+  visibility: hidden;
+}
+
+.window .back {
+  visibility: visible;
+}
+
+/* 19.84% des Bildes liegen links vom Fenster, siehe oben */
+.window .front {
+  z-index: 1;
+  visibility: visible;
+  clip-path: inset(0 calc(80.16% - var(--w) * 100cqw) 0 0);
+}
+
+.window.reverse .front {
+  clip-path: inset(0 0 0 calc(19.84% + (1 - var(--w)) * 100cqw));
+}
+
+.edge {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--w) * 100%);
+  width: 3px;
+  background: var(--tone); /* bei --w: 1 rechts außerhalb des Fensters */
+}
+
+.window.reverse .edge {
+  left: calc((1 - var(--w)) * 100% - 3px);
+}
+
+/* Der Datenfluss dazu steht in der Detailansicht */
 .data {
+  --p: 1;
+  container-type: inline-size;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
   background: var(--card-2);
 }
 

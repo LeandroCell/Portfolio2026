@@ -261,7 +261,10 @@
             <div class="project-info">
               <p class="tag-row"><span class="num">02</span><span class="eyebrow" data-de="IoT- und Datenplattform">IoT and data platform</span><span class="chip live" data-de="In Arbeit">In progress</span></p>
               <h3>Home Data System</h3>
-              <p class="desc" data-de="Mein privates Lernprojekt rund um IoT und Daten. Zwei Geräte messen zu Hause, die Werte landen in einer eigenen Datenplattform.">My private project for learning about IoT and data. Two devices take readings at home, and the values end up in a data platform of my own.</p>
+              <p class="desc" data-de="Mein privates Lernprojekt rund um IoT und Daten. Zwei Geräte messen zu Hause, die Werte landen in einer eigenen Datenplattform. Die Oberfläche ist ein Entwurf mit erfundenen Daten.">My private project for learning about IoT and data. Two devices take readings at home, and the values end up in a data platform of my own. The interface is a draft with made-up data.</p>
+              <div class="actions">
+                <button class="btn" type="button" data-more="data" data-de="Mehr dazu">More about it</button>
+              </div>
               <ol class="highlights">
                 <li data-de="ESP32-S3: Temperatur und Helligkeit">ESP32-S3: temperature and brightness</li>
                 <li data-de="Raspberry Pi: Netzwerkqualität">Raspberry Pi: network quality</li>
@@ -270,29 +273,29 @@
               </ol>
               <ul class="tags"><li>ESP32-S3</li><li>Raspberry Pi</li><li>IoT</li><li>Data engineering</li></ul>
             </div>
-            <figure class="project-visual data">
-              <div class="flow" role="img" aria-label="Data flow: the ESP32-S3 and the Raspberry Pi send their readings to a local data platform that validates, stores and analyzes them, all inside the home network without a cloud" data-de-label="Datenfluss: ESP32-S3 und Raspberry Pi schicken ihre Messwerte an eine lokale Datenplattform, die sie validiert, speichert und analysiert, alles im Heimnetz ohne Cloud">
-                <span class="net-label" data-de="Heimnetz">Home network</span>
-                <span class="no-cloud" data-de="keine Cloud">no cloud</span>
-                <div class="node esp">
-                  <span class="node-kind">ESP32-S3</span>
-                  <strong data-de="Temperatur, Helligkeit">Temperature, brightness</strong>
-                  <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,20 5,21 10,22 15,22 20,23 25,22 30,18 35,14 40,11 45,9 50,7 55,6 60,6 65,8 70,10 75,9 80,12 85,15 90,16 95,18 100,18" /></svg>
-                </div>
-                <div class="node pi">
-                  <span class="node-kind">Raspberry Pi</span>
-                  <strong data-de="Netzwerkqualität">Network quality</strong>
-                  <svg class="spark bars" viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M3 28V16M13 28V12M23 28V18M33 28V10M43 28V14M53 28V6M63 28V13M73 28V9M83 28V15M93 28V8" /></svg>
-                </div>
-                <div class="node platform">
-                  <span class="node-kind" data-de="Lokale Datenplattform">Local data platform</span>
-                  <ol class="pipeline">
-                    <li data-de="Validieren">Validate</li>
-                    <li data-de="Speichern">Store</li>
-                    <li data-de="Analysieren">Analyze</li>
-                  </ol>
+            <figure class="project-visual hdis">
+              <div class="player">
+                <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-paused" d="M8 5.5v13l11-6.5z" /><path class="is-playing" d="M7.5 6h3v12h-3zM13.5 6h3v12h-3z" /></svg></button>
+                <div class="wave" aria-hidden="true"></div>
+                <div class="areas" role="group" aria-label="Areas of the app" data-de-label="Bereiche der App">
+                  <button type="button" aria-pressed="true" data-de="Heute">Today</button>
+                  <button type="button" aria-pressed="false" data-de="Alltag">Daily life</button>
+                  <button type="button" aria-pressed="false" data-de="Körper">Body</button>
+                  <button type="button" aria-pressed="false" data-de="Zuhause">Home</button>
+                  <button type="button" aria-pressed="false" data-de="Technik">Tech</button>
                 </div>
               </div>
+              <button class="stage" type="button" data-shots="data" aria-label="Enlarge the screenshots of Home Data System" data-de-label="Screenshots von Home Data System vergrößern">
+                <span class="window">
+                  <img class="front" src="img/hdis-today.webp" width="1920" height="1200" loading="lazy" alt="Today: open tasks, sleep, steps and drinking at a glance" data-de-alt="Heute: offene Aufgaben, Schlaf, Schritte und Trinken auf einen Blick" />
+                  <img src="img/hdis-daily.webp" width="1280" height="800" loading="lazy" alt="Daily life: tasks, habits and diary" data-de-alt="Alltag: Aufgaben, Gewohnheiten und Tagebuch" />
+                  <img src="img/hdis-body.webp" width="1280" height="800" loading="lazy" alt="Body: sleep phases, weight, drinking and protein" data-de-alt="Körper: Schlafphasen, Gewicht, Trinken und Eiweiß" />
+                  <img src="img/hdis-home.webp" width="1280" height="800" loading="lazy" alt="Home: floor plan with lights, temperature and humidity" data-de-alt="Zuhause: Grundriss mit Licht, Temperatur und Feuchtigkeit" />
+                  <img src="img/hdis-tech.webp" width="1280" height="800" loading="lazy" alt="Tech: processor, fans, memory and graphics card" data-de-alt="Technik: Prozessor, Lüfter, Arbeitsspeicher und Grafikkarte" />
+                  <i class="edge"></i>
+                </span>
+                <span class="zoom" aria-hidden="true"><i class="plus"></i></span>
+              </button>
             </figure>
           </article>
 
@@ -453,6 +456,47 @@
         <section><h3 data-de="Die eigene Engine">Our own engine</h3><p data-de="Zum Lernen in Rust geschrieben, ohne fertige Schachbibliothek. In Testpartien gegen ein gedrosseltes Stockfish kam sie auf etwa 1850 Elo auf dessen Skala, plus oder minus 100. In der App kann man gegen sie spielen.">Written in Rust to learn from, without a ready-made chess library. In test matches against a throttled Stockfish it reached about 1850 Elo on Stockfish’s scale, give or take 100. You can play against it in the app.</p></section>
         <section><h3 data-de="Zwei Leute, ein Repository">Two people, one repository</h3><p data-de="Ich kümmere mich um Backend und Engine, mein Teampartner um die Web-App. Klare Schnittstellen und automatische Tests halten beides zusammen. Alles läuft lokal, deshalb gibt es derzeit keine öffentliche Demo.">I take care of the backend and the engine, my teammate of the web app. Clear interfaces and automated tests hold the two together. Everything runs locally, so there is currently no public demo.</p></section>
       </div>
+    </dialog>
+    <dialog id="more-data" aria-labelledby="more-data-title">
+      <button type="button" class="close" data-close data-de="Schließen">Close</button>
+      <h2 id="more-data-title">Home Data System</h2>
+      <div class="gallery wide">
+        <figure><img src="img/hdis-today.webp" width="1920" height="1200" loading="lazy" alt="Today: open tasks, sleep, steps and drinking at a glance" data-de-alt="Heute: offene Aufgaben, Schlaf, Schritte und Trinken auf einen Blick" /><figcaption data-de="Heute: offene Aufgaben, Schlaf, Schritte und Trinken auf einen Blick">Today: open tasks, sleep, steps and drinking at a glance</figcaption></figure>
+        <figure><img src="img/hdis-daily.webp" width="1280" height="800" loading="lazy" alt="Daily life: tasks, habits and diary" data-de-alt="Alltag: Aufgaben, Gewohnheiten und Tagebuch" /><figcaption data-de="Alltag: Aufgaben, Gewohnheiten und Tagebuch">Daily life: tasks, habits and diary</figcaption></figure>
+        <figure><img src="img/hdis-body.webp" width="1280" height="800" loading="lazy" alt="Body: sleep phases, weight, drinking and protein" data-de-alt="Körper: Schlafphasen, Gewicht, Trinken und Eiweiß" /><figcaption data-de="Körper: Schlafphasen, Gewicht, Trinken und Eiweiß">Body: sleep phases, weight, drinking and protein</figcaption></figure>
+        <figure><img src="img/hdis-home.webp" width="1280" height="800" loading="lazy" alt="Home: floor plan with lights, temperature and humidity" data-de-alt="Zuhause: Grundriss mit Licht, Temperatur und Feuchtigkeit" /><figcaption data-de="Zuhause: Grundriss mit Licht, Temperatur und Feuchtigkeit">Home: floor plan with lights, temperature and humidity</figcaption></figure>
+        <figure><img src="img/hdis-tech.webp" width="1280" height="800" loading="lazy" alt="Tech: processor, fans, memory and graphics card" data-de-alt="Technik: Prozessor, Lüfter, Arbeitsspeicher und Grafikkarte" /><figcaption data-de="Technik: Prozessor, Lüfter, Arbeitsspeicher und Grafikkarte">Tech: processor, fans, memory and graphics card</figcaption></figure>
+      </div>
+      <div class="story">
+        <section><h3 data-de="Der Tag als Spur">The day as a track</h3><p data-de="Oben läuft auf jeder Seite ein Zeitstrahl über die letzten 24 Stunden. Je nach Bereich zeigt er Puls, Licht oder Prozessorlast, und er lässt sich abspielen.">Every page has a timeline of the last 24 hours at the top. Depending on the area it shows heart rate, light or processor load, and you can play it back.</p></section>
+        <section><h3 data-de="Fünf Bereiche, ein Aufbau">Five areas, one layout</h3><p data-de="Heute, Alltag, Körper, Zuhause und Technik sind gleich aufgebaut: ein Satz, der das Wichtigste sagt, darunter die Werte dazu.">Today, daily life, body, home and tech share one layout: a sentence with the main point, and the numbers behind it below.</p></section>
+        <section><h3 data-de="Noch ein Entwurf">Still a draft</h3><p data-de="Die Oberfläche ist entworfen, alle Werte auf den Bildern sind erfunden. Lampen lassen sich damit noch nicht schalten.">The interface is designed, and all values in the pictures are made up. It can’t switch any lights yet.</p></section>
+        <section><h3 data-de="So kommen die Daten an">How the data gets there</h3><p data-de="Ein ESP32-S3 und ein Raspberry Pi messen zu Hause. Die Plattform prüft, speichert und wertet aus, alles im Heimnetz.">An ESP32-S3 and a Raspberry Pi take readings at home. The platform validates, stores and analyzes them, all inside the home network.</p></section>
+      </div>
+      <figure class="data">
+        <div class="flow" role="img" aria-label="Data flow: the ESP32-S3 and the Raspberry Pi send their readings to a local data platform that validates, stores and analyzes them, all inside the home network without a cloud" data-de-label="Datenfluss: ESP32-S3 und Raspberry Pi schicken ihre Messwerte an eine lokale Datenplattform, die sie validiert, speichert und analysiert, alles im Heimnetz ohne Cloud">
+          <span class="net-label" data-de="Heimnetz">Home network</span>
+          <span class="no-cloud" data-de="keine Cloud">no cloud</span>
+          <div class="node esp">
+            <span class="node-kind">ESP32-S3</span>
+            <strong data-de="Temperatur, Helligkeit">Temperature, brightness</strong>
+            <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,20 5,21 10,22 15,22 20,23 25,22 30,18 35,14 40,11 45,9 50,7 55,6 60,6 65,8 70,10 75,9 80,12 85,15 90,16 95,18 100,18" /></svg>
+          </div>
+          <div class="node pi">
+            <span class="node-kind">Raspberry Pi</span>
+            <strong data-de="Netzwerkqualität">Network quality</strong>
+            <svg class="spark bars" viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M3 28V16M13 28V12M23 28V18M33 28V10M43 28V14M53 28V6M63 28V13M73 28V9M83 28V15M93 28V8" /></svg>
+          </div>
+          <div class="node platform">
+            <span class="node-kind" data-de="Lokale Datenplattform">Local data platform</span>
+            <ol class="pipeline">
+              <li data-de="Validieren">Validate</li>
+              <li data-de="Speichern">Store</li>
+              <li data-de="Analysieren">Analyze</li>
+            </ol>
+          </div>
+        </div>
+      </figure>
     </dialog>
     <dialog id="more-brew" aria-labelledby="more-brew-title">
       <button type="button" class="close" data-close data-de="Schließen">Close</button>

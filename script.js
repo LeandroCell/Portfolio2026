@@ -35,6 +35,8 @@ const strings = {
     names: { K: "king", Q: "queen", R: "rook", B: "bishop", N: "knight", P: "pawn" },
     white: "white",
     black: "black",
+    play: "Play",
+    pause: "Pause",
     wrong1: "Legal, but not mate in two. Try another move.",
     wrong2: "Legal, but not mate. Try another move.",
   },
@@ -51,6 +53,8 @@ const strings = {
     names: { K: "König", Q: "Dame", R: "Turm", B: "Läufer", N: "Springer", P: "Bauer" },
     white: "Weiß",
     black: "Schwarz",
+    play: "Abspielen",
+    pause: "Anhalten",
     wrong1: "Erlaubt, aber damit ist es kein Matt in zwei. Probier einen anderen Zug.",
     wrong2: "Erlaubt, aber kein Matt. Probier einen anderen Zug.",
   },
@@ -81,6 +85,7 @@ function applyLang() {
   langToggle.lang = lang === "en" ? "de" : "en";
   showTheme();
   showPlace(true);
+  showPlay();
   splitWords();
   startRoles();
   tickClock();
@@ -317,6 +322,104 @@ addEventListener("resize", onScroll);
 updatePlace();
 updateVisuals();
 
+/* ---- Home Data System: der Player aus der App ---- */
+
+// Höhe der Balken in Prozent, abgelesen aus den Screenshots
+const pulse = "41 38 38 38 38 38 29 29 20 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 17 26 29 29 26 29 26 32 29 29 29 26 29 26 32 29 29 29 26 29 29 29 29 32 29 26 29 26 29 26 32 29 45 84 72 84 81 29 32 35 38 35 38 35 38 35";
+const light = "52 52 52 52 52 52 57 48 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 98 98 52 13 13 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 57 39 13 13 13 98 98 83 57 57 57 57 57 57 57";
+const load = "52 48 57 57 61 57 17 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 22 30 26 26 26 26 35 26 30 26 22 30 65 87 83 35 26 26 26 22 26 4 35 30 26 26 4 4 4 4 4 4 4 48 52 48 57 57 52 13";
+const areas = [
+  { track: pulse, tone: "#ededea" },
+  { track: pulse, tone: "#3cbfad" },
+  { track: pulse, tone: "#9196f7" },
+  { track: light, tone: "#f0b13f" },
+  { track: load, tone: "#4c9bf5" },
+];
+const AREA_TIME = 6500;
+
+const hdis = document.querySelector(".hdis");
+const playButton = hdis.querySelector(".play");
+const wave = hdis.querySelector(".wave");
+const areaButtons = [...hdis.querySelectorAll(".areas button")];
+const areaWindow = hdis.querySelector(".window");
+const areaImages = [...areaWindow.querySelectorAll("img")];
+let area = 0;
+let playing = !reduceMotion.matches;
+let onScreen = false;
+let covered = false; // die nächste Karte liegt schon darüber
+let wipe;
+
+const bars = pulse.split(" ").map((_, i) => {
+  const bar = document.createElement("i");
+  bar.style.setProperty("--i", i);
+  return bar;
+});
+wave.style.setProperty("--n", bars.length);
+wave.append(...bars);
+
+const run = wave.animate({ "--t": [0, 1] }, { duration: AREA_TIME, fill: "both" });
+run.pause();
+run.onfinish = () => showArea((area + 1) % areas.length);
+
+function syncPlayer() {
+  const go = playing && onScreen && !covered && !document.querySelector("dialog[open]");
+  if (go) run.play();
+  else run.pause();
+}
+
+function showPlay() {
+  playButton.classList.toggle("on", playing);
+  playButton.setAttribute("aria-label", strings[lang][playing ? "pause" : "play"]);
+}
+
+function drawTrack() {
+  hdis.style.setProperty("--tone", areas[area].tone);
+  areas[area].track.split(" ").forEach((height, i) => bars[i].style.setProperty("--h", height / 100));
+  areaButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === area)));
+}
+
+function showArea(next) {
+  const forward = next > area || (area === areas.length - 1 && next === 0);
+  if (next !== area) {
+    wipe?.cancel();
+    areaImages.forEach((img, i) => {
+      img.classList.toggle("back", i === area);
+      img.classList.toggle("front", i === next);
+    });
+    area = next;
+    drawTrack();
+    // Kante und Bild hängen am selben Wert, sonst laufen sie auseinander
+    areaWindow.classList.toggle("reverse", !forward);
+    if (!reduceMotion.matches) wipe = areaWindow.animate({ "--w": [0, 1] }, { duration: 900, easing: "cubic-bezier(0.65, 0, 0.2, 1)" });
+  }
+  run.currentTime = 0;
+  syncPlayer();
+}
+
+playButton.addEventListener("click", () => {
+  playing = !playing;
+  showPlay();
+  syncPlayer();
+});
+areaButtons.forEach((button, i) => button.addEventListener("click", () => showArea(i)));
+
+new IntersectionObserver(
+  ([entry]) => {
+    onScreen = entry.isIntersecting;
+    syncPlayer();
+  },
+  { threshold: 0.3 },
+).observe(hdis);
+new IntersectionObserver(
+  ([entry]) => {
+    covered = entry.isIntersecting || entry.boundingClientRect.top < 0;
+    syncPlayer();
+  },
+  { rootMargin: "0px 0px -60% 0px" },
+).observe(hdis.closest(".project").nextElementSibling);
+new MutationObserver(syncPlayer).observe(document.body, { subtree: true, attributeFilter: ["open"] });
+drawTrack();
+
 // Der Stammbaum folgt der Maus
 for (const el of document.querySelectorAll(".tree")) {
   el.addEventListener("pointermove", (event) => {
@@ -428,7 +531,7 @@ document.querySelectorAll("dialog .gallery").forEach((gallery) => {
 document.querySelectorAll("[data-shots]").forEach((stack) => {
   stack.addEventListener("click", (event) => {
     const visible = [...stack.querySelectorAll("img")].find((img) => img.offsetParent);
-    const img = event.target.closest("img") ?? stack.querySelector(".front img") ?? visible;
+    const img = event.target.closest("img") ?? stack.querySelector(".front img, img.front") ?? visible;
     openLightbox(document.querySelector(`#more-${stack.dataset.shots} .gallery`), img.src);
   });
 });
