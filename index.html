@@ -473,30 +473,6 @@
         <section><h3 data-de="Noch ein Entwurf">Still a draft</h3><p data-de="Die Oberfläche ist entworfen, alle Werte auf den Bildern sind erfunden. Lampen lassen sich damit noch nicht schalten.">The interface is designed, and all values in the pictures are made up. It can’t switch any lights yet.</p></section>
         <section><h3 data-de="So kommen die Daten an">How the data gets there</h3><p data-de="Ein ESP32-S3 und ein Raspberry Pi messen zu Hause. Die Plattform prüft, speichert und wertet aus, alles im Heimnetz.">An ESP32-S3 and a Raspberry Pi take readings at home. The platform validates, stores and analyzes them, all inside the home network.</p></section>
       </div>
-      <figure class="data">
-        <div class="flow" role="img" aria-label="Data flow: the ESP32-S3 and the Raspberry Pi send their readings to a local data platform that validates, stores and analyzes them, all inside the home network without a cloud" data-de-label="Datenfluss: ESP32-S3 und Raspberry Pi schicken ihre Messwerte an eine lokale Datenplattform, die sie validiert, speichert und analysiert, alles im Heimnetz ohne Cloud">
-          <span class="net-label" data-de="Heimnetz">Home network</span>
-          <span class="no-cloud" data-de="keine Cloud">no cloud</span>
-          <div class="node esp">
-            <span class="node-kind">ESP32-S3</span>
-            <strong data-de="Temperatur, Helligkeit">Temperature, brightness</strong>
-            <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,20 5,21 10,22 15,22 20,23 25,22 30,18 35,14 40,11 45,9 50,7 55,6 60,6 65,8 70,10 75,9 80,12 85,15 90,16 95,18 100,18" /></svg>
-          </div>
-          <div class="node pi">
-            <span class="node-kind">Raspberry Pi</span>
-            <strong data-de="Netzwerkqualität">Network quality</strong>
-            <svg class="spark bars" viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M3 28V16M13 28V12M23 28V18M33 28V10M43 28V14M53 28V6M63 28V13M73 28V9M83 28V15M93 28V8" /></svg>
-          </div>
-          <div class="node platform">
-            <span class="node-kind" data-de="Lokale Datenplattform">Local data platform</span>
-            <ol class="pipeline">
-              <li data-de="Validieren">Validate</li>
-              <li data-de="Speichern">Store</li>
-              <li data-de="Analysieren">Analyze</li>
-            </ol>
-          </div>
-        </div>
-      </figure>
     </dialog>
     <dialog id="more-brew" aria-labelledby="more-brew-title">
       <button type="button" class="close" data-close data-de="Schließen">Close</button>

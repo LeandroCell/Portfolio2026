@@ -1581,106 +1581,6 @@ h1 em {
   left: calc((1 - var(--w)) * 100% - 3px);
 }
 
-/* Der Datenfluss dazu steht in der Detailansicht */
-.data {
-  --p: 1;
-  container-type: inline-size;
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--card-2);
-}
-
-.flow {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr auto;
-  height: 100%;
-}
-
-.net-label,
-.no-cloud,
-.node-kind {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.net-label,
-.no-cloud {
-  padding: 24px clamp(16px, 5cqw, 32px);
-}
-
-.no-cloud {
-  text-align: right;
-}
-
-.node {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 24px clamp(16px, 5cqw, 32px);
-  border-top: 1px solid var(--line);
-}
-
-.node.pi {
-  border-left: 1px solid var(--line);
-}
-
-.node strong {
-  font-size: 1.0625rem;
-  line-height: 1.25;
-}
-
-.spark {
-  flex: 1;
-  width: 100%;
-  min-height: 60px;
-  margin-top: 20px;
-  overflow: visible;
-  clip-path: inset(-4px calc((1 - var(--p)) * 100%) -4px 0);
-}
-
-.spark polyline,
-.spark path {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.spark.bars path {
-  stroke-width: clamp(6px, 1.6cqw, 11px);
-  stroke-linecap: butt;
-}
-
-.node.platform {
-  grid-column: 1 / -1;
-}
-
-.pipeline {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 8px;
-  font-size: clamp(1rem, 3.6cqw, 1.5rem);
-  font-weight: 700;
-  font-stretch: 85%;
-}
-
-.pipeline li:not(:last-child)::after {
-  content: "→" / "";
-  margin-left: clamp(8px, 4cqw, 28px);
-  font-weight: 400;
-  color: var(--accent);
-}
-
 /* Pomodoro Brew: drei Handys gerade nebeneinander auf Milchschaum, unten angeschnitten */
 .brew {
   background: #e6d6c1;
@@ -2508,12 +2408,6 @@ dialog .gallery .enlarge:hover img {
 
   .phone img {
     border-radius: 18px;
-  }
-
-  .no-cloud,
-  .net-label,
-  .node {
-    padding-block: 14px;
   }
 
   dialog .gallery {
